@@ -1,0 +1,2393 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark" data-accent="blue">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petunjuk Penggunaan — Kamus SPKRT 2027 Kota Tegal (3376)</title>
+  <meta name="description" content="Panduan operasional elegan untuk aplikasi PWA Kamus SPKRT 2027 Kota Tegal (3376): alur kerja, otomatisasi, cara pakai Cari, Kalk LK, Keranjang, serta SOP implementasi PPL dan PML." />
+  <style>
+    /* ============================================================
+       DESIGN SYSTEM — ELEGANT DARK-FIRST + THEME SWITCHER
+       Accent options: blue | emerald | amber
+       Mode options:   dark (default) | light
+       100% Offline-Ready (no external font/CDN requirement)
+       ============================================================ */
+    :root {
+      --font-sans: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.14);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.25);
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.35);
+
+      --sidebar-w: 278px;
+      --topbar-h: 64px;
+      --transition: 0.22s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+      /* Default Status Colors */
+      --ok: #10b981;
+      --ok-bg: rgba(16, 185, 129, 0.14);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --info: #38bdf8;
+      --info-bg: rgba(56, 189, 248, 0.14);
+    }
+
+    /* Dark Mode (Default) */
+    [data-theme="dark"] {
+      --bg: #080d1a;
+      --bg-mesh: radial-gradient(circle at 12% 8%, rgba(var(--accent-rgb), 0.14) 0%, transparent 40%),
+                 radial-gradient(circle at 88% 18%, rgba(var(--accent-2-rgb), 0.10) 0%, transparent 42%),
+                 radial-gradient(circle at 50% 95%, rgba(var(--accent-rgb), 0.08) 0%, transparent 45%);
+      --surface: #0f172a;
+      --surface-elev: #162036;
+      --surface-glass: rgba(15, 23, 42, 0.82);
+      --surface-code: #0b1222;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #e8eef7;
+      --text-muted: #9aa9c2;
+      --text-dim: #6f809d;
+      --chip-bg: rgba(148, 163, 184, 0.12);
+      --table-stripe: rgba(255, 255, 255, 0.025);
+    }
+
+    /* Light Mode */
+    [data-theme="light"] {
+      --bg: #f4f6fb;
+      --bg-mesh: radial-gradient(circle at 10% 5%, rgba(var(--accent-rgb), 0.10) 0%, transparent 38%),
+                 radial-gradient(circle at 90% 15%, rgba(var(--accent-2-rgb), 0.08) 0%, transparent 40%);
+      --surface: #ffffff;
+      --surface-elev: #f8fafd;
+      --surface-glass: rgba(255, 255, 255, 0.88);
+      --surface-code: #eff3fa;
+      --border: rgba(15, 23, 42, 0.11);
+      --border-strong: rgba(15, 23, 42, 0.20);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --chip-bg: rgba(15, 23, 42, 0.06);
+      --table-stripe: rgba(15, 23, 42, 0.022);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.09);
+      --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Accent Themes — Mirrors Kamus SPKRT 2027 App Themes */
+    [data-accent="blue"] {
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-rgb: 59, 130, 246;
+      --accent-2: #06b6d4;
+      --accent-2-rgb: 6, 182, 212;
+      --accent-text: #93c5fd;
+    }
+    [data-theme="light"][data-accent="blue"] { --accent-text: #1d4ed8; }
+
+    [data-accent="emerald"] {
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-rgb: 16, 185, 129;
+      --accent-2: #14b8a6;
+      --accent-2-rgb: 20, 184, 166;
+      --accent-text: #6ee7b7;
+    }
+    [data-theme="light"][data-accent="emerald"] { --accent-text: #047857; }
+
+    [data-accent="amber"] {
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --accent-soft: rgba(245, 158, 11, 0.15);
+      --accent-rgb: 245, 158, 11;
+      --accent-2: #f97316;
+      --accent-2-rgb: 249, 115, 22;
+      --accent-text: #fcd34d;
+    }
+    [data-theme="light"][data-accent="amber"] { --accent-text: #b45309; }
+
+    /* Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      background-image: var(--bg-mesh);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      font-size: 15px;
+    }
+
+    a { color: var(--accent-text); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, .mono { font-family: var(--font-mono); }
+
+    /* Top Reading Progress */
+    #readProgress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      z-index: 120;
+      transition: width 0.08s linear;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--topbar-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      background: var(--surface-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .menu-btn {
+      display: none;
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-elev);
+      color: var(--text);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(var(--accent-rgb), 0.35);
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.18;
+      min-width: 0;
+    }
+    .brand-title {
+      font-weight: 700;
+      font-size: 14.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .accent-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-elev);
+    }
+    .accent-dot {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      padding: 0;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+    .accent-dot:hover { transform: scale(1.12); }
+    .accent-dot.active { border-color: var(--text); transform: scale(1.1); }
+    .accent-dot[data-set-accent="blue"] { background: #3b82f6; }
+    .accent-dot[data-set-accent="emerald"] { background: #10b981; }
+    .accent-dot[data-set-accent="amber"] { background: #f59e0b; }
+
+    .ctrl-btn {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-elev);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all var(--transition);
+      font-family: inherit;
+    }
+    .ctrl-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+    .ctrl-btn svg { width: 15px; height: 15px; }
+
+    /* Layout Shell */
+    .shell {
+      display: flex;
+      padding-top: var(--topbar-h);
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: var(--topbar-h);
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      padding: 20px 16px 28px;
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      z-index: 90;
+      transition: transform 0.25s ease;
+    }
+    .sidebar-search {
+      position: relative;
+      margin-bottom: 18px;
+    }
+    .sidebar-search input {
+      width: 100%;
+      padding: 9px 12px 9px 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-code);
+      color: var(--text);
+      font-size: 12.5px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+    .sidebar-search input:focus { border-color: var(--accent); }
+    .sidebar-search svg {
+      position: absolute;
+      left: 10px; top: 50%;
+      transform: translateY(-50%);
+      width: 15px; height: 15px;
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+    .nav-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-dim);
+      margin: 16px 10px 8px;
+    }
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8.5px 11px;
+      border-radius: 10px;
+      color: var(--text-muted);
+      font-size: 13.2px;
+      font-weight: 500;
+      transition: all var(--transition);
+      text-decoration: none !important;
+      border-left: 2px solid transparent;
+    }
+    .nav-link:hover {
+      background: var(--chip-bg);
+      color: var(--text);
+    }
+    .nav-link.active {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-weight: 650;
+      border-left-color: var(--accent);
+    }
+    .nav-num {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      background: var(--chip-bg);
+      color: var(--text-dim);
+    }
+    .nav-link.active .nav-num {
+      background: var(--accent);
+      color: #fff;
+    }
+    .sidebar-meta {
+      margin-top: 22px;
+      padding: 13px;
+      border-radius: var(--radius-md);
+      background: var(--surface-elev);
+      border: 1px solid var(--border);
+      font-size: 11.8px;
+      color: var(--text-muted);
+    }
+    .sidebar-meta strong { color: var(--text); display: block; margin-bottom: 4px; font-size: 12px; }
+    .sidebar-meta .tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .mini-pill {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.52);
+      z-index: 80;
+    }
+
+    /* Main Content */
+    .main {
+      margin-left: var(--sidebar-w);
+      width: calc(100% - var(--sidebar-w));
+      padding: 28px clamp(18px, 4vw, 52px) 64px;
+    }
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      padding: clamp(28px, 4.5vw, 48px);
+      background: linear-gradient(140deg, var(--surface-elev) 0%, var(--surface) 100%);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 30px;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -90px; right: -90px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(var(--accent-rgb), 0.28) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      bottom: -110px; left: 30%;
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(var(--accent-2-rgb), 0.16) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(var(--accent-rgb), 0.35);
+      color: var(--accent-text);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 3.6vw, 40px);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-lead {
+      font-size: clamp(14.5px, 1.5vw, 16.5px);
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 0 0 22px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-file {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--surface-code);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent-text);
+      margin-bottom: 24px;
+      word-break: break-all;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+    .stat-card {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface-code);
+      border: 1px solid var(--border);
+    }
+    .stat-val {
+      font-size: 21px;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      color: var(--text);
+      line-height: 1.15;
+    }
+    .stat-val span { color: var(--accent); }
+    .stat-lbl {
+      font-size: 11.8px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+      position: relative;
+      z-index: 1;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      color: #fff !important;
+      font-weight: 650;
+      font-size: 13.5px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none !important;
+      box-shadow: 0 8px 20px rgba(var(--accent-rgb), 0.3);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 26px rgba(var(--accent-rgb), 0.4); }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--surface-elev);
+      border: 1px solid var(--border-strong);
+      color: var(--text) !important;
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+      text-decoration: none !important;
+      transition: all var(--transition);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent-text) !important; }
+
+    /* Sections */
+    .guide-section {
+      scroll-margin-top: calc(var(--topbar-h) + 20px);
+      margin-bottom: 34px;
+      padding: clamp(22px, 3.2vw, 32px);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .guide-section.hidden-by-filter { display: none; }
+    .sec-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-icon {
+      width: 42px; height: 42px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(var(--accent-rgb), 0.28);
+      color: var(--accent-text);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .sec-icon svg { width: 21px; height: 21px; }
+    .sec-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-text);
+    }
+    .sec-head h2 {
+      margin: 2px 0 4px;
+      font-size: clamp(20px, 2.3vw, 24px);
+      font-weight: 780;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .sec-desc {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    h3 {
+      font-size: 16px;
+      font-weight: 720;
+      margin: 22px 0 10px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    p { margin: 0 0 12px; }
+    ul.clean, ol.clean { margin: 8px 0 14px; padding-left: 20px; color: var(--text); }
+    ul.clean li, ol.clean li { margin-bottom: 6px; }
+    ul.clean li strong, ol.clean li strong { color: var(--text); }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+
+    .card {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: var(--surface-elev);
+      border: 1px solid var(--border);
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .card:hover { border-color: rgba(var(--accent-rgb), 0.45); transform: translateY(-2px); }
+    .card-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card p { font-size: 13.5px; color: var(--text-muted); margin: 0; }
+
+    .tab-badge-card {
+      padding: 14px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-code);
+      border: 1px solid var(--border);
+      text-align: center;
+      transition: all var(--transition);
+    }
+    .tab-badge-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .tab-badge-card .tb-ico { font-size: 20px; margin-bottom: 5px; display: block; }
+    .tab-badge-card .tb-name { font-weight: 750; font-size: 13.5px; color: var(--accent-text); }
+    .tab-badge-card .tb-desc { font-size: 11.6px; color: var(--text-muted); margin-top: 4px; line-height: 1.4; }
+
+    /* Callouts */
+    .callout {
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      margin: 16px 0;
+      font-size: 13.8px;
+    }
+    .callout strong { color: var(--text); }
+    .callout.warn { border-left-color: var(--warn); background: var(--warn-bg); }
+    .callout.ok { border-left-color: var(--ok); background: var(--ok-bg); }
+    .callout.danger { border-left-color: var(--danger); background: var(--danger-bg); }
+
+    /* Badges & Inline Keycaps */
+    .kbd {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-code);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-text);
+      white-space: nowrap;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill.ok { background: var(--ok-bg); color: var(--ok); }
+    .pill.warn { background: var(--warn-bg); color: var(--warn); }
+    .pill.danger { background: var(--danger-bg); color: var(--danger); }
+    .pill.info { background: var(--info-bg); color: var(--info); }
+    .pill.accent { background: var(--accent-soft); color: var(--accent-text); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      margin: 14px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.4px;
+    }
+    thead {
+      background: var(--surface-elev);
+    }
+    th {
+      text-align: left;
+      padding: 11px 14px;
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tbody tr:nth-child(even) { background: var(--table-stripe); }
+    tbody tr:last-child td { border-bottom: none; }
+
+    /* Formula Display */
+    .formula-box {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--surface-code);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      color: var(--text);
+      margin: 12px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .formula-box .f-label {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+    }
+    .formula-box .f-eq {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      overflow-x: auto;
+    }
+    .formula-box .f-note {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Interactive Flow Pipeline */
+    .flow-svg-wrap {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: var(--surface-code);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      margin: 14px 0 18px;
+    }
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(120px, 1fr));
+      gap: 8px;
+      min-width: 820px;
+    }
+    .flow-node {
+      position: relative;
+      padding: 12px 10px;
+      border-radius: 12px;
+      background: var(--surface-elev);
+      border: 1px solid var(--border);
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .flow-node:hover, .flow-node.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+    .flow-node::after {
+      content: "→";
+      position: absolute;
+      right: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 14px;
+      z-index: 2;
+    }
+    .flow-node:last-child::after { display: none; }
+    .flow-step-no {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .flow-title { font-size: 12px; font-weight: 700; line-height: 1.25; }
+    .flow-sub { font-size: 10.5px; color: var(--text-muted); margin-top: 3px; }
+    .flow-detail-panel {
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      background: var(--surface-elev);
+      border: 1px dashed var(--accent);
+      font-size: 13.5px;
+      margin-bottom: 18px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .flow-detail-badge {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Interactive App Mockup / Sandbox */
+    .sandbox {
+      border-radius: var(--radius-md);
+      background: var(--surface-code);
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+      margin: 18px 0;
+    }
+    .sandbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: var(--surface-elev);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .sandbox-dots { display: flex; gap: 6px; align-items: center; }
+    .sandbox-dots span { width: 9px; height: 9px; border-radius: 50%; background: var(--border-strong); }
+    .sandbox-dots span:nth-child(1) { background: #ef4444; }
+    .sandbox-dots span:nth-child(2) { background: #f59e0b; }
+    .sandbox-dots span:nth-child(3) { background: #10b981; }
+    .sandbox-body { padding: 18px; }
+
+    /* Mockup Cari Controls */
+    .mock-search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .mock-input, .mock-select {
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+    .mock-input:focus, .mock-select:focus { border-color: var(--accent); }
+    .mock-input.grow { flex: 1; min-width: 190px; }
+    .mock-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12.2px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .mock-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .mock-code { font-family: var(--font-mono); font-size: 12px; color: var(--accent-text); font-weight: 700; }
+    .mock-name { font-size: 13.5px; font-weight: 650; }
+    .mock-meta { font-size: 11.5px; color: var(--text-muted); }
+    .mock-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mock-btn {
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-elev);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 650;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all var(--transition);
+    }
+    .mock-btn:hover { border-color: var(--accent); color: var(--accent-text); }
+    .mock-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .mock-toast {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--ok);
+      min-height: 18px;
+      font-weight: 600;
+    }
+
+    /* Sandbox Calculator Grid */
+    .calc-days {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .calc-field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      font-family: var(--font-mono);
+    }
+    .calc-field input {
+      width: 100%;
+      padding: 8px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      text-align: right;
+    }
+    .calc-field input:focus { outline: none; border-color: var(--accent); }
+    .calc-params {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .calc-results {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .calc-out {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .calc-out .co-k { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .calc-out .co-v { font-family: var(--font-mono); font-size: 18px; font-weight: 800; margin-top: 3px; color: var(--text); }
+    .calc-out .co-s { font-size: 11.2px; color: var(--text-dim); margin-top: 2px; }
+    .calc-out.status-ok { border-color: var(--ok); background: var(--ok-bg); }
+    .calc-out.status-warn { border-color: var(--danger); background: var(--danger-bg); }
+
+    /* Stepper */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .step-item {
+      display: flex;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface-elev);
+      border: 1px solid var(--border);
+    }
+    .step-badge {
+      width: 30px; height: 30px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .step-body strong { display: block; font-size: 14px; margin-bottom: 3px; }
+    .step-body p { margin: 0; font-size: 13.3px; color: var(--text-muted); }
+
+    /* Interactive Checklist */
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 12px 0 16px;
+    }
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-code);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.25s ease;
+    }
+    .progress-text {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-text);
+      min-width: 72px;
+      text-align: right;
+    }
+    .check-group-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-text);
+      margin: 16px 0 8px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-elev);
+      border: 1px solid var(--border);
+      margin-bottom: 6px;
+      cursor: pointer;
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .check-item:hover { border-color: var(--accent); }
+    .check-item input[type="checkbox"] {
+      width: 17px; height: 17px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .check-item span { font-size: 13.4px; }
+    .check-item.done { opacity: 0.65; }
+    .check-item.done span { text-decoration: line-through; }
+
+    /* Role Cards */
+    .role-card {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: var(--surface-elev);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+    }
+    .role-card.pml { border-top-color: var(--accent-2); }
+    .role-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .role-head h4 { margin: 0; font-size: 16px; font-weight: 780; }
+
+    /* Accordion FAQ */
+    .faq-item {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-elev);
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      padding: 14px 16px;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 680;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .faq-q:hover { color: var(--accent-text); }
+    .faq-arrow {
+      transition: transform var(--transition);
+      color: var(--accent);
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .faq-item.open .faq-arrow { transform: rotate(180deg); }
+    .faq-a {
+      display: none;
+      padding: 0 16px 15px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Footer */
+    .footer {
+      margin-top: 32px;
+      padding: 24px 28px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .watermark-box {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(var(--accent-rgb), 0.3);
+      color: var(--accent-text);
+      font-size: 12.2px;
+      font-weight: 650;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .menu-btn { display: inline-flex; }
+      .sidebar { transform: translateX(-100%); box-shadow: var(--shadow-lg); }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-backdrop.open { display: block; }
+      .main { margin-left: 0; width: 100%; }
+      .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .calc-params, .calc-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .calc-days { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .calc-params, .calc-results { grid-template-columns: 1fr; }
+      .topbar-controls .hide-sm { display: none; }
+      .brand-sub { display: none; }
+      .flow-detail-panel { flex-direction: column; }
+    }
+
+    /* Print Stylesheet — Clean White Paper Output */
+    @media print {
+      :root, [data-theme="dark"], [data-theme="light"] {
+        --bg: #ffffff !important;
+        --bg-mesh: none !important;
+        --surface: #ffffff !important;
+        --surface-elev: #f8fafc !important;
+        --surface-code: #f1f5f9 !important;
+        --border: #cbd5e1 !important;
+        --border-strong: #94a3b8 !important;
+        --text: #0f172a !important;
+        --text-muted: #334155 !important;
+        --text-dim: #475569 !important;
+        --accent-soft: #eff6ff !important;
+        --accent-text: #1d4ed8 !important;
+      }
+      #readProgress, .topbar, .sidebar, .sidebar-backdrop, .hero-actions, .mock-toast { display: none !important; }
+      .main { margin: 0 !important; width: 100% !important; padding: 0 !important; }
+      .container { max-width: 100% !important; }
+      .guide-section, .hero { break-inside: avoid; box-shadow: none !important; border: 1px solid #cbd5e1 !important; margin-bottom: 18px !important; }
+      .faq-a { display: block !important; }
+      .flow-steps { min-width: 0; grid-template-columns: repeat(4, 1fr); }
+      .flow-node::after { display: none; }
+      body { font-size: 11.5pt; background: #fff !important; color: #0f172a !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="readProgress"></div>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" id="menuBtn" aria-label="Buka navigasi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="brand">
+        <div class="brand-mark">3376</div>
+        <div class="brand-text">
+          <span class="brand-title">Panduan Kamus SPKRT 2027</span>
+          <span class="brand-sub">Kota Tegal · Manual Operasional PPL &amp; PML</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <div class="accent-group" title="Pilih aksen warna (selaras tema aplikasi)">
+        <button class="accent-dot active" data-set-accent="blue" aria-label="Tema Biru"></button>
+        <button class="accent-dot" data-set-accent="emerald" aria-label="Tema Zamrud"></button>
+        <button class="accent-dot" data-set-accent="amber" aria-label="Tema Amber"></button>
+      </div>
+      <button class="ctrl-btn" id="themeBtn" title="Ganti Mode Gelap / Terang">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <span class="hide-sm" id="themeLabel">Terang</span>
+      </button>
+      <button class="ctrl-btn" onclick="window.print()" title="Cetak atau Simpan PDF">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <span class="hide-sm">Cetak / PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="backdrop"></div>
+
+  <div class="shell">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="docFilter" placeholder="Cari topik di panduan..." aria-label="Cari topik di panduan" />
+      </div>
+
+      <div class="nav-label">Navigasi Panduan</div>
+      <ul class="nav-list" id="navList">
+        <li><a class="nav-link active" href="#ringkasan"><span class="nav-num">01</span>Pengenalan &amp; Kegunaan</a></li>
+        <li><a class="nav-link" href="#alur-otomatisasi"><span class="nav-num">02</span>Alur &amp; Otomatisasi</a></li>
+        <li><a class="nav-link" href="#tab-cari"><span class="nav-num">03</span>Cara Pakai: Pencarian</a></li>
+        <li><a class="nav-link" href="#tab-kalk"><span class="nav-num">04</span>Cara Pakai: Kalk LK</a></li>
+        <li><a class="nav-link" href="#tab-keranjang"><span class="nav-num">05</span>Cara Pakai: Keranjang</a></li>
+        <li><a class="nav-link" href="#fitur-pendukung"><span class="nav-num">06</span>Favorit, Tema &amp; PWA</a></li>
+        <li><a class="nav-link" href="#implementasi"><span class="nav-num">07</span>Implementasi PPL &amp; PML</a></li>
+        <li><a class="nav-link" href="#checklist"><span class="nav-num">08</span>Checklist &amp; Rollout</a></li>
+        <li><a class="nav-link" href="#faq"><span class="nav-num">09</span>FAQ &amp; Troubleshooting</a></li>
+      </ul>
+
+      <div class="sidebar-meta">
+        <strong>Identitas Berkas Utama</strong>
+        <span class="mono" style="font-size:10.7px; word-break:break-all; color:var(--accent-text);">Kamus_SPKRT_2027_Kota_Tegal_3376_PWA_LOCKED.html</span>
+        <div class="tag-row">
+          <span class="mini-pill">Offline</span>
+          <span class="mini-pill">PWA</span>
+          <span class="mini-pill">Kode 3376</span>
+          <span class="mini-pill">40.989 Item</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+      <div class="container">
+
+        <!-- HERO -->
+        <section class="hero">
+          <div class="hero-eyebrow">● BUKU PETUNJUK OPERASIONAL · SPKRT 2027 KOTA TEGAL</div>
+          <h1>Panduan Penggunaan Aplikasi Kamus SPKRT 2027</h1>
+          <p class="hero-lead">
+            Pegangan lengkap dan praktis untuk memahami fungsi, alur kerja otomatis, serta cara mengoperasikan fitur <strong>Pencarian (Buku 5)</strong>, <strong>Kalkulator VPKRT27-LK</strong>, dan <strong>Keranjang</strong> sebelum entri akhir ke aplikasi resmi <strong>FASIH Mobile</strong> — dirancang khusus untuk petugas <strong>PPL</strong> dan <strong>PML</strong> Kota Tegal.
+          </p>
+          <div class="hero-file">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+            Kamus_SPKRT_2027_Kota_Tegal_3376_PWA_LOCKED.html
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-card">
+              <div class="stat-val">40.989</div>
+              <div class="stat-lbl">Rincian komoditas Buku 5 tersimpan luring</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val">±30<span>%</span></div>
+              <div class="stat-lbl">Ambang peringatan otomatis deviasi harga</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val">5 <span>Tab</span></div>
+              <div class="stat-lbl">Cari, Kalk LK, Keranjang, Favorit, Panduan</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val">100<span>%</span></div>
+              <div class="stat-lbl">Berjalan offline dalam 1 berkas HTML</div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn-primary" href="#alur-otomatisasi">Pelajari Alur &amp; Otomatisasi →</a>
+            <a class="btn-ghost" href="#tab-kalk">Coba Simulasi Kalk LK</a>
+            <a class="btn-ghost" href="#implementasi">Lihat SOP PPL &amp; PML</a>
+          </div>
+        </section>
+
+        <!-- 01: PENGENALAN & KEGUNAAN -->
+        <section class="guide-section" id="ringkasan" data-keywords="pengenalan tujuan kegunaan manfaat buku 1 2 3 4 5 fasih mobile kota tegal 3376 offline decompressionstream">
+          <div class="sec-head">
+            <div class="sec-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+            <div>
+              <div class="sec-kicker">Bagian 01 · Fondasi</div>
+              <h2>Untuk Apa Aplikasi Ini &amp; Apa Kegunaannya?</h2>
+              <p class="sec-desc">Memahami posisi aplikasi sebagai alat bantu lapangan (<em>companion tool</em>) pendamping FASIH Mobile.</p>
+            </div>
+          </div>
+
+          <p>
+            <strong>Kamus SPKRT 2027 Kota Tegal (3376)</strong> adalah aplikasi web progresif (<em>Progressive Web App</em> / PWA) dalam satu berkas HTML mandiri yang berfungsi sebagai <strong>alat bantu kerja lapangan (<em>companion tool</em>)</strong> bagi petugas SPKRT 2027. Aplikasi ini <strong>tidak menggantikan</strong> aplikasi resmi BPS (<strong>FASIH Mobile</strong>), melainkan mempercepat pekerjaan persiapan, pencocokan kode, penghitungan konversi, serta validasi kewajaran sebelum data dimasukkan ke FASIH Mobile.
+          </p>
+
+          <div class="grid-3" style="margin: 16px 0 20px;">
+            <div class="card">
+              <div class="card-title">⚡ Pencarian Kode Super Cepat</div>
+              <p>Menggantikan pencarian manual di PDF atau buku cetak <strong>Buku 5</strong>. Seluruh <strong>40.989 rincian kode 10 digit</strong> dapat dicari secara instan tanpa sinyal internet.</p>
+            </div>
+            <div class="card">
+              <div class="card-title">🧮 Hitung &amp; Konversi Bebas Salah</div>
+              <p>Mengotomatisasi penjumlahan konsumsi harian <strong>H1–H7</strong>, konversi satuan setempat ke satuan standar, serta pengisian logika <strong>Kolom 13, 16, dan 24</strong> pada VPKRT27-LK.</p>
+            </div>
+            <div class="card">
+              <div class="card-title">🛡️ Pengaman Kualitas Sejak Awal</div>
+              <p>Mendeteksi lebih dini potensi salah harga melalui peringatan deviasi <strong>±30%</strong> terhadap harga referensi serta merapikan sesi responden di <strong>Keranjang</strong>.</p>
+            </div>
+          </div>
+
+          <h3>Struktur 5 Tab Navigasi Utama</h3>
+          <div class="grid-5">
+            <div class="tab-badge-card">
+              <span class="tb-ico">🔍</span>
+              <div class="tb-name">Cari</div>
+              <div class="tb-desc">Pencarian Buku 5, filter 01–12, sub-kelas &amp; kirim kode.</div>
+            </div>
+            <div class="tab-badge-card">
+              <span class="tb-ico">🧮</span>
+              <div class="tb-name">Kalk LK</div>
+              <div class="tb-desc">Otomatisasi H1–H7, Kolom 13/16/24 &amp; cek ±30%.</div>
+            </div>
+            <div class="tab-badge-card">
+              <span class="tb-ico">🛒</span>
+              <div class="tb-name">Keranjang</div>
+              <div class="tb-desc">Rekap sesi responden &amp; ekspor CSV / JSON.</div>
+            </div>
+            <div class="tab-badge-card">
+              <span class="tb-ico">⭐</span>
+              <div class="tb-name">Favorit</div>
+              <div class="tb-desc">Akses cepat komoditas yang sering muncul.</div>
+            </div>
+            <div class="tab-badge-card">
+              <span class="tb-ico">📘</span>
+              <div class="tb-name">Panduan</div>
+              <div class="tb-desc">Rujukan ringkas aturan &amp; petunjuk di dalam app.</div>
+            </div>
+          </div>
+
+          <h3>Keterkaitan dengan Pedoman Resmi SPKRT 2027</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:120px;">Pedoman</th>
+                  <th>Cakupan Resmi</th>
+                  <th>Perannya dalam Penggunaan Aplikasi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="kbd">Buku 1</span></td>
+                  <td>Penjelasan umum &amp; tata laksana lapangan</td>
+                  <td>Menjadi acuan etika wawancara, alur kunjungan, dan tugas PPL/PML.</td>
+                </tr>
+                <tr>
+                  <td><span class="kbd">Buku 2</span></td>
+                  <td>Dokumen <strong>VPKRT27-BL</strong> &amp; <strong>VPKRT27-BLp</strong></td>
+                  <td>Sumber pencatatan pengeluaran bulanan yang kodenya dicocokkan melalui tab <span class="kbd">Cari</span>.</td>
+                </tr>
+                <tr>
+                  <td><span class="kbd">Buku 3</span></td>
+                  <td>Dokumen <strong>HR, HRp, KK, LK, dan S</strong></td>
+                  <td>Dasar langsung perhitungan otomatis <span class="kbd">Kalk LK</span> serta acuan konversi satuan <strong>VPKRT27-KK</strong>.</td>
+                </tr>
+                <tr>
+                  <td><span class="kbd">Buku 4</span></td>
+                  <td>Pemeriksaan dokumen, validasi &amp; kewajaran</td>
+                  <td>Acuan batas maksimum konsumsi per kapita, konsistensi antar dokumen, dan kewajaran harga pasar.</td>
+                </tr>
+                <tr>
+                  <td><span class="kbd">Buku 5</span></td>
+                  <td>Master Kode Komoditas &amp; Kualitas (10 digit)</td>
+                  <td>Basis data utama (<strong>40.989 rincian</strong>) yang tertanam terkompresi di dalam tab <span class="kbd">Cari</span>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout ok">
+            <strong>Integritas &amp; Keamanan Identitas:</strong> Berkas aplikasi dilengkapi <em>watermark</em> resmi <em>“Dibuat di Tegal oleh Kharizal A th 2027 untuk teman-teman petugas SPKRT 2027 Kota Tegal”</em> yang dilindungi skrip anti-modifikasi agar versi lapangan tetap seragam dan tidak berubah secara tidak sengaja.
+          </div>
+        </section>
+
+        <!-- 02: ALUR & OTOMATISASI -->
+        <section class="guide-section" id="alur-otomatisasi" data-keywords="alur workflow otomatisasi decompressionstream auto fill kol 13 16 24 deviasi harga export csv json fasih">
+          <div class="sec-head">
+            <div class="sec-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div>
+              <div class="sec-kicker">Bagian 02 · Arsitektur Alur Kerja</div>
+              <h2>Alur Kerja End-to-End &amp; Mekanisme Otomatisasi</h2>
+              <p class="sec-desc">Klik setiap tahap pada diagram di bawah untuk melihat bagaimana data mengalir otomatis dari catatan kertas hingga siap masuk FASIH Mobile.</p>
+            </div>
+          </div>
+
+          <div class="flow-svg-wrap">
+            <div class="flow-steps" id="flowSteps">
+              <div class="flow-node active" data-step="1">
+                <div class="flow-step-no">TAHAP 1</div>
+                <div class="flow-title">Catatan Lapangan</div>
+                <div class="flow-sub">BL/BLp, HR/HRp, S</div>
+              </div>
+              <div class="flow-node" data-step="2">
+                <div class="flow-step-no">TAHAP 2</div>
+                <div class="flow-title">Tab Cari</div>
+                <div class="flow-sub">Buku 5 (40.989)</div>
+              </div>
+              <div class="flow-node" data-step="3">
+                <div class="flow-step-no">TAHAP 3</div>
+                <div class="flow-title">Tombol → LK</div>
+                <div class="flow-sub">Kirim otomatis</div>
+              </div>
+              <div class="flow-node" data-step="4">
+                <div class="flow-step-no">TAHAP 4</div>
+                <div class="flow-title">Tab Kalk LK</div>
+                <div class="flow-sub">Kol 13, 16, 24</div>
+              </div>
+              <div class="flow-node" data-step="5">
+                <div class="flow-step-no">TAHAP 5</div>
+                <div class="flow-title">Tab Keranjang</div>
+                <div class="flow-sub">Rekap sesi ruta</div>
+              </div>
+              <div class="flow-node" data-step="6">
+                <div class="flow-step-no">TAHAP 6</div>
+                <div class="flow-title">CSV / JSON</div>
+                <div class="flow-sub">Laporan &amp; backup</div>
+              </div>
+              <div class="flow-node" data-step="7">
+                <div class="flow-step-no">TAHAP 7</div>
+                <div class="flow-title">PML &amp; FASIH</div>
+                <div class="flow-sub">Entri resmi final</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flow-detail-panel" id="flowDetail">
+            <div class="flow-detail-badge" id="flowDetailBadge">TAHAP 1</div>
+            <div>
+              <strong id="flowDetailTitle" style="display:block; margin-bottom:4px;">Pengumpulan Catatan Responden (PPL)</strong>
+              <span id="flowDetailBody" style="color:var(--text-muted);">PPL mengumpulkan catatan harian (VPKRT27-BL/BLp dan VPKRT27-HR/HRp) serta hasil wawancara triwulanan (VPKRT27-S). Di tahap ini barang masih berupa nama lokal, ukuran setempat, dan catatan harga pembelian atau konsumsi rumah tangga selama H1–H7.</span>
+            </div>
+          </div>
+
+          <h3>6 Otomatisasi Utama di Balik Layar</h3>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">1. Dekompresi Luring (<span class="mono" style="font-size:12.5px;">DecompressionStream</span>)</div>
+              <p>Seluruh 40.989 baris Buku 5 dikompresi agar ukuran file HTML tetap ramping dan mudah dibagikan lewat WhatsApp/Telegram. Saat dibuka, browser mengekstraknya langsung di memori perangkat menggunakan API bawaan <code>DecompressionStream</code> — tanpa server dan tanpa kuota.</p>
+            </div>
+            <div class="card">
+              <div class="card-title">2. Transfer Instan Kode (<span class="kbd">→ LK</span>)</div>
+              <p>Menekan tombol <span class="kbd">→ LK</span> di hasil pencarian langsung memindahkan kode komoditas 10 digit dan konteks item ke tab <span class="kbd">Kalk LK</span>. Otomatisasi ini memutus kesalahan umum akibat salah salin angka kode yang panjang.</p>
+            </div>
+            <div class="card">
+              <div class="card-title">3. Kalkulasi Otomatis VPKRT27-LK</div>
+              <p>Menginput angka harian <strong>H1–H7</strong> otomatis menjumlahkan <strong>Kolom (13)</strong>, mengalikan dengan faktor konversi menjadi <strong>Kolom (16)</strong>, serta menghitung total nilai rupiah atau imputasi pada <strong>Kolom (24)</strong> secara <em>real-time</em>.</p>
+            </div>
+            <div class="card">
+              <div class="card-title">4. Sensor Deviasi Harga (±30%)</div>
+              <p>Aplikasi otomatis membandingkan harga satuan yang dimasukkan petugas terhadap harga referensi. Apabila selisih melewati <strong>±30%</strong>, sistem memicu peringatan visual sehingga petugas dapat langsung mengklarifikasi apakah kualitas/satuan keliru atau memang harga lokal berbeda.</p>
+            </div>
+            <div class="card">
+              <div class="card-title">5. Rekap &amp; Pengemasan Sesi Responden</div>
+              <p>Setiap item yang selesai dihitung atau dipilih dapat masuk ke tab <span class="kbd">Keranjang</span> sebagai daftar kerja satu sesi responden — lengkap dengan aksi tambah/tinjau sebelum dipindahkan secara berurutan ke <strong>FASIH Mobile</strong>.</p>
+            </div>
+            <div class="card">
+              <div class="card-title">6. Ekspor Ganda (<span class="kbd">CSV</span> &amp; <span class="kbd">JSON</span>)</div>
+              <p>Satu klik langsung membungkus seluruh isi Keranjang menjadi <strong>CSV</strong> (terbaca rapi di Excel untuk laporan dan pengecekan PML) atau <strong>JSON</strong> (cadangan terstruktur untuk arsip/keamanan data harian).</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03: CARA PAKAI PENCARIAN -->
+        <section class="guide-section" id="tab-cari" data-keywords="cari pencarian buku 5 filter kelompok 01 12 sub kelas pencarian ketat strict salin 10 3 digit favorit tombol">
+          <div class="sec-head">
+            <div class="sec-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </div>
+            <div>
+              <div class="sec-kicker">Bagian 03 · Tab Cari</div>
+              <h2>Cara Pakai Fitur Pencarian (Database Buku 5)</h2>
+              <p class="sec-desc">Menemukan kode komoditas 10 digit &amp; 3 digit secara akurat dari 40.989 rincian Buku 5 tanpa koneksi internet.</p>
+            </div>
+          </div>
+
+          <h3>Untuk Apa &amp; Kegunaannya?</h3>
+          <p>
+            Di lapangan, nama barang yang ditulis responden sering bersifat umum atau menggunakan istilah daerah (misalnya “beras warung”, “mie rebus”, “sabun cair botol”). Tab <span class="kbd">Cari</span> membantu petugas mempersempit <strong>40.989 rincian Buku 5</strong> menjadi satu kode 10 digit yang paling tepat sesuai kualitas, jenis, dan kelompok pengeluarannya — sehingga tidak terjadi salah kode yang dapat memicu penolakan (<em>reject</em>) saat diperiksa PML.
+          </p>
+
+          <div class="steps">
+            <div class="step-item">
+              <div class="step-badge">1</div>
+              <div class="step-body">
+                <strong>Ketik Kata Kunci Utama</strong>
+                <p>Masukkan nama barang/jasa yang spesifik (misalnya merek, jenis kemasan, atau sifat olahan). Mulai dari 1–2 kata agar hasil langsung terlihat, lalu tambahkan kata pemilah jika daftar terlalu panjang.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-badge">2</div>
+              <div class="step-body">
+                <strong>Persempit dengan Filter Kelompok (01–12) &amp; Sub-Kelas</strong>
+                <p>Gunakan filter <strong>Kelompok 01–12</strong> dan lanjutkan ke <strong>Sub-kelas</strong> agar tidak tertukar antara bahan mentah, makanan jadi, minuman, atau jasa. Langkah ini jauh lebih cepat dibandingkan menggulir ratusan hasil.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-badge">3</div>
+              <div class="step-body">
+                <strong>Aktifkan “Pencarian Ketat” Saat Diperlukan</strong>
+                <p>Gunakan mode <strong>Pencarian Ketat</strong> ketika hasil biasa terlalu banyak memuat kata mirip. Mode ini menyaring hasil agar hanya menampilkan item yang benar-benar cocok dengan frasa/kata yang Anda masukkan.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-badge">4</div>
+              <div class="step-body">
+                <strong>Pilih Tombol Aksi Sesuai Kebutuhan</strong>
+                <p>Gunakan tombol yang tersedia tepat pada kartu hasil komoditas (lihat tabel fungsi tombol di bawah).</p>
+              </div>
+            </div>
+          </div>
+
+          <h3>Fungsi Setiap Tombol pada Hasil Pencarian</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:170px;">Tombol</th>
+                  <th>Fungsi Otomatis</th>
+                  <th>Kapan Sebaiknya Digunakan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="kbd">Salin 10/3 digit</span></td>
+                  <td>Menyalin kode lengkap 10 digit atau kode kelompok 3 digit ke <em>clipboard</em> HP/laptop.</td>
+                  <td>Saat Anda ingin langsung menempelkan (<em>paste</em>) kode ke aplikasi <strong>FASIH Mobile</strong> atau dokumen catatan lain tanpa perlu menghitung di Kalk LK.</td>
+                </tr>
+                <tr>
+                  <td><span class="kbd">→ LK</span></td>
+                  <td>Mengirim komoditas beserta kodenya langsung ke tab <span class="kbd">Kalk LK</span>.</td>
+                  <td>Saat komoditas perlu dihitung akumulasi harian <strong>H1–H7</strong>, dikonversi satuannya, atau dicek deviasi harga ±30%-nya untuk <strong>VPKRT27-LK</strong>.</td>
+                </tr>
+                <tr>
+                  <td><span class="kbd">+ Keranjang</span></td>
+                  <td>Memasukkan item ke dalam daftar rekap sesi responden di tab <span class="kbd">Keranjang</span>.</td>
+                  <td>Saat item sudah jelas kodenya (misalnya dari VPKRT27-BL/S) dan ingin langsung direkap dalam daftar sesi responden.</td>
+                </tr>
+                <tr>
+                  <td><span class="kbd">★ Favorit</span></td>
+                  <td>Menyimpan komoditas ke tab <span class="kbd">Favorit</span> sebagai pintasan permanen lokal.</td>
+                  <td>Untuk komoditas yang sangat sering muncul di rumah tangga wilayah tugas Kota Tegal sehingga wawancara berikutnya lebih cepat.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Interactive Mockup Tab Cari -->
+          <div class="sandbox">
+            <div class="sandbox-bar">
+              <div class="sandbox-dots"><span></span><span></span><span></span><strong style="margin-left:8px;">Simulasi Latihan — Gambaran Interaksi Tab Cari</strong></div>
+              <span class="pill accent">Data Ilustrasi Latihan</span>
+            </div>
+            <div class="sandbox-body">
+              <div class="mock-search-row">
+                <input type="text" id="mockQuery" class="mock-input grow" placeholder="Coba ketik: beras, telur, minyak, gula..." />
+                <select id="mockGroup" class="mock-select">
+                  <option value="all">Semua Kelompok (01–12)</option>
+                  <option value="01">Kelompok 01 · Makanan &amp; Minuman</option>
+                  <option value="02">Kelompok 02 · Rokok / Tembakau</option>
+                </select>
+                <label class="mock-toggle">
+                  <input type="checkbox" id="mockStrict" /> Pencarian Ketat
+                </label>
+              </div>
+              <div id="mockResults"></div>
+              <div class="mock-toast" id="mockToast"></div>
+              <p style="font-size:11.5px; color:var(--text-dim); margin:8px 0 0;">
+                <em>Catatan: Item dan kode di simulasi latihan ini hanya ilustrasi untuk mempraktikkan alur tombol. Untuk kode resmi 10 digit, selalu gunakan berkas aplikasi <code>Kamus_SPKRT_2027_Kota_Tegal_3376_PWA_LOCKED.html</code>.</em>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04: CARA PAKAI KALKULATOR VPKRT27-LK -->
+        <section class="guide-section" id="tab-kalk" data-keywords="kalk lk kalkulator vpkrt27-lk kolom 13 16 24 h1 h7 konversi satuan deviasi 30 persen harga referensi buku 4 per kapita">
+          <div class="sec-head">
+            <div class="sec-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10"/><line x1="12" y1="10" x2="12" y2="10"/><line x1="16" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="8" y2="14"/><line x1="12" y1="14" x2="12" y2="14"/><line x1="16" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
+            </div>
+            <div>
+              <div class="sec-kicker">Bagian 04 · Tab Kalk LK</div>
+              <h2>Cara Pakai Kalkulator Otomatis VPKRT27-LK</h2>
+              <p class="sec-desc">Otomatisasi penjumlahan H1–H7, konversi satuan ke Kolom (16), nilai Kolom (24), dan sensor deviasi harga ±30%.</p>
+            </div>
+          </div>
+
+          <h3>Untuk Apa &amp; Kegunaannya?</h3>
+          <p>
+            Kesalahan paling sering pada pengolahan <strong>VPKRT27-LK</strong> terjadi saat petugas menjumlahkan tujuh kolom harian secara manual, lupa mengalikan faktor konversi dari satuan setempat (ikat, bungkus, gelas, potong) ke satuan standar, atau tidak menyadari salah ketik angka nol pada harga. Tab <span class="kbd">Kalk LK</span> menghilangkan hitungan berulang tersebut sekaligus menjadi <strong>pengingat otomatis</strong> terhadap kewajaran harga.
+          </p>
+
+          <h3>Penjelasan Kolom &amp; Rumus Otomatis</h3>
+          <div class="grid-3" style="margin-bottom:14px;">
+            <div class="card">
+              <div class="card-title"><span class="pill accent">Kolom (13)</span></div>
+              <p><strong>Kuantitas Harian Satuan Setempat.</strong> Penjumlahan otomatis konsumsi harian responden dari <strong>H1 hingga H7</strong> masih dalam satuan setempat sesuai catatan harian.</p>
+            </div>
+            <div class="card">
+              <div class="card-title"><span class="pill info">Kolom (16)</span></div>
+              <p><strong>Kuantitas Standar Terkonversi.</strong> Hasil perkalian otomatis total konsumsi harian dengan <strong>faktor konversi</strong> (merujuk dokumen <strong>VPKRT27-KK</strong>).</p>
+            </div>
+            <div class="card">
+              <div class="card-title"><span class="pill ok">Kolom (24)</span></div>
+              <p><strong>Total Nilai / Imputasi Harga.</strong> Penjumlahan otomatis nilai konsumsi atau hasil imputasi harga satuan untuk memperoleh total nilai rupiah mingguan.</p>
+            </div>
+          </div>
+
+          <div class="formula-box">
+            <span class="f-label">Rumus Otomatis Utama VPKRT27-LK</span>
+            <div class="f-eq">Kolom (13) = H1 + H2 + H3 + H4 + H5 + H6 + H7</div>
+            <div class="f-eq">Kolom (16) = Kolom (13) × Faktor Konversi</div>
+            <div class="f-eq">Kolom (24) = Total Nilai Pembelian / (Kolom (16) × Harga Satuan Imputasi)</div>
+            <span class="f-note">Cek batas kewajaran konsumsi mingguan per kapita sesuai <strong>Buku 4</strong>:</span>
+            <div class="f-eq" style="color:var(--accent-text);">Y = Jumlah Kolom (16) Dokumen LK ÷ Jumlah Anggota Ruta Plus</div>
+            <span class="f-note">Nilai <strong>Y</strong> wajib diperiksa terhadap batas maksimum konsumsi per kapita yang tercantum di Buku 4 BPS.</span>
+          </div>
+
+          <h3>Arti Peringatan Deviasi Harga ±30%</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:170px;">Status Deviasi</th>
+                  <th>Makna Validasi</th>
+                  <th>Tindakan Petugas</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="pill ok">Wajar (-30% s.d. +30%)</span></td>
+                  <td>Harga input masih berada dalam rentang normal harga referensi.</td>
+                  <td>Lanjutkan dan simpan hasil perhitungan ke <span class="kbd">Keranjang</span> atau entri ke FASIH Mobile.</td>
+                </tr>
+                <tr>
+                  <td><span class="pill danger">Peringatan (&gt; ±30%)</span></td>
+                  <td>Harga terlalu jauh di atas atau di bawah harga referensi (indikasi salah satuan, kurang/lebih nol, atau kualitas berbeda).</td>
+                  <td><strong>Jangan langsung diabaikan.</strong> Verifikasi ulang: (1) Apakah satuan cocok? (2) Apakah jumlah nol benar? (3) Jika memang harga riil di pasar/warung setempat, catat alasan klarifikasi untuk pemeriksaan PML.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Interactive Training Sandbox Calculator -->
+          <div class="sandbox">
+            <div class="sandbox-bar">
+              <div class="sandbox-dots"><span></span><span></span><span></span><strong style="margin-left:8px;">Sandbox Latihan Interaktif — Simulasi Kalk LK</strong></div>
+              <button class="mock-btn" id="resetCalcBtn" type="button">Reset Contoh</button>
+            </div>
+            <div class="sandbox-body">
+              <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">
+                Ubah angka konsumsi harian (<strong>H1–H7</strong>), <strong>faktor konversi</strong>, <strong>harga satuan</strong>, atau <strong>harga referensi</strong> untuk merasakan cara kerja otomatisasi Kolom 13, 16, 24 dan detektor ±30%:
+              </p>
+              <div class="calc-days">
+                <div class="calc-field"><label for="h1">H1</label><input id="h1" type="number" step="0.1" min="0" value="1"></div>
+                <div class="calc-field"><label for="h2">H2</label><input id="h2" type="number" step="0.1" min="0" value="0"></div>
+                <div class="calc-field"><label for="h3">H3</label><input id="h3" type="number" step="0.1" min="0" value="2"></div>
+                <div class="calc-field"><label for="h4">H4</label><input id="h4" type="number" step="0.1" min="0" value="0"></div>
+                <div class="calc-field"><label for="h5">H5</label><input id="h5" type="number" step="0.1" min="0" value="1"></div>
+                <div class="calc-field"><label for="h6">H6</label><input id="h6" type="number" step="0.1" min="0" value="0"></div>
+                <div class="calc-field"><label for="h7">H7</label><input id="h7" type="number" step="0.1" min="0" value="1"></div>
+              </div>
+              <div class="calc-params">
+                <div class="calc-field"><label for="conv">Faktor Konversi</label><input id="conv" type="number" step="0.01" min="0" value="0.5"></div>
+                <div class="calc-field"><label for="price">Harga / Satuan Std (Rp)</label><input id="price" type="number" step="500" min="0" value="15000"></div>
+                <div class="calc-field"><label for="refPrice">Harga Referensi (Rp)</label><input id="refPrice" type="number" step="500" min="0" value="14000"></div>
+                <div class="calc-field"><label for="art">Jumlah ART Plus</label><input id="art" type="number" step="1" min="1" value="4"></div>
+              </div>
+              <div class="calc-results">
+                <div class="calc-out">
+                  <div class="co-k">Kolom (13)</div>
+                  <div class="co-v" id="outK13">5,00</div>
+                  <div class="co-s">Total satuan setempat (H1–H7)</div>
+                </div>
+                <div class="calc-out">
+                  <div class="co-k">Kolom (16)</div>
+                  <div class="co-v" id="outK16">2,50</div>
+                  <div class="co-s">Per kapita (Y): <strong id="outY">0,63</strong> / mgg</div>
+                </div>
+                <div class="calc-out">
+                  <div class="co-k">Kolom (24)</div>
+                  <div class="co-v" id="outK24">Rp 37.500</div>
+                  <div class="co-s">Nilai total / imputasi</div>
+                </div>
+                <div class="calc-out status-ok" id="outDevBox">
+                  <div class="co-k">Deviasi Harga</div>
+                  <div class="co-v" id="outDev">+7,1%</div>
+                  <div class="co-s" id="outDevMsg">Status: Wajar (±30%)</div>
+                </div>
+              </div>
+              <p style="font-size:11.5px; color:var(--text-dim); margin:10px 0 0;">
+                <em>Tip latihan: Coba ubah “Harga / Satuan Std” menjadi <strong>22000</strong> atau <strong>8000</strong> untuk melihat peringatan deviasi &gt; ±30% aktif secara otomatis.</em>
+              </p>
+            </div>
+          </div>
+
+          <div class="callout warn">
+            <strong>Kaitan dengan VPKRT27-KK:</strong> Jika di lapangan muncul satuan unik/lokal yang belum tertera konversinya (misalnya ukuran gelas warung tertentu atau bungkus lokal), petugas tidak boleh menebak. Konfirmasikan ukuran standar tersebut dengan <strong>PML</strong> untuk dicatat/dikelola melalui <strong>VPKRT27-KK</strong> sebelum memasukkan faktor konversi.
+          </div>
+        </section>
+
+        <!-- 05: CARA PAKAI KERANJANG -->
+        <section class="guide-section" id="tab-keranjang" data-keywords="keranjang rekap sesi responden ekspor csv json backup laporan excel arsip staging fasih mobile">
+          <div class="sec-head">
+            <div class="sec-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            </div>
+            <div>
+              <div class="sec-kicker">Bagian 05 · Tab Keranjang</div>
+              <h2>Cara Pakai Fitur Keranjang &amp; Ekspor CSV / JSON</h2>
+              <p class="sec-desc">Area rekapitulasi sementara (<em>staging area</em>) per sesi responden agar entri ke FASIH Mobile rapi, cepat, dan tercadangkan.</p>
+            </div>
+          </div>
+
+          <h3>Untuk Apa &amp; Kegunaannya?</h3>
+          <p>
+            Bayangkan <span class="kbd">Keranjang</span> seperti keranjang belanja sebelum menuju kasir. Setiap komoditas yang selesai Anda temukan kodenya di <span class="kbd">Cari</span> atau dihitung di <span class="kbd">Kalk LK</span> dikumpulkan dalam satu daftar terstruktur untuk <strong>satu sesi responden</strong>. Dengan demikian, petugas tidak perlu bolak-balik mencari ulang item yang sama saat membuka <strong>FASIH Mobile</strong> — cukup baca daftar Keranjang secara berurutan dari atas ke bawah.
+          </p>
+
+          <div class="steps">
+            <div class="step-item">
+              <div class="step-badge">1</div>
+              <div class="step-body">
+                <strong>Kumpulkan Seluruh Item Satu Rumah Tangga</strong>
+                <p>Selama memproses dokumen satu responden, kirimkan semua rincian yang sudah tervalidasi dari <span class="kbd">Cari</span> atau <span class="kbd">Kalk LK</span> ke <span class="kbd">Keranjang</span>.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-badge">2</div>
+              <div class="step-body">
+                <strong>Lakukan Pemeriksaan Cepat (Self-QC)</strong>
+                <p>Sebelum berpindah ke FASIH Mobile, cek kembali isi daftar di Keranjang: pastikan tidak ada item ganda, kode 10 digit sudah sesuai kualitas, kuantitas tidak tertukar satuan, dan tidak ada catatan peringatan deviasi ±30% yang terlewat.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-badge">3</div>
+              <div class="step-body">
+                <strong>Ekspor Sebagai Laporan atau Cadangan</strong>
+                <p>Simpan hasil rekap sesi dengan tombol ekspor <strong>CSV</strong> (untuk dibuka di spreadsheet/laporan) dan/atau <strong>JSON</strong> (untuk cadangan data utuh sebelum membersihkan sesi berikutnya).</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-badge">4</div>
+              <div class="step-body">
+                <strong>Entri Bersih ke FASIH Mobile &amp; Mulai Sesi Baru</strong>
+                <p>Salin data dari Keranjang yang sudah rapi ke FASIH Mobile. Setelah terkonfirmasi tersimpan di FASIH Mobile dan file backup telah diamankan, barulah kosongkan Keranjang agar tidak tercampur dengan responden berikutnya.</p>
+              </div>
+            </div>
+          </div>
+
+          <h3>Kapan Menggunakan Ekspor CSV vs JSON?</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:120px;">Format</th>
+                  <th>Isi &amp; Karakteristik</th>
+                  <th>Kegunaan Terbaik di Lapangan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="pill ok">CSV</span></td>
+                  <td>Tabel baris-kolom ringan yang langsung terbuka rapi di Microsoft Excel, LibreOffice Calc, atau Google Sheets.</td>
+                  <td>Pelaporan kerja harian/mingguan, bahan pemeriksaan bersama <strong>PML</strong>, pengecekan cepat jumlah nilai &amp; daftar kode.</td>
+                </tr>
+                <tr>
+                  <td><span class="pill info">JSON</span></td>
+                  <td>Format data terstruktur utuh yang menyimpan struktur rincian secara presisi untuk mesin/aplikasi.</td>
+                  <td><strong>Cadangan data (<em>backup</em>)</strong> per sesi atau per hari agar aman apabila data browser tidak sengaja terhapus atau berganti perangkat.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout">
+            <strong>Disiplin Penamaan File Ekspor:</strong> Biasakan segera mengganti nama file hasil unduhan dengan pola yang seragam agar tidak tertukar saat mengirim laporan atau melakukan audit, contoh pola umum: <code>SPKRT27_[KodeNKS/Wilayah]_[NoRuta]_[YYYY-MM-DD].csv</code> (hindari menumpuk nama default seperti <code>export(1).csv</code>).
+          </div>
+        </section>
+
+        <!-- 06: FITUR PENDUKUNG, TEMA & PWA -->
+        <section class="guide-section" id="fitur-pendukung" data-keywords="favorit panduan tema warna biru zamrud amber mode gelap terang instalasi pwa offline android layar utama">
+          <div class="sec-head">
+            <div class="sec-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <div>
+              <div class="sec-kicker">Bagian 06 · Kenyamanan &amp; Instalasi</div>
+              <h2>Tab Favorit, Panduan, Tema Tampilan &amp; Instalasi PWA</h2>
+              <p class="sec-desc">Mengoptimalkan aplikasi agar nyaman dipakai berjam-jam di lapangan dengan akses 1 ketukan dari layar utama HP.</p>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card">
+              <div class="card-title">⭐ Tab Favorit</div>
+              <p>Menyimpan komoditas pilihan petugas melalui ikon bintang. Sangat membantu untuk mempercepat pengkodean barang rutin harian sehingga tidak perlu mengetik ulang kata kunci yang sama.</p>
+            </div>
+            <div class="card">
+              <div class="card-title">📘 Tab Panduan</div>
+              <p>Menyediakan ringkasan aturan pemakaian langsung di dalam aplikasi agar petugas baru tetap memiliki rujukan praktis tanpa membuka file terpisah.</p>
+            </div>
+            <div class="card">
+              <div class="card-title">🎨 Tema &amp; Mode Layar</div>
+              <p>Mendukung 3 aksen warna — <strong>Biru</strong>, <strong>Zamrud</strong>, dan <strong>Amber</strong> — serta <strong>Mode Gelap / Terang</strong> (gunakan Terang di bawah sinar matahari langsung, Gelap saat rekap malam hari agar mata tidak lelah).</p>
+            </div>
+          </div>
+
+          <h3>Langkah Instalasi PWA (Offline Penuh)</h3>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">📱 Perangkat Android (Chrome / Edge)</div>
+              <ol class="clean" style="font-size:13.2px; color:var(--text-muted); margin-top:8px;">
+                <li>Simpan berkas <code>Kamus_SPKRT_2027_Kota_Tegal_3376_PWA_LOCKED.html</code> di folder yang mudah ditemukan.</li>
+                <li>Buka berkas tersebut menggunakan browser modern (disarankan <strong>Google Chrome</strong> terbaru).</li>
+                <li>Tunggu proses pembacaan/dekompresi lokal selesai hingga tab <strong>Cari</strong> menampilkan data Buku 5.</li>
+                <li>Ketuk menu browser (ikon titik tiga) → pilih <strong>“Tambahkan ke layar utama”</strong> atau <strong>“Install app”</strong>.</li>
+                <li>Mulai sesi berikutnya, cukup buka dari ikon layar utama — aplikasi berjalan penuh secara luring.</li>
+              </ol>
+            </div>
+            <div class="card">
+              <div class="card-title">💻 Laptop / PC Windows (Chrome / Edge)</div>
+              <ol class="clean" style="font-size:13.2px; color:var(--text-muted); margin-top:8px;">
+                <li>Simpan berkas HTML di satu folder kerja khusus SPKRT 2027 (jangan dipindah-pindah setelah dipasang).</li>
+                <li>Klik ganda atau buka berkas melalui <strong>Chrome</strong> / <strong>Microsoft Edge</strong>.</li>
+                <li>Pilih ikon <strong>Install app</strong> pada bilah alamat (bila muncul) atau simpan sebagai <em>bookmark</em> cepat (<code>Ctrl+D</code>).</li>
+                <li>Pastikan penyimpanan lokal browser tidak memakai mode <em>Incognito / Private</em> agar daftar <strong>Favorit</strong> dan <strong>Keranjang</strong> tidak hilang saat jendela ditutup.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="callout ok">
+            <strong>Tips Penghemat Baterai &amp; Data:</strong> Karena seluruh logika dan database berjalan lokal di perangkat, Anda dapat menggunakan aplikasi ini dengan mode data minimal atau bahkan di lokasi dengan sinyal lemah tanpa mengganggu kecepatan pencarian.
+          </div>
+        </section>
+
+        <!-- 07: IMPLEMENTASI KE PETUGAS (PPL & PML) -->
+        <section class="guide-section" id="implementasi" data-keywords="implementasi petugas ppl pml sop pembagian tugas peran vpkrt27-kk konsistensi buku 4 approve reject">
+          <div class="sec-head">
+            <div class="sec-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <div class="sec-kicker">Bagian 07 · SOP Lapangan</div>
+              <h2>Implementasi ke Petugas: Peran PPL &amp; PML</h2>
+              <p class="sec-desc">Panduan pembagian tanggung jawab yang jelas agar aplikasi terintegrasi mulus ke ritme kerja tim SPKRT 2027 Kota Tegal.</p>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:18px;">
+            <div class="role-card">
+              <div class="role-head">
+                <h4>PPL (Petugas Pendataan Lapangan)</h4>
+                <span class="pill accent">Pelaksana Utama</span>
+              </div>
+              <ul class="clean" style="font-size:13.3px;">
+                <li>Mendistribusikan &amp; mengumpulkan catatan harian <strong>VPKRT27-BL, BLp, HR, HRp</strong> serta melaksanakan wawancara triwulanan <strong>VPKRT27-S</strong>.</li>
+                <li>Menggunakan tab <span class="kbd">Cari</span> untuk menetapkan kode komoditas <strong>Buku 5</strong> yang presisi (termasuk memanfaatkan filter 01–12 &amp; pencarian ketat).</li>
+                <li>Mencatat konsumsi harian <strong>H1–H7</strong> pada tab <span class="kbd">Kalk LK</span>, menerapkan faktor konversi satuan, dan memeriksa peringatan deviasi harga <strong>±30%</strong>.</li>
+                <li>Mengumpulkan rincian satu rumah tangga di <span class="kbd">Keranjang</span>, melakukan <em>self-check</em>, lalu mengekspor <strong>CSV</strong> (laporan) dan <strong>JSON</strong> (cadangan).</li>
+                <li>Memasukkan data final yang telah rapi ke <strong>FASIH Mobile</strong> dan segera melapor jika menemukan satuan baru untuk dikonversi via <strong>VPKRT27-KK</strong>.</li>
+              </ul>
+            </div>
+
+            <div class="role-card pml">
+              <div class="role-head">
+                <h4>PML (Petugas Pemeriksaan Lapangan)</h4>
+                <span class="pill info">Pengawas &amp; Validator</span>
+              </div>
+              <ul class="clean" style="font-size:13.3px;">
+                <li>Memastikan seluruh PPL binaan menggunakan <strong>file aplikasi versi terkunci yang sama</strong> (<em>watermark</em> utuh &amp; tidak dimodifikasi).</li>
+                <li>Mengawasi serta memvalidasi ketepatan kode 10 digit Buku 5, terutama komoditas yang rawan salah kelompok/sub-kelas.</li>
+                <li>Mengelola dan memverifikasi faktor konversi satuan lokal melalui dokumen <strong>VPKRT27-KK</strong> agar seragam antar PPL.</li>
+                <li>Memeriksa kewajaran harga pasar (khusus item yang memicu deviasi <strong>&gt; ±30%</strong>), konsistensi antar dokumen (seperti <strong>VPKRT27-LK</strong> vs <strong>VPKRT27-S</strong>), serta batas maksimum konsumsi per kapita sesuai <strong>Buku 4</strong>.</li>
+                <li>Melakukan <em>approve</em> atau <em>reject</em> penugasan di alur pemeriksaan berdasarkan bukti yang akurat dan rapi.</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3>Strategi Pengenalan Aplikasi kepada Tim (4 Tahap Singkat)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:140px;">Fase</th>
+                  <th>Aktivitas Implementasi</th>
+                  <th>Target Keberhasilan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Distribusi &amp; Uji Luring</strong></td>
+                  <td>PML membagikan satu berkas resmi <code>Kamus_SPKRT_2027_Kota_Tegal_3376_PWA_LOCKED.html</code>. Semua PPL membuka berkas di mode pesawat/tanpa sinyal dan memasangnya ke layar utama.</td>
+                  <td>100% HP/laptop petugas mampu membuka pencarian 40.989 item tanpa kuota.</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Briefing &amp; Latihan Kasus</strong></td>
+                  <td>Lakukan simulasi bersama 3 jenis kasus: (a) barang umum via Filter 01–12, (b) barang konsumsi H1–H7 dengan satuan lokal ke <code>Kalk LK</code>, (c) rekap 1 sesi di <code>Keranjang</code> + ekspor CSV/JSON.</td>
+                  <td>Setiap PPL memahami fungsi <code>→ LK</code>, <code>Kolom 13/16/24</code>, dan makna peringatan ±30%.</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Pendampingan Awal</strong></td>
+                  <td>Pada 1–3 rumah tangga pertama, PML ikut meninjau file ekspor CSV hasil PPL sebelum atau sesaat sesudah pengisian ke FASIH Mobile.</td>
+                  <td>Pola salah kode, salah satuan, atau lupa backup JSON tertangkap sejak awal.</td>
+                </tr>
+                <tr>
+                  <td><strong>4. Ritme Harian &amp; Evaluasi</strong></td>
+                  <td>Biasakan rekap dan backup JSON di akhir hari kerja. Diskusikan daftar temuan satuan baru untuk diseragamkan lewat VPKRT27-KK pada grup koordinasi tim.</td>
+                  <td>Alur kerja stabil, seragam antar wilayah, dan tingkat <em>reject</em> PML menurun drastis.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 08: CHECKLIST INTERAKTIF -->
+        <section class="guide-section" id="checklist" data-keywords="checklist operasional harian pra lapangan wawancara pasca rekap backup progress">
+          <div class="sec-head">
+            <div class="sec-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <div>
+              <div class="sec-kicker">Bagian 08 · Panduan Praktik Harian</div>
+              <h2>Checklist Operasional Petugas (Interaktif)</h2>
+              <p class="sec-desc">Gunakan daftar centang ini selama briefing tim atau pengawasan 1 sesi rumah tangga. Centang tersimpan otomatis di browser ini.</p>
+            </div>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-track"><div class="progress-fill" id="chkProgress"></div></div>
+            <div class="progress-text" id="chkText">0 / 10 selesai</div>
+            <button class="mock-btn" id="resetChkBtn" type="button">Reset</button>
+          </div>
+
+          <div class="check-group-title">A. Pra-Lapangan &amp; Kesiapan Perangkat</div>
+          <label class="check-item"><input type="checkbox" data-chk="1"><span>Berkas resmi <code>Kamus_SPKRT_2027_Kota_Tegal_3376_PWA_LOCKED.html</code> terpasang di browser utama (bukan Incognito) &amp; sudah teruji luring.</span></label>
+          <label class="check-item"><input type="checkbox" data-chk="2"><span><em>Watermark</em> identitas pembuat tampil utuh (tanda berkas asli tidak dimodifikasi).</span></label>
+          <label class="check-item"><input type="checkbox" data-chk="3"><span>Daftar konversi satuan setempat dari <strong>VPKRT27-KK</strong> dan pedoman <strong>Buku 4</strong> siap dirujuk.</span></label>
+
+          <div class="check-group-title">B. Saat Pengolahan Data Sesi Responden</div>
+          <label class="check-item"><input type="checkbox" data-chk="4"><span>Kode komoditas dipilih dari tab <strong>Cari</strong> menggunakan filter Kelompok 01–12 / Sub-kelas (dan Pencarian Ketat jika perlu).</span></label>
+          <label class="check-item"><input type="checkbox" data-chk="5"><span>Item rutin yang sering muncul ditandai bintang ke tab <strong>Favorit</strong> untuk mempercepat sesi berikutnya.</span></label>
+          <label class="check-item"><input type="checkbox" data-chk="6"><span>Angka harian <strong>H1–H7</strong> dan faktor konversi telah masuk di <strong>Kalk LK</strong>; periksa otomatis Kolom (13), (16), dan (24).</span></label>
+          <label class="check-item"><input type="checkbox" data-chk="7"><span>Semua item yang memicu peringatan deviasi harga <strong>&gt; ±30%</strong> telah diklarifikasi ulang ke satuan/kualitas/harga riil.</span></label>
+
+          <div class="check-group-title">C. Penutupan Sesi, Ekspor &amp; Serah Terima</div>
+          <label class="check-item"><input type="checkbox" data-chk="8"><span>Isi tab <strong>Keranjang</strong> sudah ditinjau bebas duplikasi sebelum dientri ke <strong>FASIH Mobile</strong>.</span></label>
+          <label class="check-item"><input type="checkbox" data-chk="9"><span>File <strong>CSV</strong> (laporan/rekap PML) dan <strong>JSON</strong> (cadangan) sudah diunduh dengan penamaan yang rapi sebelum Keranjang dikosongkan.</span></label>
+          <label class="check-item"><input type="checkbox" data-chk="10"><span>Pemeriksaan akhir <strong>Y = Kolom (16) ÷ ART Plus</strong> &amp; konsistensi antar dokumen (LK vs S) telah lolos bersama PML.</span></label>
+        </section>
+
+        <!-- 09: FAQ & TROUBLESHOOTING -->
+        <section class="guide-section" id="faq" data-keywords="faq troubleshooting masalah error lupa backup keranjang lambat decompressionstream peringatan 30 persen watermark fasih">
+          <div class="sec-head">
+            <div class="sec-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <div>
+              <div class="sec-kicker">Bagian 09 · Bantuan Cepat</div>
+              <h2>FAQ &amp; Penyelesaian Kendala Lapangan</h2>
+              <p class="sec-desc">Jawaban cepat atas situasi yang paling sering dihadapi PPL maupun PML.</p>
+            </div>
+          </div>
+
+          <div class="faq-list">
+            <div class="faq-item open">
+              <button class="faq-q" type="button">Apakah data di Keranjang otomatis terkirim ke FASIH Mobile? <span class="faq-arrow">▾</span></button>
+              <div class="faq-a">Tidak. Aplikasi ini adalah <em>companion tool</em> offline mandiri untuk mempercepat pencarian kode, perhitungan konversi, dan validasi awal. Data akhir tetap harus diinput secara resmi ke aplikasi <strong>FASIH Mobile</strong> (dan Anda dapat memanfaatkan tombol <span class="kbd">Salin 10/3 digit</span> serta rekap <span class="kbd">Keranjang</span> agar entri jauh lebih cepat dan minim salah ketik).</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" type="button">Mengapa berkas gagal dibuka atau pencarian tidak muncul saat dibuka dari aplikasi chat? <span class="faq-arrow">▾</span></button>
+              <div class="faq-a">Sebagian penampil bawaan aplikasi chat (<em>in-app viewer</em>) membatasi fitur JavaScript dan API <code>DecompressionStream</code>. Unduh berkas HTML terlebih dahulu ke penyimpanan lokal HP/laptop, lalu buka secara penuh melalui browser modern seperti <strong>Google Chrome</strong> atau <strong>Microsoft Edge</strong> terbaru.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" type="button">Muncul peringatan deviasi harga &gt; ±30%, apakah saya tidak boleh melanjutkan? <span class="faq-arrow">▾</span></button>
+              <div class="faq-a">Peringatan <strong>±30%</strong> adalah pengingat kontrol kualitas, bukan larangan mutlak. Periksa ulang apakah (1) jumlah angka nol tidak kelebihan/kekurangan, (2) satuan lokal tidak tertukar dengan satuan standar, dan (3) kualitas produk sudah cocok di Buku 5. Jika harga riil di lapangan memang berbeda jauh dari referensi, dokumentasikan alasannya agar jelas saat diperiksa PML.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" type="button">Bagaimana jika barang yang dicari tidak ketemu saat Pencarian Ketat aktif? <span class="faq-arrow">▾</span></button>
+              <div class="faq-a">Matikan sementara mode <strong>Pencarian Ketat</strong>, kurangi kata kunci menjadi 1 kata inti (misalnya nama bahan dasar tanpa merek), atau pilih <strong>Kelompok 01–12</strong> dan telusuri Sub-kelas terkait. Sering kali penamaan di Buku 5 menggunakan istilah baku yang sedikit berbeda dari bahasa sehari-hari.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" type="button">Mengapa daftar Favorit atau isi Keranjang saya hilang setelah HP dimatikan? <span class="faq-arrow">▾</span></button>
+              <div class="faq-a">Kemungkinan berkas dibuka pada mode <strong>Incognito / Penyamaran</strong>, atau Anda baru saja membersihkan <em>cache/site data</em> browser. Selalu buka aplikasi di mode browser normal dan biasakan menekan ekspor <strong>JSON</strong> sebagai cadangan di akhir setiap sesi rumah tangga.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" type="button">Bolehkah seseorang mengedit file HTML atau menghapus tulisan watermark pembuatnya? <span class="faq-arrow">▾</span></button>
+              <div class="faq-a">Tidak disarankan. Berkas terkunci dilengkapi skrip anti-modifikasi untuk menjaga keaslian <em>watermark</em> serta keutuhan rumus &amp; basis data 40.989 komoditas. Memodifikasi berkas secara manual berisiko memicu penguncian proteksi atau menghasilkan ketidaksinkronan kode di lapangan.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+          <div>Buku Petunjuk Penggunaan Interaktif · <strong>Kamus SPKRT 2027 Kota Tegal (3376)</strong></div>
+          <div style="margin-top:4px; font-size:12px;">Dokumen ini mandiri (100% <em>offline-ready</em>) dan dapat dicetak ke PDF melalui tombol <strong>Cetak / PDF</strong> di pojok kanan atas.</div>
+          <div class="watermark-box">“Dibuat di Tegal oleh Kharizal A th 2027 untuk teman-teman petugas SPKRT 2027 Kota Tegal”</div>
+        </footer>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+
+      // ---------- 1. Theme (Dark default) & Accent Switcher ----------
+      const themeBtn = document.getElementById('themeBtn');
+      const themeLabel = document.getElementById('themeLabel');
+      const themeIcon = document.getElementById('themeIcon');
+
+      function applyTheme(t) {
+        root.setAttribute('data-theme', t);
+        if (t === 'dark') {
+          themeLabel.textContent = 'Terang';
+          themeIcon.innerHTML = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>';
+        } else {
+          themeLabel.textContent = 'Gelap';
+          themeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+        }
+        try { localStorage.setItem('spkrt_guide_theme', t); } catch (e) {}
+      }
+
+      function applyAccent(a) {
+        root.setAttribute('data-accent', a);
+        document.querySelectorAll('.accent-dot').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.setAccent === a);
+        });
+        try { localStorage.setItem('spkrt_guide_accent', a); } catch (e) {}
+      }
+
+      try {
+        const savedTheme = localStorage.getItem('spkrt_guide_theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') applyTheme(savedTheme);
+        const savedAccent = localStorage.getItem('spkrt_guide_accent');
+        if (['blue', 'emerald', 'amber'].includes(savedAccent)) applyAccent(savedAccent);
+      } catch (e) {}
+
+      themeBtn.addEventListener('click', () => {
+        applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+      document.querySelectorAll('.accent-dot').forEach(btn => {
+        btn.addEventListener('click', () => applyAccent(btn.dataset.setAccent));
+      });
+
+      // ---------- 2. Mobile Drawer ----------
+      const menuBtn = document.getElementById('menuBtn');
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('backdrop');
+
+      function closeDrawer() {
+        sidebar.classList.remove('open');
+        backdrop.classList.remove('open');
+      }
+      menuBtn.addEventListener('click', () => {
+        sidebar.classList.toggle('open');
+        backdrop.classList.toggle('open');
+      });
+      backdrop.addEventListener('click', closeDrawer);
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', closeDrawer);
+      });
+
+      // ---------- 3. Reading Progress & Active Nav ----------
+      const progress = document.getElementById('readProgress');
+      window.addEventListener('scroll', () => {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+        progress.style.width = pct + '%';
+      }, { passive: true });
+
+      const sections = document.querySelectorAll('.guide-section');
+      const navLinks = document.querySelectorAll('.nav-link');
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+            }
+          });
+        }, { rootMargin: '-20% 0px -65% 0px' });
+        sections.forEach(sec => obs.observe(sec));
+      }
+
+      // ---------- 4. Sidebar Live Filter ----------
+      const docFilter = document.getElementById('docFilter');
+      docFilter.addEventListener('input', () => {
+        const q = docFilter.value.trim().toLowerCase();
+        sections.forEach(sec => {
+          if (!q) { sec.classList.remove('hidden-by-filter'); return; }
+          const hay = (sec.textContent + ' ' + (sec.dataset.keywords || '')).toLowerCase();
+          sec.classList.toggle('hidden-by-filter', !hay.includes(q));
+        });
+      });
+
+      // ---------- 5. Interactive Workflow Diagram ----------
+      const flowData = {
+        1: {
+          title: 'Pengumpulan Catatan Responden (PPL)',
+          body: 'PPL mengumpulkan catatan harian (VPKRT27-BL/BLp dan VPKRT27-HR/HRp) serta hasil wawancara triwulanan (VPKRT27-S). Di tahap ini barang masih berupa nama lokal, ukuran setempat, dan catatan harga pembelian atau konsumsi rumah tangga selama H1–H7.'
+        },
+        2: {
+          title: 'Pencarian Kode Buku 5 Secara Luring',
+          body: 'Melalui tab Cari, aplikasi mengekstrak 40.989 rincian Buku 5 secara lokal menggunakan DecompressionStream. Petugas mempersempit hasil dengan filter Kelompok 01–12, Sub-kelas, serta Pencarian Ketat hingga menemukan kode 10 digit paling tepat.'
+        },
+        3: {
+          title: 'Pengiriman Otomatis via Tombol → LK',
+          body: 'Satu ketukan pada tombol → LK memindahkan identitas komoditas dan kode dari tab Cari langsung ke Kalk LK. Risiko salah salin digit atau salah kelompok komoditas berhasil dipangkas secara otomatis.'
+        },
+        4: {
+          title: 'Otomatisasi Konversi & Validasi ±30% di Kalk LK',
+          body: 'Petugas cukup memasukkan konsumsi harian (H1–H7) serta faktor konversi (rujukan VPKRT27-KK). Sistem langsung menghitung Kolom (13), Kolom (16), Kolom (24), dan menyalakan peringatan apabila harga menyimpang lebih dari ±30% terhadap harga referensi.'
+        },
+        5: {
+          title: 'Staging & Rekap Sesi di Tab Keranjang',
+          body: 'Semua item yang sudah akurat dikumpulkan dalam Keranjang untuk satu sesi rumah tangga. Petugas melakukan self-check cepat untuk memastikan tidak ada item ganda, salah satuan, atau peringatan harga yang terlewat.'
+        },
+        6: {
+          title: 'Ekspor Ganda: CSV & JSON',
+          body: 'Daftar sesi diekspor menjadi CSV (siap dibuka di Excel untuk laporan dan pengawasan PML) serta JSON (cadangan data penuh harian agar aman sebelum Keranjang dibersihkan untuk responden berikutnya).'
+        },
+        7: {
+          title: 'Verifikasi PML & Entri Akhir ke FASIH Mobile',
+          body: 'Petugas memasukkan data yang sudah bersih ke aplikasi resmi FASIH Mobile. PML melakukan pengawasan konsistensi antar dokumen (mis. VPKRT27-LK vs VPKRT27-S), cek batas konsumsi per kapita Buku 4, lalu approve/reject penugasan.'
+        }
+      };
+
+      const flowNodes = document.querySelectorAll('.flow-node');
+      const flowBadge = document.getElementById('flowDetailBadge');
+      const flowTitle = document.getElementById('flowDetailTitle');
+      const flowBody = document.getElementById('flowDetailBody');
+
+      flowNodes.forEach(node => {
+        node.addEventListener('click', () => {
+          const step = node.dataset.step;
+          flowNodes.forEach(n => n.classList.remove('active'));
+          node.classList.add('active');
+          flowBadge.textContent = 'TAHAP ' + step;
+          flowTitle.textContent = flowData[step].title;
+          flowBody.textContent = flowData[step].body;
+        });
+      });
+
+      // ---------- 6. Mockup Tab Cari (Training Illustration) ----------
+      const sampleItems = [
+        { code: '01-CONTOH-01', grp: '01', name: 'Beras Kualitas Medium (Contoh Latihan)', sub: 'Kelompok 01 · Padi-padian / Bahan Pokok' },
+        { code: '01-CONTOH-02', grp: '01', name: 'Telur Ayam Ras Segar (Contoh Latihan)', sub: 'Kelompok 01 · Telur & Susu' },
+        { code: '01-CONTOH-03', grp: '01', name: 'Minyak Goreng Sawit Kemasan (Contoh Latihan)', sub: 'Kelompok 01 · Minyak & Lemak' },
+        { code: '01-CONTOH-04', grp: '01', name: 'Gula Pasir Putih (Contoh Latihan)', sub: 'Kelompok 01 · Bumbu / Bahan Minuman' },
+        { code: '02-CONTOH-01', grp: '02', name: 'Rokok Kretek Filter (Contoh Latihan)', sub: 'Kelompok 02 · Tembakau & Rokok' }
+      ];
+      const mockQuery = document.getElementById('mockQuery');
+      const mockGroup = document.getElementById('mockGroup');
+      const mockStrict = document.getElementById('mockStrict');
+      const mockResults = document.getElementById('mockResults');
+      const mockToast = document.getElementById('mockToast');
+      let toastTimer;
+
+      function showMockToast(msg) {
+        mockToast.textContent = '✓ ' + msg;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { mockToast.textContent = ''; }, 3000);
+      }
+
+      function renderMock() {
+        const q = mockQuery.value.trim().toLowerCase();
+        const grp = mockGroup.value;
+        const strict = mockStrict.checked;
+
+        const filtered = sampleItems.filter(it => {
+          if (grp !== 'all' && it.grp !== grp) return false;
+          if (!q) return true;
+          const target = (it.name + ' ' + it.sub).toLowerCase();
+          if (strict) {
+            return it.name.toLowerCase().includes(q);
+          }
+          return q.split(/\s+/).every(tok => target.includes(tok));
+        });
+
+        if (!filtered.length) {
+          mockResults.innerHTML = '<div style="padding:12px; color:var(--text-muted); font-size:13px; text-align:center;">Tidak ada item ilustrasi yang cocok. Coba matikan <em>Pencarian Ketat</em> atau ubah kata kunci.</div>';
+          return;
+        }
+
+        mockResults.innerHTML = filtered.map(it => `
+          <div class="mock-item">
+            <div>
+              <div class="mock-code">${it.code}</div>
+              <div class="mock-name">${it.name}</div>
+              <div class="mock-meta">${it.sub}</div>
+            </div>
+            <div class="mock-btns">
+              <button class="mock-btn" type="button" data-action="Salin kode ${it.code} ke clipboard (simulasi)">Salin 10/3</button>
+              <button class="mock-btn primary" type="button" data-action="Item dikirim ke tab Kalk LK (simulasi)">→ LK</button>
+              <button class="mock-btn" type="button" data-action="Item ditambahkan ke Keranjang sesi (simulasi)">+ Keranjang</button>
+              <button class="mock-btn" type="button" data-action="Item ditandai ke tab Favorit (simulasi)">★</button>
+            </div>
+          </div>
+        `).join('');
+
+        mockResults.querySelectorAll('button[data-action]').forEach(btn => {
+          btn.addEventListener('click', () => showMockToast(btn.dataset.action));
+        });
+      }
+
+      mockQuery.addEventListener('input', renderMock);
+      mockGroup.addEventListener('change', renderMock);
+      mockStrict.addEventListener('change', renderMock);
+      renderMock();
+
+      // ---------- 7. Interactive Sandbox Calculator (VPKRT27-LK) ----------
+      const dayIds = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'h7'];
+      const convEl = document.getElementById('conv');
+      const priceEl = document.getElementById('price');
+      const refEl = document.getElementById('refPrice');
+      const artEl = document.getElementById('art');
+
+      const outK13 = document.getElementById('outK13');
+      const outK16 = document.getElementById('outK16');
+      const outY = document.getElementById('outY');
+      const outK24 = document.getElementById('outK24');
+      const outDev = document.getElementById('outDev');
+      const outDevBox = document.getElementById('outDevBox');
+      const outDevMsg = document.getElementById('outDevMsg');
+
+      function fmtNum(n, d = 2) {
+        return n.toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d });
+      }
+      function fmtRp(n) {
+        return 'Rp ' + Math.round(n).toLocaleString('id-ID');
+      }
+
+      function updateCalc() {
+        const k13 = dayIds.reduce((sum, id) => sum + Math.max(0, parseFloat(document.getElementById(id).value) || 0), 0);
+        const conv = Math.max(0, parseFloat(convEl.value) || 0);
+        const price = Math.max(0, parseFloat(priceEl.value) || 0);
+        const ref = Math.max(0, parseFloat(refEl.value) || 0);
+        const art = Math.max(1, parseInt(artEl.value, 10) || 1);
+
+        const k16 = k13 * conv;
+        const k24 = k16 * price;
+        const y = k16 / art;
+
+        outK13.textContent = fmtNum(k13);
+        outK16.textContent = fmtNum(k16);
+        outY.textContent = fmtNum(y);
+        outK24.textContent = fmtRp(k24);
+
+        if (ref > 0) {
+          const dev = ((price - ref) / ref) * 100;
+          const sign = dev > 0 ? '+' : '';
+          outDev.textContent = sign + fmtNum(dev, 1) + '%';
+          const outOfRange = Math.abs(dev) > 30;
+          outDevBox.classList.toggle('status-warn', outOfRange);
+          outDevBox.classList.toggle('status-ok', !outOfRange);
+          outDevMsg.textContent = outOfRange
+            ? 'Peringatan: > ±30%! Cek satuan/harga'
+            : 'Status: Wajar (±30%)';
+        } else {
+          outDev.textContent = '—';
+          outDevBox.classList.remove('status-warn', 'status-ok');
+          outDevMsg.textContent = 'Isi harga referensi';
+        }
+      }
+
+      [...dayIds, 'conv', 'price', 'refPrice', 'art'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateCalc);
+      });
+
+      document.getElementById('resetCalcBtn').addEventListener('click', () => {
+        const defs = { h1: 1, h2: 0, h3: 2, h4: 0, h5: 1, h6: 0, h7: 1, conv: 0.5, price: 15000, refPrice: 14000, art: 4 };
+        Object.keys(defs).forEach(k => { document.getElementById(k).value = defs[k]; });
+        updateCalc();
+      });
+      updateCalc();
+
+      // ---------- 8. Interactive Checklist with LocalStorage ----------
+      const chkBoxes = document.querySelectorAll('input[data-chk]');
+      const chkProgress = document.getElementById('chkProgress');
+      const chkText = document.getElementById('chkText');
+      const CHK_KEY = 'spkrt27_guide_checks_v1';
+
+      function loadChecks() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(CHK_KEY) || '{}');
+          chkBoxes.forEach(cb => {
+            cb.checked = !!saved[cb.dataset.chk];
+            cb.closest('.check-item').classList.toggle('done', cb.checked);
+          });
+        } catch (e) {}
+        refreshCheckBar();
+      }
+      function saveChecks() {
+        const state = {};
+        chkBoxes.forEach(cb => { state[cb.dataset.chk] = cb.checked; });
+        try { localStorage.setItem(CHK_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+      function refreshCheckBar() {
+        const done = Array.from(chkBoxes).filter(cb => cb.checked).length;
+        const total = chkBoxes.length;
+        chkProgress.style.width = ((done / total) * 100) + '%';
+        chkText.textContent = `${done} / ${total} selesai`;
+      }
+      chkBoxes.forEach(cb => {
+        cb.addEventListener('change', () => {
+          cb.closest('.check-item').classList.toggle('done', cb.checked);
+          saveChecks();
+          refreshCheckBar();
+        });
+      });
+      document.getElementById('resetChkBtn').addEventListener('click', () => {
+        chkBoxes.forEach(cb => {
+          cb.checked = false;
+          cb.closest('.check-item').classList.remove('done');
+        });
+        saveChecks();
+        refreshCheckBar();
+      });
+      loadChecks();
+
+      // ---------- 9. FAQ Accordion ----------
+      document.querySelectorAll('.faq-q').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.faq-item');
+          item.classList.toggle('open');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
