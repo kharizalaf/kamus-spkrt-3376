@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panduan Lengkap — Kamus SPKRT 2027 Kota Tegal (3376)</title>
+  <meta name="description" content="Panduan ramah pemula mengenai Survei Pola Konsumsi Rumah Tangga (SPKRT) 2027 untuk masyarakat umum, rumah tangga responden, dan petugas PPL/PML Kota Tegal (3376).">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <header class="doc-nav">
+    <a href="./index.html" class="btn btn-sm btn-primary">← Kembali ke Aplikasi</a>
+    <strong style="font-size:0.95rem;">Panduan SPKRT 2027 (3376)</strong>
+    <a href="./tentang.html" class="btn btn-sm btn-ghost">Tentang</a>
+  </header>
+
+  <main class="doc-wrap">
+    <div class="hero">
+      <span class="badge badge-emerald" style="margin-bottom:8px;">Edisi Ramah Pemula · Tidak Resmi</span>
+      <h1>Panduan SPKRT 2027 untuk Warga &amp; Petugas</h1>
+      <p>Ringkasan praktis dan mudah dipahami tentang Survei Pola Konsumsi Rumah Tangga (SPKRT) 2027 serta cara memakai web app Kamus SPKRT 3376 v2.</p>
+      <div class="btn-row">
+        <a href="#untuk-warga" class="btn btn-primary btn-sm">Untuk Masyarakat &amp; Responden</a>
+        <a href="#untuk-petugas" class="btn btn-sky btn-sm">Untuk Petugas PPL &amp; PML</a>
+      </div>
+    </div>
+
+    <section class="card doc-section" id="untuk-warga">
+      <h2>1. Untuk Masyarakat Umum &amp; Rumah Tangga Responden</h2>
+      <h3>Apa itu SPKRT 2027?</h3>
+      <p><strong>Survei Pola Konsumsi Rumah Tangga (SPKRT) 2027</strong> — sebelumnya dikenal sebagai Survei Biaya Hidup (SBH) — adalah kegiatan pendataan Badan Pusat Statistik (BPS) di 514 kabupaten/kota untuk memotret belanja rumah tangga masyarakat masa kini. Data gabungan (anonim) dipakai sebagai dasar memperbarui paket barang dan timbangan penghitungan Indeks Harga Konsumen (IHK) serta inflasi.</p>
+
+      <h3>Mengapa rumah tangga saya terpilih dan apakah aman?</h3>
+      <p>Rumah tangga dipilih secara statistik sebagai perwakilan wilayah, bukan karena alasan pribadi. Jawaban Anda dijaga kerahasiaannya dan hanya diolah secara agregat untuk statistik. Anda berhak menanyakan identitas resmi petugas pendamping (PPL/PML) atau surat tugas BPS setempat.</p>
+
+      <h3>Cara mudah mengisi buku catatan harian &amp; bulanan</h3>
+      <ul>
+        <li><strong>Buku Catatan Bukan Makanan (<code>VPKRT27-BLp</code>):</strong> catat pengeluaran selain makan/minum dapur yang muncul dalam sebulan (misalnya listrik, gas LPG, pakaian, sabun cuci, pulsa, bensin, obat, sekolah, sumbangan, atau cicilan).</li>
+        <li><strong>Buku Catatan Makanan (<code>VPKRT27-HRp</code>):</strong> catat belanja makanan, minuman, dan tembakau selama 7 hari berurutan. Tuliskan nama barang, ukuran/satuan (kg, bungkus, ikat), jumlah, dan harga.</li>
+        <li><strong>Jika barang bukan hasil membeli</strong> (misalnya panen kebun sendiri atau diberi tetangga), tetap dicatat barang &amp; jumlahnya dan beri keterangan bukan pembelian agar petugas membantu menaksir nilainya lewat daftar harga pasar.</li>
+        <li><strong>Tips santai agar tidak lupa:</strong> simpan struk belanja di amplop dekat meja dapur, atau foto nota di ponsel, lalu pindahkan ke buku catatan di sore hari.</li>
+      </ul>
+    </section>
+
+    <section class="card doc-section" id="untuk-petugas">
+      <h2>2. Untuk Petugas PPL &amp; PML Kota Tegal (3376)</h2>
+      <h3>Langkah pertama: impor database Buku 5 penuh</h3>
+      <ol>
+        <li>Secara bawaan, aplikasi v2 memuat <strong>Dataset Inti Terverifikasi</strong> (12 Kelompok resmi Buku 5 + 30 sampel Beras <code>01 1 1 001</code> + aturan pemilah cepat) supaya petugas tidak pernah menemui kode karangan.</li>
+        <li>Buka menu <strong>Pengaturan &amp; Data</strong> → ketuk kotak impor → pilih file HTML v1 (<code>Kamus_SPKRT_2027_Kota_Tegal_3376_PWA.html</code>), file <code>.json</code>, <code>.json.gz</code>, atau <code>.csv</code>.</li>
+        <li>Aplikasi otomatis mendekompresi data GZIP+Base64 langsung di perangkat dan menyimpannya ke IndexedDB sehingga tetap cepat saat offline.</li>
+      </ol>
+
+      <h3>Memanfaatkan fitur utama di lapangan</h3>
+      <ul>
+        <li><strong>Pemilah BL vs HR &amp; Cek Duplikat:</strong> membantu menentukan kelompok (01–12) dari istilah sehari-hari warga Tegal dan memeriksa kemiripan item saat menyalin <code>BLp</code> ke <code>BL</code> agar tidak dobel catat.</li>
+        <li><strong>Kalkulator <code>VPKRT27-LK</code>:</strong> mendukung mode <strong>HR (7 hari)</strong> maupun <strong>BL (bulanan)</strong>, opsi <strong>Prorata</strong> untuk stok kemasan besar, peringatan otomatis bila satuan berbeda tetapi faktor konversi masih 1, serta <strong>Keranjang Rekap</strong> yang dapat diekspor ke CSV, JSON, atau pesan WhatsApp untuk PML.</li>
+        <li><strong>Harga Pasar <code>VPKRT27-KK</code>:</strong> rumus anti-terbalik (<code>Harga Lokal ÷ Faktor Konversi = Harga Standar</code>) untuk barang bukan pembelian (kode 2 di HR kol. 6). Tombol <em>Pakai di LK</em> langsung mengisi kalkulator LK.</li>
+        <li><strong>Checklist <code>VPKRT27-S</code> &amp; Imbangan:</strong> memandu persiapan sebelum HR-1 (cek BL1/BL2 ke Blok VI &amp; VII), probing saat HR-2, hingga membandingkan total pengeluaran bulanan setara dengan pendapatan rumah tangga.</li>
+      </ul>
+
+      <h3>Memasang ke layar utama HP (PWA Offline)</h3>
+      <ul>
+        <li><strong>Android (Chrome / Edge):</strong> buka tautan situs → ketuk tombol <em>Pasang</em> di bagian atas aplikasi atau menu browser <code>⋮ → Tambahkan ke layar utama / Instal aplikasi</code>.</li>
+        <li><strong>iPhone / iPad (Safari):</strong> ketuk ikon <em>Bagikan</em> → pilih <em>Tambah ke Layar Utama</em>.</li>
+      </ul>
+      <div class="callout callout-amber">
+        <span>⚠️</span><div>Aplikasi ini adalah alat bantu hitung dan referensi tidak resmi. Validasi akhir serta pelaporan tetap wajib mengikuti pedoman resmi BPS dan aplikasi <strong>FASIH Mobile</strong>.</div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <div>Kamus SPKRT 2027 Kota Tegal (3376) v2.0 · Disusun oleh <strong>Kharizal A</strong> (Tegal, 2027)</div>
+      <div class="footer-links">
+        <a href="./index.html">Aplikasi</a>
+        <a href="./tentang.html">Tentang</a>
+        <a href="./privasi.html">Privasi</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Kamus SPKRT 2027 Kota Tegal (3376) v2</title>
+  <meta name="description" content="Alat bantu pendamping tidak resmi untuk petugas PPL/PML & edukasi rumah tangga responden SPKRT 2027 Kota Tegal (3376). Kalkulator VPKRT27-LK, VPKRT27-KK, pemilah BL vs HR, dan pencarian Buku 5 offline-ready.">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SPKRT 3376">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./css/styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kamus SPKRT 2027 Kota Tegal (3376) v2">
+  <meta property="og:description" content="PWA pendamping lapangan SPKRT 2027: Kalkulator VPKRT27-LK & KK, Pemilah BL/HR, Deteksi Duplikat BLp↔BL, dan Jadwal TW I 2027.">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Desktop -->
+    <aside class="sidebar" aria-label="Navigasi utama">
+      <div class="brand">
+        <img src="./icons/icon-192.png" alt="Logo SPKRT 3376">
+        <div>
+          <div class="brand-title">Kamus SPKRT 2027</div>
+          <div class="brand-sub">Kota Tegal (3376) · v2.0</div>
+        </div>
+      </div>
+
+      <button type="button" class="nav-item active" data-route="beranda"><span class="nav-icon">🏠</span>Beranda</button>
+      <button type="button" class="nav-item" data-route="cari"><span class="nav-icon">🔎</span>Kamus &amp; Cari</button>
+      <button type="button" class="nav-item" data-route="pemilah"><span class="nav-icon">🧭</span>Pemilah BL / HR</button>
+      <button type="button" class="nav-item" data-route="lk"><span class="nav-icon">🧮</span>Kalkulator LK</button>
+      <button type="button" class="nav-item" data-route="kk"><span class="nav-icon">⚖️</span>Harga Pasar KK</button>
+      <button type="button" class="nav-item" data-route="blok-s"><span class="nav-icon">✅</span>VPKRT27-S &amp; Cek</button>
+      <button type="button" class="nav-item" data-route="jadwal"><span class="nav-icon">📅</span>Jadwal 2027</button>
+      <button type="button" class="nav-item" data-route="pengaturan"><span class="nav-icon">⚙️</span>Pengaturan &amp; Data</button>
+
+      <div class="sidebar-links">
+        <a href="./panduan.html">📖 Panduan Lengkap</a>
+        <a href="./tentang.html">ℹ️ Tentang &amp; Sumber</a>
+        <a href="./privasi.html">🔒 Kebijakan Privasi</a>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <img class="topbar-logo" src="./icons/icon-192.png" alt="Ikon">
+          <div style="min-width:0;">
+            <div class="topbar-title">Kamus SPKRT 2027 · 3376</div>
+            <div class="topbar-meta">
+              <span class="dot" id="net-dot"></span>
+              <span id="net-label">Memeriksa jaringan...</span>
+            </div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-sm btn-primary" data-install-pwa style="display:none;">⬇ Pasang</button>
+          <button type="button" class="btn btn-icon btn-ghost" id="btn-theme" title="Ganti tema Gelap/Terang" aria-label="Ganti tema">☀️</button>
+        </div>
+      </header>
+
+      <!-- Update Banner -->
+      <div class="update-banner" id="update-banner" role="status">
+        <span style="font-size:0.84rem;"><strong>Pembaruan tersedia</strong> — versi baru siap digunakan.</span>
+        <button type="button" class="btn btn-sm btn-primary" id="btn-reload-sw">Muat Ulang</button>
+      </div>
+
+      <!-- Main Content -->
+      <main class="content">
+        <!-- ==================== BERANDA ==================== -->
+        <section class="view active" id="view-beranda">
+          <div class="hero">
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+              <span class="badge badge-emerald">v2.0 Online &amp; Offline PWA</span>
+              <span class="badge badge-sky">BPS Kota Tegal (3376)</span>
+              <span class="badge badge-amber">Alat Bantu Tidak Resmi</span>
+            </div>
+            <h1>Pendamping Lapangan SPKRT 2027</h1>
+            <p>Alat bantu cepat untuk petugas PPL/PML &amp; edukasi rumah tangga responden. Fokus pada ketelitian satuan standar, pencegahan catat ganda BLp↔BL, konversi harga pasar VPKRT27-KK, dan rekap VPKRT27-LK.</p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" data-go="cari">🔎 Cari Komoditas</button>
+              <button type="button" class="btn btn-sky" data-go="lk">🧮 Kalkulator LK</button>
+              <button type="button" class="btn btn-ghost" data-go="pemilah">🧭 Pemilah BL/HR</button>
+              <button type="button" class="btn btn-ghost" data-install-pwa style="display:none;">⬇ Pasang ke HP</button>
+            </div>
+          </div>
+
+          <div id="dash-dataset-banner" class="callout callout-sky"></div>
+
+          <div class="grid grid-4" style="margin-bottom:14px;">
+            <div class="stat-card">
+              <div class="stat-label">Data Komoditas</div>
+              <div class="stat-val" id="dash-ds-val">30</div>
+              <div class="stat-sub" id="dash-ds-sub">Dataset inti terverifikasi</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Keranjang LK</div>
+              <div class="stat-val" id="dash-lk-val">0 item</div>
+              <div class="stat-sub" id="dash-lk-sub">HR 7 hari: Rp 0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Daftar KK Pasar</div>
+              <div class="stat-val" id="dash-kk-val">0 item</div>
+              <div class="stat-sub">Konversi bukan pembelian</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Checklist VPKRT27-S</div>
+              <div class="stat-val" id="dash-s-val">0/12</div>
+              <div class="stat-sub">Progres pendataan aktif</div>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="card">
+              <div class="item-top">
+                <h3>Agenda Terdekat (TW I 2027)</h3>
+                <button type="button" class="btn btn-sm btn-ghost" data-go="jadwal">Lihat Semua</button>
+              </div>
+              <div id="dash-next-sched" class="item" style="margin:0;"></div>
+            </div>
+
+            <div class="card">
+              <h3>Panduan Cepat &amp; Edukasi</h3>
+              <p class="item-sub" style="margin:0 0 10px;">Butuh penjelasan ramah pemula untuk warga responden atau petunjuk migrasi data v1 ke v2?</p>
+              <div class="btn-row">
+                <a class="btn btn-sky" href="./panduan.html">📖 Baca Panduan Lengkap</a>
+                <a class="btn btn-ghost" href="./tentang.html">ℹ️ Tentang Aplikasi</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="item-top">
+              <h3>12 Kelompok Resmi Buku 5 SPKRT 2027</h3>
+              <span class="item-sub">Ketuk kelompok untuk menyaring kamus</span>
+            </div>
+            <div id="dash-groups" class="grid grid-3" style="margin-top:8px;"></div>
+          </div>
+        </section>
+
+        <!-- ==================== CARI ==================== -->
+        <section class="view" id="view-cari">
+          <div class="page-head">
+            <h2>Kamus &amp; Pencarian Cepat</h2>
+            <p>Cari kode kelompok resmi, aturan pemilah cepat, sampel Buku 5, atau seluruh 40.989 baris setelah Anda mengimpor database Buku 5.</p>
+          </div>
+
+          <div class="card">
+            <div class="field" style="margin-bottom:8px;">
+              <label for="search-input">Kata kunci, nama komoditas, sinonim lokal, atau kode</label>
+              <div class="input-group">
+                <input id="search-input" type="search" placeholder="Contoh: beras, tahu aci, listrik, zakat, 0111001..." autocomplete="off">
+                <button type="button" class="btn btn-ghost" id="btn-search-reset">Reset</button>
+              </div>
+            </div>
+
+            <div class="grid grid-2" style="margin-bottom:8px;">
+              <div class="field">
+                <label for="search-source">Sumber Data</label>
+                <select id="search-source">
+                  <option value="all">Semua (Buku 5 / Sampel + Pemilah)</option>
+                  <option value="master">Hanya Kode Buku 5 / Impor</option>
+                  <option value="pemilah">Hanya Pemilah Cepat BL/HR</option>
+                </select>
+              </div>
+              <div class="toggle-row" style="align-self:end;">
+                <label for="search-only-fav" style="font-size:0.86rem;font-weight:700;cursor:pointer;">Tampilkan Favorit saja (★)</label>
+                <input type="checkbox" id="search-only-fav" style="width:20px;height:20px;min-height:20px;accent-color:var(--primary);">
+              </div>
+            </div>
+
+            <div class="chips" id="search-group-chips"></div>
+            <div class="chips" id="search-recent"></div>
+            <div class="item-sub" id="search-info" style="margin-top:6px;"></div>
+          </div>
+
+          <div class="list" id="search-results"></div>
+        </section>
+
+        <!-- ==================== PEMILAH BL vs HR & DUPLIKAT ==================== -->
+        <section class="view" id="view-pemilah">
+          <div class="page-head">
+            <h2>Pemilah Cepat BL vs HR &amp; Cek Duplikat</h2>
+            <p>Pastikan barang dicatat di kuesioner yang tepat dan cegah pencatatan ganda saat menyalin dari <code>VPKRT27-BLp</code> ke <code>VPKRT27-BL</code>.</p>
+          </div>
+
+          <div class="card">
+            <h3>Wizard Keputusan 1-Klik</h3>
+            <p class="item-sub" style="margin:0 0 10px;">Pilih sifat pengeluaran responden untuk melihat kelompok &amp; kuesioner yang disarankan:</p>
+            <div class="grid grid-2">
+              <button type="button" class="btn btn-ghost" data-wizard="makanan_mentah" style="justify-content:flex-start;">🍚 Bahan Makanan, Minuman &amp; Tembakau</button>
+              <button type="button" class="btn btn-ghost" data-wizard="makanan_jadi" style="justify-content:flex-start;">🍜 Makanan/Minuman Jadi (Warteg/Kafe)</button>
+              <button type="button" class="btn btn-ghost" data-wizard="bukan_makanan" style="justify-content:flex-start;">⚡ Barang/Jasa Bukan Makanan</button>
+              <button type="button" class="btn btn-ghost" data-wizard="bukan_konsumsi" style="justify-content:flex-start;">💸 Pajak, Zakat, Arisan, Tabungan, Cicilan</button>
+            </div>
+            <div id="wizard-result" class="callout" style="display:none;margin-top:12px;"></div>
+          </div>
+
+          <div class="card">
+            <h3>Deteksi Duplikat <code>VPKRT27-BLp</code> ↔ <code>VPKRT27-BL</code></h3>
+            <p class="item-sub" style="margin:0 0 10px;">Tempel daftar catatan (1 item per baris, boleh disertai nominal rupiah) untuk mendeteksi item ganda atau yang belum tersalin ke BL.</p>
+            <div class="grid grid-2">
+              <div class="field">
+                <label for="dup-blp">Catatan Responden (VPKRT27-BLp)</label>
+                <textarea id="dup-blp" placeholder="Contoh:&#10;Listrik token PLN 200000&#10;Gas LPG 3 kg 22000"></textarea>
+              </div>
+              <div class="field">
+                <label for="dup-bl">Salinan Petugas (VPKRT27-BL)</label>
+                <textarea id="dup-bl" placeholder="Contoh:&#10;Token listrik PLN 200.000&#10;Gas elpiji 3kg 22000"></textarea>
+              </div>
+            </div>
+            <div class="btn-row" style="margin-top:10px;">
+              <button type="button" class="btn btn-primary" id="btn-check-dup">🔎 Periksa Duplikat</button>
+              <button type="button" class="btn btn-ghost" id="btn-sample-dup">Muat Contoh Uji</button>
+            </div>
+            <div id="dup-result" style="margin-top:12px;"></div>
+          </div>
+
+          <div class="card">
+            <h3>Kamus Sinonim Lokal &amp; Istilah Sehari-hari</h3>
+            <div class="field" style="margin-bottom:10px;">
+              <input id="pemilah-search" type="search" placeholder="Cari istilah: tahu aci, mendoan, warteg, teh poci, bpjs, buwuh, sangu...">
+            </div>
+            <div class="list" id="pemilah-list"></div>
+            <div class="item-sub" style="margin-top:10px;">Catatan: Aturan di atas hanya mencantumkan Kelompok resmi (01–12) dari Buku 5. Selalu pastikan kode 7/10 digit di Master Buku 5.</div>
+          </div>
+        </section>
+
+        <!-- ==================== KALKULATOR VPKRT27-LK ==================== -->
+        <section class="view" id="view-lk">
+          <div class="page-head">
+            <h2>Kalkulator <code>VPKRT27-LK</code> &amp; Keranjang</h2>
+            <p>Rekap kuantitas 7 hari (mode HR) atau bulanan (mode BL), konversi ke satuan standar, opsi prorata stok, dan cek kewajaran otomatis.</p>
+          </div>
+
+          <div class="card">
+            <div class="segmented" role="tablist">
+              <button type="button" class="seg-btn active" id="lk-mode-hr">Mode HR (7 Hari / Makanan)</button>
+              <button type="button" class="seg-btn" id="lk-mode-bl">Mode BL (Bulanan / Non-Makanan)</button>
+            </div>
+
+            <div class="grid grid-2" style="margin-bottom:10px;">
+              <div class="field">
+                <label for="lk-nama">Nama Komoditas / Kualitas</label>
+                <input id="lk-nama" type="text" placeholder="Contoh: Beras 118 Super / Bayam">
+              </div>
+              <div class="field">
+                <label for="lk-kode">Kode Buku 5 (opsional)</label>
+                <input id="lk-kode" class="mono" type="text" placeholder="Contoh: 0111001006">
+              </div>
+            </div>
+
+            <div class="grid grid-4" style="margin-bottom:10px;">
+              <div class="field">
+                <label for="lk-perolehan">Cara Perolehan (kol. 6)</label>
+                <select id="lk-perolehan">
+                  <option value="1">1 — Pembelian</option>
+                  <option value="2">2 — Bukan Pembelian</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="lk-sat-lokal">Satuan Lokal</label>
+                <input id="lk-sat-lokal" type="text" placeholder="ikat / liter / bungkus">
+              </div>
+              <div class="field">
+                <label for="lk-sat-std">Satuan Standar (LK)</label>
+                <input id="lk-sat-std" type="text" placeholder="kg / liter / bungkus">
+              </div>
+              <div class="field">
+                <label for="lk-faktor">Faktor Konversi (std per 1 lokal)</label>
+                <input id="lk-faktor" type="number" step="any" min="0" value="1" inputmode="decimal">
+              </div>
+            </div>
+
+            <div class="field" style="margin-bottom:10px;">
+              <label for="lk-harga-kk">Harga Satuan Standar VPKRT27-KK (Rp/std) — wajib untuk kode 2, opsional pembanding untuk kode 1</label>
+              <input id="lk-harga-kk" type="number" step="any" min="0" inputmode="numeric" placeholder="Contoh: 15000">
+            </div>
+
+            <div class="callout callout-sky" id="lk-kk-hint" style="display:none;">
+              <span>⚖️</span><div><strong>Mode Bukan Pembelian (Kode 2):</strong> Nilai konsumsi otomatis dihitung dari <em>Jumlah Satuan Standar × Harga Satuan Standar VPKRT27-KK</em>. Anda bisa menekan "Pakai di LK" langsung dari menu Harga Pasar KK.</div>
+            </div>
+
+            <!-- HR 7 Days -->
+            <div id="lk-hr-section">
+              <div style="font-weight:700;font-size:0.86rem;margin:10px 0 6px;">Input Harian (Hari 1 s.d. Hari 7)</div>
+              <div class="grid grid-days">
+                <div class="card card-flat" style="padding:10px;margin:0;">
+                  <div style="font-weight:800;font-size:0.78rem;color:var(--primary);margin-bottom:6px;">Hari 1</div>
+                  <div class="field" style="margin-bottom:6px;">
+                    <label for="lk-q1" style="font-size:0.72rem;">Qty Lokal</label>
+                    <input id="lk-q1" type="number" step="any" min="0" inputmode="decimal" placeholder="0" style="min-height:38px;padding:6px 8px;">
+                  </div>
+                  <div class="field">
+                    <label for="lk-v1" style="font-size:0.72rem;">Nilai Beli (Rp)</label>
+                    <input id="lk-v1" type="number" step="any" min="0" inputmode="numeric" placeholder="0" style="min-height:38px;padding:6px 8px;">
+                  </div>
+                </div>
+                <div class="card card-flat" style="padding:10px;margin:0;">
+                  <div style="font-weight:800;font-size:0.78rem;color:var(--primary);margin-bottom:6px;">Hari 2</div>
+                  <div class="field" style="margin-bottom:6px;">
+                    <label for="lk-q2" style="font-size:0.72rem;">Qty Lokal</label>
+                    <input id="lk-q2" type="number" step="any" min="0" inputmode="decimal" placeholder="0" style="min-height:38px;padding:6px 8px;">
+                  </div>
+                  <div class="field">
+                    <label for="lk-v2" style="font-size:0.72rem;">Nilai Beli (Rp)</label>
+                    <input id="lk-v2" type="number" step="any" min="0" inputmode="numeric" placeholder="0" style="min-height:38px;padding:6px 8px;">
+                  </div>
+                </div>
+                <div class="card card-flat" style="padding:10px;margin:0;">
+                  <div style="font-weight:800;font-size:0.78rem;color:var(--primary);margin-bottom:6px;">Hari 3</div>
+                  <div class="field" style="margin-bottom:6px;">
+                    <label for="lk-q3" style="font-size:0.72rem;">Qty Lokal</label>
+                    <input id="lk-q3" type="number" step="any" min="0" inputmode="decimal" placeholder="0" style="min-height:38px;padding:6px 8px;">
+                  </div>
+                  <div class="field">
+                    <label for="lk-v3" style="font-size:0.72rem;">Nilai Beli (Rp)</label>
+                    <input id="lk-v3" type="number" step="any" min="0" inputmode="numeric" placeholder="0" style="min-height:38px;padding:6px 8px;">
+                  </div>
+                </div>
+                <div class="card card-flat" style="padding:10px;margin:0;">
+                  <div style="font-weight:800;font-size:0.78rem;color:var(--primary);margin-bottom:6px;">Hari 4</div>
+                  <div class="field" style="margin-bottom:6px;">
+                    <label for="lk-q4" style="font-size:0.72rem;">Qty Lokal</label>
+                    <input id="lk-q4" type="number" step="any" min="0" inputmode="decimal" placeholder="0" style="min-height:38px;padding:6px 8px;">
+                  </div>
+                  <div class="field">
+                    <label for="lk-v4" style="font-size:0.72rem;">Nilai Beli (Rp)</label>
+                    <input id="lk-v4" type="number" step="any" min="0" inputmode="numeric" placeholder="0" style="min-height:38px;padding:6px 8px;">
+                  </div>
+                </div>
+                <div class="card card-flat" style="padding:10px;margin:0;">
+                  <div style="font-weight:800;font-size:0.78rem;color:var(--primary);margin-bottom:6px;">Hari 5</div>
+                  <div class="field" style="margin-bottom:6px;">
+                    <label for="lk-q5" style="font-size:0.72rem;">Qty Lokal</label>
+                    <input id="lk-q5" type="number" step="any" min="0" inputmode="decimal" placeholder="0" style="min-height:38px;padding:6px 8px;">
+                  </div>
+                  <div class="field">
+                    <label for="lk-v5" style="font-size:0.72rem;">Nilai Beli (Rp)</label>
+                    <input id="lk-v5" type="number" step="any" min="0" inputmode="numeric" placeholder="0" style="min-height:38px;padding:6px 8px;">
+                  </div>
+                </div>
+                <div class="card card-flat" style="padding:10px;margin:0;">
+                  <div style="font-weight:800;font-size:0.78rem;color:var(--primary);margin-bottom:6px;">Hari 6</div>
+                  <div class="field" style="margin-bottom:6px;">
+                    <label for="lk-q6" style="font-size:0.72rem;">Qty Lokal</label>
+                    <input id="lk-q6" type="number" step="any" min="0" inputmode="decimal" placeholder="0" style="min-height:38px;padding:6px 8px;">
+                  </div>
+                  <div class="field">
+                    <label for="lk-v6" style="font-size:0.72rem;">Nilai Beli (Rp)</label>
+                    <input id="lk-v6" type="number" step="any" min="0" inputmode="numeric" placeholder="0" style="min-height:38px;padding:6px 8px;">
+                  </div>
+                </div>
+                <div class="card card-flat" style="padding:10px;margin:0;">
+                  <div style="font-weight:800;font-size:0.78rem;color:var(--primary);margin-bottom:6px;">Hari 7</div>
+                  <div class="field" style="margin-bottom:6px;">
+                    <label for="lk-q7" style="font-size:0.72rem;">Qty Lokal</label>
+                    <input id="lk-q7" type="number" step="any" min="0" inputmode="decimal" placeholder="0" style="min-height:38px;padding:6px 8px;">
+                  </div>
+                  <div class="field">
+                    <label for="lk-v7" style="font-size:0.72rem;">Nilai Beli (Rp)</label>
+                    <input id="lk-v7" type="number" step="any" min="0" inputmode="numeric" placeholder="0" style="min-height:38px;padding:6px 8px;">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- BL Monthly -->
+            <div id="lk-bl-section" style="display:none;">
+              <div class="grid grid-2" style="margin-top:8px;">
+                <div class="field">
+                  <label for="lk-bl-qty">Jumlah Kuantitas Lokal (sebulan)</label>
+                  <input id="lk-bl-qty" type="number" step="any" min="0" inputmode="decimal" placeholder="0">
+                </div>
+                <div class="field">
+                  <label for="lk-bl-val">Nilai Pembelian (Rp sebulan)</label>
+                  <input id="lk-bl-val" type="number" step="any" min="0" inputmode="numeric" placeholder="0">
+                </div>
+              </div>
+            </div>
+
+            <!-- Prorata -->
+            <div style="margin-top:12px;">
+              <div class="toggle-row">
+                <label for="lk-prorata-toggle" style="font-size:0.86rem;font-weight:700;cursor:pointer;">Aktifkan Prorata (stok kemasan besar / patungan ruta)</label>
+                <input type="checkbox" id="lk-prorata-toggle" style="width:20px;height:20px;min-height:20px;accent-color:var(--primary);">
+              </div>
+              <div class="grid grid-2" id="lk-prorata-box" style="display:none;margin-top:8px;">
+                <div class="field">
+                  <label for="lk-prorata-durasi">Perkiraan Pemakaian Stok (hari)</label>
+                  <input id="lk-prorata-durasi" type="number" min="0" step="any" placeholder="Misal: 30 (kosongkan jika tidak dibagi hari)">
+                </div>
+                <div class="field">
+                  <label for="lk-prorata-ruta">Dibagi Berapa Rumah Tangga</label>
+                  <input id="lk-prorata-ruta" type="number" min="1" step="1" value="1">
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Output -->
+            <div class="grid grid-4" style="margin-top:12px;">
+              <div class="stat-card">
+                <div class="stat-label">Total Qty Lokal</div>
+                <div class="stat-val" id="lk-out-qty-lokal">0</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Qty Satuan Standar</div>
+                <div class="stat-val" style="color:var(--sky);" id="lk-out-qty-std">0</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Nilai Asli / Final</div>
+                <div class="stat-val" style="color:var(--primary);" id="lk-out-final">Rp 0</div>
+                <div class="stat-sub">Asli: <span id="lk-out-raw">Rp 0</span> · <span id="lk-out-prorata-lbl">Penuh</span></div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Rata-rata / Sat. Std</div>
+                <div class="stat-val" id="lk-out-avg">—</div>
+              </div>
+            </div>
+
+            <div id="lk-warnings"></div>
+
+            <div class="btn-row" style="margin-top:12px;">
+              <button type="button" class="btn btn-primary" id="btn-lk-add">+ Simpan ke Keranjang</button>
+              <button type="button" class="btn btn-ghost" id="btn-lk-reset">Bersihkan Form</button>
+            </div>
+          </div>
+
+          <!-- Keranjang Rekap -->
+          <div class="card">
+            <div class="item-top">
+              <h3>Keranjang Rekap Sementara</h3>
+              <div class="btn-row no-print">
+                <button type="button" class="btn btn-sm btn-primary" id="btn-cart-wa">Salin WA</button>
+                <button type="button" class="btn btn-sm btn-sky" id="btn-cart-csv">CSV</button>
+                <button type="button" class="btn btn-sm btn-ghost" id="btn-cart-json">JSON</button>
+                <button type="button" class="btn btn-sm btn-danger" id="btn-cart-clear">Kosongkan</button>
+              </div>
+            </div>
+
+            <div class="grid grid-4" style="margin-bottom:10px;">
+              <div class="stat-card"><div class="stat-label">HR Pembelian (1)</div><div class="stat-val" id="cart-hr-beli">Rp 0</div></div>
+              <div class="stat-card"><div class="stat-label">HR Lainnya (2)</div><div class="stat-val" id="cart-hr-lain">Rp 0</div></div>
+              <div class="stat-card"><div class="stat-label">BL Bulanan</div><div class="stat-val" id="cart-bl-tot">Rp 0</div></div>
+              <div class="stat-card"><div class="stat-label">Est. Bulanan (BL+HR×30/7)</div><div class="stat-val" style="color:var(--primary);" id="cart-est-bln">Rp 0</div></div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Komoditas</th>
+                    <th>Mode</th>
+                    <th>Perolehan</th>
+                    <th class="num">Qty Standar</th>
+                    <th class="num">Nilai Final</th>
+                    <th class="no-print">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="lk-cart-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== KALKULATOR VPKRT27-KK ==================== -->
+        <section class="view" id="view-kk">
+          <div class="page-head">
+            <h2>Konversi &amp; Harga Pasar <code>VPKRT27-KK</code></h2>
+            <p>Untuk barang bukan pembelian (kode 2 di VPKRT27-HR kol. 6). Hitung harga satuan standar dari satuan pasar setempat agar tidak terbalik kali/bagi.</p>
+          </div>
+
+          <div class="card">
+            <h3>Identitas Pasar &amp; Lokasi (Kota Tegal — 3376)</h3>
+            <div class="grid grid-4">
+              <div class="field">
+                <label for="kk-kec">Kecamatan</label>
+                <select id="kk-kec">
+                  <option value="010">[010] Tegal Selatan</option>
+                  <option value="020">[020] Tegal Timur</option>
+                  <option value="030">[030] Tegal Barat</option>
+                  <option value="Margadana">Margadana</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="kk-kel">Kelurahan</label>
+                <input id="kk-kel" type="text" placeholder="Contoh: Margadana">
+              </div>
+              <div class="field">
+                <label for="kk-pasar">Nama Pasar / Outlet</label>
+                <input id="kk-pasar" type="text" placeholder="Contoh: Pasar Pagi Tegal">
+              </div>
+              <div class="field">
+                <label for="kk-tgl">Tanggal Penimbangan</label>
+                <input id="kk-tgl" type="date">
+              </div>
+            </div>
+          </div>
+
+          <div class="card no-print">
+            <h3>Tambah Barang &amp; Uji Konversi</h3>
+            <div class="item-sub">Preset estimasi awal (<strong>wajib ditimbang/ukur ulang di pasar setempat!</strong>):</div>
+            <div class="chips" id="kk-presets"></div>
+
+            <div class="grid grid-2" style="margin-top:8px;">
+              <div class="field">
+                <label for="kk-nama">Kolom (2) Nama Barang / Kualitas</label>
+                <input id="kk-nama" type="text" placeholder="Contoh: Kangkung segar">
+              </div>
+              <div class="field">
+                <label for="kk-harga-lokal">Kolom (3) Harga per 1 Satuan Lokal (Rp)</label>
+                <input id="kk-harga-lokal" type="number" step="any" min="0" inputmode="numeric" placeholder="Contoh: 5000">
+              </div>
+            </div>
+            <div class="grid grid-3" style="margin-top:8px;">
+              <div class="field">
+                <label for="kk-sat-lokal">Satuan Lokal</label>
+                <input id="kk-sat-lokal" type="text" placeholder="ikat / liter / butir">
+              </div>
+              <div class="field">
+                <label for="kk-sat-std">Satuan Standar VPKRT27-LK</label>
+                <input id="kk-sat-std" type="text" placeholder="kg / liter / bungkus">
+              </div>
+              <div class="field">
+                <label for="kk-faktor">Kolom (4) Faktor (sat. std dalam 1 sat. lokal)</label>
+                <input id="kk-faktor" type="number" step="any" min="0" inputmode="decimal" placeholder="Contoh: 0.25">
+              </div>
+            </div>
+
+            <div class="formula-box" id="kk-formula-preview"></div>
+            <button type="button" class="btn btn-primary" id="btn-kk-add">+ Tambahkan ke Daftar KK</button>
+          </div>
+
+          <div class="card">
+            <div class="item-top">
+              <h3>Daftar <code>VPKRT27-KK</code> (Kolom 1–5)</h3>
+              <div class="btn-row no-print">
+                <button type="button" class="btn btn-sm btn-primary" id="btn-kk-wa">Salin WA</button>
+                <button type="button" class="btn btn-sm btn-sky" id="btn-kk-csv">CSV</button>
+                <button type="button" class="btn btn-sm btn-ghost" id="btn-kk-json">JSON</button>
+                <button type="button" class="btn btn-sm btn-ghost" id="btn-kk-print">Cetak</button>
+                <button type="button" class="btn btn-sm btn-danger" id="btn-kk-clear">Kosongkan</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th class="num">(1) No</th>
+                    <th>(2) Barang / Kualitas</th>
+                    <th class="num">(3) Harga Lokal</th>
+                    <th class="num">(4) Faktor</th>
+                    <th class="num">(5) Harga Std</th>
+                    <th class="no-print">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="kk-table-body"></tbody>
+              </table>
+            </div>
+
+            <div class="sig-box">
+              <div class="sig-inner">
+                <div style="font-size:0.82rem;color:var(--muted);">Kota Tegal, .................... 2027</div>
+                <div style="font-weight:700;font-size:0.85rem;margin-top:4px;">Pemeriksa (PML)</div>
+                <div class="sig-space"></div>
+                <div style="font-size:0.82rem;">( ........................................ )</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VPKRT27-S & CEK IMBANGAN ==================== -->
+        <section class="view" id="view-blok-s">
+          <div class="page-head">
+            <h2>Checklist <code>VPKRT27-S</code> &amp; Cek Imbangan</h2>
+            <p>Pastikan alur persiapan BL1/BL2 → Blok VI/VII → HR-1/HR-2 → PML/FASIH rapi dan cek kewajaran pendapatan vs pengeluaran rumah tangga.</p>
+          </div>
+
+          <div class="card">
+            <div class="item-top">
+              <h3>Progres Checklist Tahapan Kunjungan</h3>
+              <button type="button" class="btn btn-sm btn-ghost" id="btn-s-reset">Reset Centang</button>
+            </div>
+            <div class="item-sub" id="s-progress-text" style="margin-bottom:6px;">0 / 12 langkah selesai (0%)</div>
+            <div class="progress" style="margin-bottom:14px;"><div class="progress-fill" id="s-progress-bar" style="width:0%;"></div></div>
+            <div id="checklist-s-wrap"></div>
+          </div>
+
+          <div class="card">
+            <div class="item-top">
+              <h3>Kalkulator Imbangan Pendapatan vs Pengeluaran</h3>
+              <button type="button" class="btn btn-sm btn-sky" id="btn-bal-pull">Tarik dari Keranjang LK</button>
+            </div>
+            <div class="grid grid-3" style="margin-top:8px;">
+              <div class="field">
+                <label for="bal-hr">Total Pengeluaran HR 7 Hari (Rp)</label>
+                <input id="bal-hr" type="number" step="any" min="0" inputmode="numeric" placeholder="0">
+              </div>
+              <div class="field">
+                <label for="bal-bl">Total Pengeluaran BL Bulanan (Rp)</label>
+                <input id="bal-bl" type="number" step="any" min="0" inputmode="numeric" placeholder="0">
+              </div>
+              <div class="field">
+                <label for="bal-inc">Estimasi Pendapatan Bulanan (Rp)</label>
+                <input id="bal-inc" type="number" step="any" min="0" inputmode="numeric" placeholder="0">
+              </div>
+            </div>
+            <div class="grid grid-2" style="margin-top:10px;">
+              <div class="stat-card">
+                <div class="stat-label">Estimasi Pengeluaran Setara Bulanan (BL + HR×30/7)</div>
+                <div class="stat-val" style="color:var(--sky);" id="bal-est-exp">Rp 0</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Selisih (Pendapatan − Pengeluaran)</div>
+                <div class="stat-val" id="bal-diff">Rp 0</div>
+              </div>
+            </div>
+            <div id="bal-callout" class="callout callout-sky" style="margin-top:10px;"></div>
+          </div>
+        </section>
+
+        <!-- ==================== JADWAL 2027 ==================== -->
+        <section class="view" id="view-jadwal">
+          <div class="page-head">
+            <h2>Jadwal Pencacahan SPKRT 2027</h2>
+            <p>Triwulan I 2027 disarikan dari Kalender Pencacahan SPKRT Jawa Tengah. Anda juga dapat menambahkan agenda Triwulan II–IV secara lokal &amp; ekspor ke kalender HP (<code>.ics</code>).</p>
+          </div>
+
+          <div class="card">
+            <div class="chips" style="margin:0;">
+              <button type="button" class="chip active" data-sched-filter="all">Semua</button>
+              <button type="button" class="chip" data-sched-filter="BL">BL</button>
+              <button type="button" class="chip" data-sched-filter="HR">HR</button>
+              <button type="button" class="chip" data-sched-filter="Updating">Updating</button>
+              <button type="button" class="chip" data-sched-filter="Briefing">Briefing</button>
+            </div>
+          </div>
+
+          <div class="list" id="schedule-list"></div>
+
+          <div class="card" style="margin-top:14px;">
+            <h3>Tambah Agenda Pribadi / Triwulan II–IV</h3>
+            <div class="grid grid-3">
+              <div class="field">
+                <label for="sched-new-tgl">Tanggal</label>
+                <input id="sched-new-tgl" type="date">
+              </div>
+              <div class="field">
+                <label for="sched-new-fase">Fase</label>
+                <select id="sched-new-fase">
+                  <option value="BL">BL</option>
+                  <option value="HR">HR</option>
+                  <option value="Updating">Updating</option>
+                  <option value="Briefing">Briefing</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="sched-new-judul">Judul Kegiatan</label>
+                <input id="sched-new-judul" type="text" placeholder="Contoh: Kunjungan BL TW II">
+              </div>
+            </div>
+            <div class="field" style="margin-top:8px;">
+              <label for="sched-new-detail">Catatan</label>
+              <input id="sched-new-detail" type="text" placeholder="Catatan wilayah SLS / RT responden">
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-sched-add" style="margin-top:10px;">+ Tambah ke Jadwal Lokal</button>
+          </div>
+        </section>
+
+        <!-- ==================== PENGATURAN & IMPOR DATA ==================== -->
+        <section class="view" id="view-pengaturan">
+          <div class="page-head">
+            <h2>Pengaturan, Impor Buku 5 &amp; Backup</h2>
+            <p>Semua data disimpan 100% di browser perangkat Anda (IndexedDB &amp; localStorage). Tidak ada data responden yang dikirim ke server.</p>
+          </div>
+
+          <div class="card">
+            <h3>Impor Database Buku 5 / File HTML v1</h3>
+            <div id="import-current-status" class="callout callout-sky"></div>
+            <div class="dropzone" id="import-dropzone">
+              <div style="font-size:1.8rem;margin-bottom:4px;">📦</div>
+              <strong>Ketuk atau seret file ke sini</strong>
+              <div class="item-sub" style="margin-top:4px;">Mendukung: file HTML v1 (GZIP+Base64 otomatis diekstrak), <code>.json</code>, <code>.json.gz</code>, atau <code>.csv</code></div>
+              <input id="import-file-input" type="file" accept=".html,.htm,.json,.gz,.csv" style="display:none;">
+            </div>
+            <div id="import-progress" class="callout" style="display:none;margin-top:10px;"></div>
+            <div class="btn-row" style="margin-top:10px;">
+              <button type="button" class="btn btn-sky" id="btn-autofetch">Cek File Server (./data/)</button>
+              <button type="button" class="btn btn-danger" id="btn-import-clear">Kembali ke Dataset Inti</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Tampilan &amp; Pemasangan Aplikasi (PWA)</h3>
+            <div class="grid grid-2">
+              <div class="field">
+                <label for="set-theme">Tema Layar</label>
+                <select id="set-theme">
+                  <option value="dark">Gelap (Hemat baterai &amp; nyaman)</option>
+                  <option value="light">Terang (Siang hari di luar ruangan)</option>
+                </select>
+              </div>
+              <div style="align-self:end;">
+                <button type="button" class="btn btn-primary" data-install-pwa style="display:none;width:100%;">⬇ Pasang ke Layar Utama</button>
+              </div>
+            </div>
+            <div class="callout callout-sky" id="ios-install-hint" style="display:none;">
+              <span>📱</span><div><strong>Pengguna iPhone / iPad (Safari):</strong> Ketuk ikon <em>Bagikan (Share)</em> → pilih <em>Tambah ke Layar Utama</em> untuk memasang sebagai aplikasi offline.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Backup &amp; Restore Catatan Lokal</h3>
+            <p class="item-sub" style="margin:0 0 10px;">Mencadangkan Keranjang LK, daftar VPKRT27-KK, checklist VPKRT27-S, favorit, dan jadwal kustom Anda ke file JSON.</p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="btn-backup-export">⬇ Unduh Backup JSON</button>
+              <button type="button" class="btn btn-sky" id="btn-backup-import">⬆ Pulihkan Backup JSON</button>
+              <input id="backup-file-input" type="file" accept=".json" style="display:none;">
+              <button type="button" class="btn btn-ghost" id="btn-clear-cache">🔄 Bersihkan Cache &amp; Cek Update</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Integritas &amp; Kredit Aplikasi</h3>
+            <p class="item-sub" id="integrity-detail" style="margin:0 0 8px;">Memeriksa checksum...</p>
+            <span data-integrity-badge class="badge badge-muted">Memeriksa...</span>
+            <p class="item-sub" style="margin:10px 0 0;">Alat bantu pendamping tidak resmi oleh <strong>Kharizal A</strong> · Tegal 2027 (<code>Khaf2026</code>) untuk pendampingan petugas &amp; edukasi rumah tangga SPKRT 2027 Kota Tegal (3376). Bukan produk resmi BPS.</p>
+          </div>
+        </section>
+
+        <footer class="app-footer">
+          <div>
+            <strong>Kamus SPKRT 2027 Kota Tegal (3376) v2.0</strong> · Alat bantu pendamping <strong>tidak resmi</strong> · Disusun oleh <strong>Kharizal A</strong> (Tegal, 2027)
+          </div>
+          <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;align-items:center;">
+            <span data-integrity-badge class="badge badge-muted">Memeriksa integritas...</span>
+            <span class="badge badge-muted">Data 100% Lokal</span>
+          </div>
+          <div class="footer-links">
+            <a href="./panduan.html">Panduan</a>
+            <a href="./tentang.html">Tentang &amp; Sumber</a>
+            <a href="./privasi.html">Privasi</a>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation (Mobile) -->
+  <nav class="bottom-nav" aria-label="Navigasi bawah">
+    <button type="button" class="bnav-btn active" data-route="beranda"><span class="bi">🏠</span>Beranda</button>
+    <button type="button" class="bnav-btn" data-route="cari"><span class="bi">🔎</span>Cari</button>
+    <button type="button" class="bnav-btn" data-route="lk"><span class="bi">🧮</span>LK</button>
+    <button type="button" class="bnav-btn" data-route="kk"><span class="bi">⚖️</span>KK</button>
+    <button type="button" class="bnav-btn" id="bnav-more"><span class="bi">☰</span>Menu</button>
+  </nav>
+
+  <!-- More Menu Modal -->
+  <div class="modal-backdrop" id="more-modal" role="dialog" aria-modal="true" aria-label="Menu lainnya">
+    <div class="modal-sheet">
+      <div class="item-top" style="margin-bottom:10px;">
+        <strong>Menu Lainnya</strong>
+        <button type="button" class="btn btn-sm btn-ghost" id="more-close">Tutup</button>
+      </div>
+      <div class="list">
+        <button type="button" class="nav-item" data-route="pemilah"><span class="nav-icon">🧭</span>Pemilah BL / HR &amp; Cek Duplikat</button>
+        <button type="button" class="nav-item" data-route="blok-s"><span class="nav-icon">✅</span>Checklist VPKRT27-S &amp; Imbangan</button>
+        <button type="button" class="nav-item" data-route="jadwal"><span class="nav-icon">📅</span>Jadwal Pencacahan 2027</button>
+        <button type="button" class="nav-item" data-route="pengaturan"><span class="nav-icon">⚙️</span>Pengaturan, Impor v1 &amp; Backup</button>
+        <a class="nav-item" href="./panduan.html"><span class="nav-icon">📖</span>Panduan Lengkap (Warga &amp; Petugas)</a>
+        <a class="nav-item" href="./tentang.html"><span class="nav-icon">ℹ️</span>Tentang &amp; Sumber Pedoman</a>
+        <a class="nav-item" href="./privasi.html"><span class="nav-icon">🔒</span>Kebijakan Privasi</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/data-core.js"></script>
+  <script src="./js/storage.js"></script>
+  <script src="./js/importer.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

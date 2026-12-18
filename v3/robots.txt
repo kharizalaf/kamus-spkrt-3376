@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kharizalaf.github.io/kamus-spkrt-3376/sitemap.xml

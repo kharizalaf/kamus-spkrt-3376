@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tentang &amp; Sumber — Kamus SPKRT 2027 Kota Tegal (3376)</title>
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <header class="doc-nav">
+    <a href="./index.html" class="btn btn-sm btn-primary">← Kembali ke Aplikasi</a>
+    <strong style="font-size:0.95rem;">Tentang &amp; Sumber</strong>
+    <a href="./privasi.html" class="btn btn-sm btn-ghost">Privasi</a>
+  </header>
+
+  <main class="doc-wrap">
+    <section class="card doc-section">
+      <h2>Tentang Aplikasi</h2>
+      <p><strong>Kamus SPKRT 2027 Kota Tegal (3376) v2.0</strong> adalah Progressive Web App (PWA) ringan yang dirancang untuk membantu petugas lapangan (PPL/PML) dan edukasi rumah tangga responden dalam memahami alur, pengelompokan komoditas, konversi satuan pasar, dan perhitungan rekap SPKRT 2027.</p>
+      <div class="callout callout-amber">
+        <span>ℹ️</span><div><strong>Pernyataan Tidak Resmi:</strong> Aplikasi ini merupakan alat bantu pendamping independen yang disusun oleh <strong>Kharizal A</strong> (<code>Khaf2026</code>) di Tegal, Jawa Tengah (2027). Aplikasi ini <strong>bukan</strong> produk resmi Badan Pusat Statistik (BPS) dan tidak menggantikan Buku Pedoman BPS maupun sistem FASIH Mobile.</div>
+      </div>
+
+      <h2>Sumber Acuan yang Digunakan</h2>
+      <ul>
+        <li><strong>Buku 2 SPKRT 2027:</strong> Pedoman Pemutakhiran Daftar Rumah Tangga (<code>VPKRT27-P</code>) dan Pengisian Kuesioner <code>VPKRT27-BL</code> dan <code>VPKRT27-BLp</code>.</li>
+        <li><strong>Buku 3 SPKRT 2027:</strong> Pedoman Pengisian Kuesioner <code>VPKRT27-HR</code>, <code>VPKRT27-HRp</code>, <code>VPKRT27-KK</code>, <code>VPKRT27-LK</code>, dan <code>VPKRT27-S</code>.</li>
+        <li><strong>Buku 4 SPKRT 2027:</strong> Pedoman Pemeriksaan Dokumen SPKRT 2027.</li>
+        <li><strong>Buku 5 SPKRT 2027:</strong> Master Kode Komoditas dan Kualitas SPKRT 2027 (struktur 12 Kelompok dan 30 sampel awal <code>01 1 1 001 BERAS</code>).</li>
+        <li><strong>Kalender Pencacahan SPKRT Jawa Tengah:</strong> Jadwal kunjungan BL (1–5), Updating 2, HR I (1–2), HR (1–2), serta pertemuan tim pada Triwulan I 2027.</li>
+      </ul>
+
+      <h2>Apa yang Baru di Versi 2.0?</h2>
+      <ul>
+        <li>Arsitektur multi-file PWA siap online di GitHub Pages (path relatif, Service Worker berversi, manifest lengkap, ikon PNG 192/512/maskable, dan halaman fallback offline).</li>
+        <li>Pemisahan ketat data terverifikasi vs impor penuh Buku 5 (tanpa kode fiktif) + Importer otomatis file HTML v1 (GZIP+Base64).</li>
+        <li>Switch Mode <code>HR / BL</code> dan opsi <strong>Prorata</strong> pada Kalkulator <code>VPKRT27-LK</code> beserta peringatan kewajaran otomatis.</li>
+        <li>Deteksi duplikat <code>VPKRT27-BLp ↔ BL</code> berbasis kemiripan kata &amp; nominal rupiah.</li>
+        <li>Kalkulator <code>VPKRT27-KK</code> dengan rumus visual anti-terbalik, ekspor WA/CSV/JSON, dan cetak lembar tanda tangan PML.</li>
+        <li>Checklist <code>VPKRT27-S</code>, kalkulator imbangan pendapatan vs pengeluaran, dan ekspor jadwal ke kalender HP (<code>.ics</code>).</li>
+        <li>Tema Gelap &amp; Terang (outdoor) serta verifikasi integritas metadata kredit (SHA-256).</li>
+      </ul>
+    </section>
+
+    <footer class="app-footer">
+      <div>Kamus SPKRT 2027 Kota Tegal (3376) v2.0 · Disusun oleh <strong>Kharizal A</strong> (Tegal, 2027)</div>
+    </footer>
+  </main>
+</body>
+</html>

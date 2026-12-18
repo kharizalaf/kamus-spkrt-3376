@@ -1,0 +1,10 @@
+# TEMPLATE ads.txt (BELUM AKTIF)
+# Catatan penting:
+# Google AdSense memerlukan file ads.txt berada di root domain utama (contoh: https://namadomainanda.id/ads.txt).
+# Pada subdomain gratis seperti https://kharizalaf.github.io/kamus-spkrt-3376/,
+# file ads.txt di dalam folder repositori TIDAK terbaca sebagai root domain.
+#
+# Jika suatu saat menggunakan custom domain sendiri:
+# 1. Ganti nama file ini menjadi: ads.txt
+# 2. Hapus tanda # pada baris di bawah dan ganti pub-0000000000000000 dengan Publisher ID Anda:
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
