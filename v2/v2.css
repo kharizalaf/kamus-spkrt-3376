@@ -1,0 +1,41 @@
+.nav-bar { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.v2-note { margin: 0 0 12px; color: var(--muted); line-height: 1.5; }
+.v2-grid { display: grid; gap: 12px; }
+@media (min-width: 760px) {
+  .v2-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v2-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.v2-control { display: grid; gap: 7px; margin: 10px 0; }
+.v2-control label { font-size: 12px; font-weight: 700; color: var(--ink-2); }
+.v2-control textarea, .v2-control input[type="text"], .v2-control input[type="search"] {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px;
+  color: var(--ink);
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  font: inherit;
+}
+.v2-control textarea { min-height: 120px; resize: vertical; font-family: var(--font-mono); }
+.v2-status { padding: 10px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); }
+.v2-status.warn { border-color: #d97706; }
+.v2-status.ok { border-color: #059669; }
+.v2-results { display: grid; gap: 8px; margin-top: 12px; }
+.v2-result { padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); }
+.v2-result-head { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+.v2-result-title { font-weight: 700; overflow-wrap: anywhere; }
+.v2-candidate { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid var(--border); padding-top: 8px; margin-top: 8px; }
+.v2-code { font-family: var(--font-mono); font-weight: 800; letter-spacing: .03em; }
+.v2-meta { color: var(--muted); font-size: 12px; line-height: 1.45; }
+.v2-import-list { display: grid; gap: 10px; }
+.v2-import-row { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); }
+.v2-import-row input { max-width: 100%; }
+.v2-fish { display: grid; grid-template-columns: 76px 1fr; gap: 10px; align-items: center; }
+.v2-fish img { width: 76px; height: 64px; object-fit: cover; border-radius: 8px; background: var(--surface); }
+.v2-fish-placeholder { display: grid; place-items: center; width: 76px; height: 64px; border-radius: 8px; background: var(--surface); }
+.v2-alert { white-space: pre-wrap; }
+@media (max-width: 380px) {
+  .nav-btn { font-size: 10px; }
+  .nav-btn svg { width: 18px; height: 18px; }
+}

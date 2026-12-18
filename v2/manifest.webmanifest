@@ -1,0 +1,20 @@
+{
+  "id": "./index2.html",
+  "name": "Kamus SPKRT 2027 v2 — BPS Kota Tegal",
+  "short_name": "SPKRT 3376 v2",
+  "description": "Alat bantu pencarian kode komoditas SPKRT dengan pencocokan daftar dan alat lapangan lokal.",
+  "lang": "id",
+  "start_url": "./index2.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090f1d",
+  "theme_color": "#090f1d",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

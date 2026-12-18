@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "version": "isi-versi-master",
+  "updated_at": "YYYY-MM-DD",
+  "source": "Nama sumber resmi dan/atau dokumen",
+  "data": "Ganti dengan seluruh isi master Buku 5 dalam format teks TSV yang sama dengan data bawaan."
+}
