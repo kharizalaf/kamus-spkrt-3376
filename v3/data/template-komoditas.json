@@ -1,0 +1,28 @@
+[
+  {
+    "kode": "0111001001",
+    "kelompok": "01",
+    "subkelompok": "1",
+    "kelas": "1",
+    "kode_komoditas": "001",
+    "nama": "BERAS",
+    "kode_kualitas": "001",
+    "kualitas": "77",
+    "level": "KOMODITAS",
+    "satuan": "kg",
+    "dokumen": "HR"
+  },
+  {
+    "kode": "0111001002",
+    "kelompok": "01",
+    "subkelompok": "1",
+    "kelas": "1",
+    "kode_komoditas": "001",
+    "nama": "BERAS",
+    "kode_kualitas": "002",
+    "kualitas": "99",
+    "level": "KOMODITAS",
+    "satuan": "kg",
+    "dokumen": "HR"
+  }
+]
