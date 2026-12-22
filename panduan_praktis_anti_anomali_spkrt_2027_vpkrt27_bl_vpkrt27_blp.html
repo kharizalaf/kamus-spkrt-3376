@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Panduan Praktis &amp; Anti-Anomali SPKRT 2027 — VPKRT27-BL &amp; VPKRT27-BLp</title>
+  <style>
+    :root {
+      --scale: 1;
+      --bps: #0f4c81;
+      --bps-dark: #0a365c;
+      --bps-bg: #eef5fc;
+      --bps-border: #bfd6ee;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --teal-bg: #f0fdfa;
+      --teal-border: #99f6e4;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --light: #64748b;
+      --border: #dce5f0;
+      /* Badges */
+      --green: #15803d; --green-bg: #f0fdf4; --green-bd: #bbf7d0;
+      --indigo: #4338ca; --indigo-bg: #eef2ff; --indigo-bd: #c7d2fe;
+      --amber: #b45309; --amber-bg: #fffbeb; --amber-bd: #fde68a;
+      --red: #b91c1c; --red-bg: #fef2f2; --red-bd: #fecaca;
+      --slate-bd: #cbd5e1;
+      --r: 16px;
+      --rs: 12px;
+      --nav-h: 70px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 10px 28px rgba(15, 23, 42, 0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      font-size: calc(16px * var(--scale));
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+      padding-bottom: calc(var(--nav-h) + 22px);
+    }
+    @media (min-width: 920px) { body { padding-bottom: 36px; } }
+
+    /* Header */
+    .hdr {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .hdr-in {
+      max-width: 1080px; margin: 0 auto; padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { min-width: 0; }
+    .brand-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pill-rahasia {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-bd);
+      font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+    }
+    .brand-h { font-size: 1rem; font-weight: 800; color: var(--bps); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-s { font-size: 0.72rem; color: var(--light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hdr-acts { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .font-grp {
+      display: inline-flex; background: #edf2f7; border: 1px solid var(--border);
+      border-radius: 999px; padding: 2px;
+    }
+    .fbtn {
+      min-width: 34px; min-height: 34px; border: none; background: transparent;
+      color: var(--muted); font-weight: 800; font-size: 0.8rem; border-radius: 999px; cursor: pointer;
+    }
+    .fbtn.active { background: var(--bps); color: #fff; }
+    .btn-print-hdr {
+      display: none; min-height: 38px; padding: 0 12px; border-radius: 999px;
+      border: 1.5px solid var(--bps); background: #fff; color: var(--bps);
+      font-weight: 700; font-size: 0.8rem; cursor: pointer; align-items: center; gap: 5px;
+    }
+    @media (min-width: 640px) { .btn-print-hdr { display: inline-flex; } }
+
+    /* Desktop Tabs */
+    .dnav { display: none; border-top: 1px solid #edf2f7; background: #fff; }
+    .dnav-in {
+      max-width: 1080px; margin: 0 auto; padding: 6px 14px;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+    }
+    .dtab {
+      min-height: 44px; border: 1px solid transparent; background: transparent;
+      color: var(--muted); font-weight: 700; font-size: 0.86rem; border-radius: 10px;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .dtab:hover { background: #f1f5f9; }
+    .dtab.active { background: var(--bps-bg); color: var(--bps); border-color: var(--bps-border); }
+    @media (min-width: 920px) { .dnav { display: block; } .mnav { display: none !important; } }
+
+    /* Mobile Bottom Tabs */
+    .mnav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+      background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border); box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 5px 3px calc(5px + env(safe-area-inset-bottom, 0px));
+    }
+    .mtab {
+      min-height: 54px; border: none; background: transparent; color: var(--light);
+      font-size: 0.67rem; font-weight: 700; border-radius: 10px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 3px 2px;
+    }
+    .mtab.active { color: var(--bps); background: var(--bps-bg); }
+    .mtab svg, .dtab svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+    /* Layout & Cards */
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 14px 13px; }
+    .panel { display: none; animation: fade .18s ease; }
+    .panel.active { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--r); padding: 15px; box-shadow: var(--shadow); margin-bottom: 13px;
+    }
+    .card-h { font-size: 1.06rem; font-weight: 800; color: var(--text); margin: 0 0 6px 0; display: flex; align-items: center; gap: 8px; line-height: 1.3; }
+    .card-p { font-size: 0.88rem; color: var(--muted); margin: 0 0 10px 0; }
+
+    /* Hero & Mandiri Banner */
+    .hero {
+      background: linear-gradient(135deg, var(--bps) 0%, #0b3a66 60%, #0f5f68 100%);
+      color: #fff; border: none; padding: 18px 16px;
+    }
+    .hero h1 { font-size: 1.28rem; font-weight: 800; margin: 6px 0; line-height: 1.28; }
+    .hero p { margin: 0; font-size: 0.9rem; color: #e2e8f0; }
+    .hpills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .hpill {
+      font-size: 0.72rem; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28); color: #fff;
+    }
+    .hpill.teal { background: var(--teal); border-color: #5eead4; }
+
+    .banner-mandiri {
+      background: var(--teal-bg); border: 1.5px solid var(--teal-border);
+      border-left: 5px solid var(--teal); border-radius: var(--rs);
+      padding: 12px 13px; margin-bottom: 13px; font-size: 0.88rem; color: #134e4a;
+    }
+    .banner-mandiri strong { color: #0f3f3c; }
+
+    .grid2 { display: grid; grid-template-columns: 1fr; gap: 11px; margin-bottom: 13px; }
+    @media (min-width: 720px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+
+    .box-bl { border: 1.5px solid var(--bps-border); background: linear-gradient(180deg, #f5f9ff 0%, #fff 100%); border-radius: var(--r); padding: 14px; }
+    .box-blp { border: 1.5px solid var(--teal-border); background: linear-gradient(180deg, #f2fdfa 0%, #fff 100%); border-radius: var(--r); padding: 14px; }
+
+    /* Badges */
+    .b { display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; border: 1px solid transparent; white-space: nowrap; }
+    .b-green { background: var(--green-bg); color: var(--green); border-color: var(--green-bd); }
+    .b-indigo { background: var(--indigo-bg); color: var(--indigo); border-color: var(--indigo-bd); }
+    .b-amber { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-bd); }
+    .b-red { background: var(--red-bg); color: var(--red); border-color: var(--red-bd); }
+    .b-bps { background: var(--bps-bg); color: var(--bps); border-color: var(--bps-border); }
+    .b-teal { background: var(--teal-bg); color: var(--teal-dark); border-color: var(--teal-border); }
+    .b-slate { background: #f1f5f9; color: #334155; border-color: var(--slate-bd); }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px; padding: 9px 14px; border-radius: var(--rs);
+      font-family: inherit; font-size: 0.87rem; font-weight: 700; cursor: pointer;
+      border: 1.5px solid transparent; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-bps { background: var(--bps); color: #fff; }
+    .btn-bps:hover { background: var(--bps-dark); }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-teal:hover { background: var(--teal-dark); }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-out { background: #fff; color: var(--text); border-color: #cbd5e1; }
+    .btn-out:hover { background: #f8fafc; }
+    .btn-sm { min-height: 38px; padding: 6px 11px; font-size: 0.8rem; }
+    .brow { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Inputs */
+    .inp, .sel, .ta {
+      width: 100%; min-height: 46px; padding: 10px 12px;
+      border: 1.5px solid #cbd5e1; border-radius: var(--rs);
+      font-family: inherit; font-size: 0.94rem; color: var(--text); background: #fff; outline: none;
+    }
+    .inp:focus, .sel:focus, .ta:focus { border-color: var(--bps); box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.14); }
+    .ta { min-height: 96px; resize: vertical; }
+    .lbl { display: block; font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+
+    /* Chips */
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chips-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
+    .chips-scroll .chip { white-space: nowrap; flex-shrink: 0; }
+    .chip {
+      min-height: 38px; padding: 6px 12px; border-radius: 999px;
+      border: 1.5px solid #cbd5e1; background: #fff; color: var(--text);
+      font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .chip.active { background: var(--bps); color: #fff; border-color: var(--bps); }
+    .chip.teal.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+
+    /* Accordion */
+    .acc { border: 1px solid var(--border); border-radius: var(--rs); background: #fff; margin-bottom: 8px; overflow: hidden; }
+    .acc-btn {
+      width: 100%; min-height: 50px; padding: 11px 13px; border: none; background: #fff;
+      color: var(--text); font-family: inherit; font-size: 0.92rem; font-weight: 700;
+      text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .acc-l { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .acc-tag { flex-shrink: 0; min-width: 34px; height: 26px; padding: 0 7px; border-radius: 7px; background: var(--bps-bg); color: var(--bps); font-size: 0.72rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+    .acc-tag.teal { background: var(--teal-bg); color: var(--teal-dark); }
+    .acc-body { display: none; padding: 0 13px 13px; font-size: 0.89rem; color: var(--muted); border-top: 1px solid #f1f5f9; }
+    .acc.open .acc-body { display: block; padding-top: 11px; }
+    .chev { width: 18px; height: 18px; flex-shrink: 0; color: var(--light); transition: transform .18s ease; }
+    .acc.open .chev { transform: rotate(180deg); color: var(--bps); }
+
+    /* Rules Grid */
+    .rule-item {
+      display: flex; gap: 10px; padding: 10px 11px; border: 1px solid var(--border);
+      border-radius: var(--rs); background: #fff; margin-bottom: 8px; align-items: flex-start;
+    }
+    .rule-num {
+      flex-shrink: 0; width: 28px; height: 28px; border-radius: 8px;
+      background: var(--bps); color: #fff; font-weight: 800; font-size: 0.8rem;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .rule-num.warn { background: var(--amber); }
+
+    /* Search Result Cards */
+    .item-card {
+      border: 1.5px solid var(--border); border-radius: var(--rs); padding: 12px;
+      background: #fff; margin-bottom: 9px;
+    }
+    .item-card.s-konsumsi { border-left: 5px solid var(--green); }
+    .item-card.s-bukan { border-left: 5px solid var(--indigo); }
+    .item-card.s-hr { border-left: 5px solid var(--amber); }
+    .item-card.s-no { border-left: 5px solid #64748b; }
+    .item-meta { font-size: 0.82rem; color: var(--muted); margin-top: 5px; display: grid; gap: 3px; }
+    .item-warn {
+      margin-top: 7px; padding: 7px 10px; border-radius: 9px;
+      background: var(--amber-bg); border: 1px solid var(--amber-bd); color: #78350f; font-size: 0.81rem;
+    }
+
+    /* Anti-Anomali Sticky Score */
+    .score-bar {
+      position: sticky; top: 64px; z-index: 40;
+      background: #fff; border: 1.5px solid var(--bps-border); border-radius: var(--rs);
+      padding: 10px 12px; margin-bottom: 13px; box-shadow: var(--shadow);
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center;
+    }
+    @media (min-width: 920px) { .score-bar { top: 120px; } }
+    .sc-val { font-size: 1.18rem; font-weight: 800; line-height: 1.1; }
+    .sc-lbl { font-size: 0.68rem; font-weight: 700; color: var(--muted); }
+
+    .aa-row {
+      border: 1px solid var(--border); border-radius: var(--rs); padding: 11px;
+      background: #fff; margin-bottom: 8px;
+    }
+    .aa-row.st-ok { border-color: var(--green-bd); background: var(--green-bg); }
+    .aa-row.st-no { border-color: var(--amber-bd); background: var(--amber-bg); }
+    .aa-row.st-err { border-color: var(--red-bd); background: var(--red-bg); }
+    .aa-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 7px; }
+    .aa-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .st-btn {
+      min-height: 40px; border-radius: 9px; border: 1.5px solid #cbd5e1;
+      background: #fff; color: var(--text); font-family: inherit; font-size: 0.78rem; font-weight: 800; cursor: pointer;
+    }
+    .st-btn.active-ok { background: var(--green); color: #fff; border-color: var(--green); }
+    .st-btn.active-no { background: var(--amber); color: #fff; border-color: var(--amber); }
+    .st-btn.active-un { background: #334155; color: #fff; border-color: #334155; }
+    .reason-box { margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--amber-bd); }
+
+    /* Callouts */
+    .callout {
+      padding: 11px 13px; border-radius: var(--rs); font-size: 0.86rem;
+      border-left: 4px solid var(--bps); background: var(--bps-bg); color: var(--text); margin-top: 8px;
+    }
+    .callout.warn { border-left-color: var(--amber); background: var(--amber-bg); color: #78350f; }
+    .callout.err { border-left-color: var(--red); background: var(--red-bg); color: #7f1d1d; }
+    .callout.ok { border-left-color: var(--green); background: var(--green-bg); color: #14532d; }
+
+    /* Segmented & Digit Boxes */
+    .seg { display: grid; grid-template-columns: 1fr 1fr; background: #edf2f7; padding: 4px; border-radius: 12px; gap: 4px; margin-bottom: 12px; }
+    .seg button { min-height: 44px; border: none; background: transparent; color: var(--muted); font-weight: 800; font-size: 0.85rem; border-radius: 9px; cursor: pointer; }
+    .seg button.active { background: #fff; color: var(--bps); box-shadow: var(--shadow); }
+    .col-row { display: flex; gap: 10px; padding: 9px 11px; border: 1px solid var(--border); border-radius: 10px; background: #fff; margin-bottom: 7px; align-items: flex-start; }
+    .col-no { flex-shrink: 0; min-width: 36px; height: 30px; border-radius: 7px; background: var(--bps); color: #fff; font-weight: 800; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; }
+    .col-no.pml { background: var(--amber); }
+
+    .dboxes { display: flex; gap: 4px; overflow-x: auto; padding: 6px 0; }
+    .dbox {
+      width: 32px; height: 38px; border: 2px solid var(--bps); border-radius: 6px;
+      background: #fff; font-size: 1.05rem; font-weight: 800; color: var(--bps);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .dbox.emp { background: #f1f5f9; border-color: #cbd5e1; color: transparent; }
+
+    /* Tables */
+    .twrap { overflow-x: auto; }
+    table.tbl { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    table.tbl th, table.tbl td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; vertical-align: top; }
+    table.tbl th { background: var(--bps-bg); color: var(--bps); font-weight: 800; }
+
+    /* Timeline */
+    .tl { position: relative; padding-left: 24px; }
+    .tl::before { content: ""; position: absolute; left: 8px; top: 8px; bottom: 8px; width: 3px; background: var(--bps-border); border-radius: 99px; }
+    .tl-it { position: relative; border: 1px solid var(--border); border-radius: var(--rs); padding: 11px 13px; background: #fff; margin-bottom: 10px; }
+    .tl-dot { position: absolute; left: -22px; top: 15px; width: 15px; height: 15px; border-radius: 50%; background: var(--bps); border: 3px solid #dbeafe; }
+    .tl-dot.teal { background: var(--teal); border-color: #ccfbf1; }
+
+    /* Checklist */
+    .chk-row { display: flex; align-items: flex-start; gap: 10px; padding: 9px 6px; border-bottom: 1px solid #f1f5f9; cursor: pointer; }
+    .chk-row:last-child { border-bottom: none; }
+    .chk-row input { width: 22px; height: 22px; margin-top: 1px; accent-color: var(--green); flex-shrink: 0; }
+    .chk-row.done span { text-decoration: line-through; color: var(--light); }
+    .pbar { height: 11px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 6px 0; }
+    .pfill { height: 100%; background: linear-gradient(90deg, var(--bps), var(--teal)); width: 0%; transition: width .2s ease; }
+
+    .inline-box { margin-top: 10px; padding: 12px; border-radius: var(--rs); background: #f8fafc; border: 1.5px solid var(--border); }
+    .toast {
+      position: fixed; left: 50%; bottom: calc(var(--nav-h) + 16px); transform: translateX(-50%) translateY(18px);
+      background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 0.84rem; font-weight: 700; box-shadow: var(--shadow-lg);
+      opacity: 0; pointer-events: none; transition: all .22s ease; z-index: 100; max-width: 92vw; text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    @media (min-width: 920px) { .toast { bottom: 24px; } }
+    .clean-ul { margin: 6px 0 0 0; padding-left: 18px; font-size: 0.89rem; }
+    .clean-ul li { margin-bottom: 4px; }
+
+    @media print {
+      body { background: #fff !important; padding-bottom: 0 !important; font-size: 10.5pt !important; }
+      .hdr { position: static !important; box-shadow: none !important; border-bottom: 2px solid #000 !important; }
+      .hdr-acts, .dnav, .mnav, .toast, .no-print, .score-bar { display: none !important; }
+      .panel { display: none !important; }
+      .panel.active { display: block !important; }
+      .acc-body { display: block !important; }
+      .card, .item-card, .rule-item, .tl-it, .aa-row { box-shadow: none !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="hdr">
+    <div class="hdr-in">
+      <div class="brand">
+        <div class="brand-top">
+          <span class="pill-rahasia">🔒 RAHASIA • SPKRT 2027</span>
+        </div>
+        <div class="brand-h">Panduan &amp; Anti-Anomali BL/BLp</div>
+        <div class="brand-s">VPKRT27-BL &amp; VPKRT27-BLp • BPS RI</div>
+      </div>
+      <div class="hdr-acts">
+        <div class="font-grp" role="group" aria-label="Ukuran huruf">
+          <button type="button" class="fbtn" id="fSm" onclick="setScale(0.92,'fSm')">A-</button>
+          <button type="button" class="fbtn active" id="fMd" onclick="setScale(1,'fMd')">A</button>
+          <button type="button" class="fbtn" id="fLg" onclick="setScale(1.16,'fLg')">A+</button>
+        </div>
+        <button type="button" class="btn-print-hdr" onclick="window.print()">🖨 Cetak/PDF</button>
+      </div>
+    </div>
+    <nav class="dnav" aria-label="Menu utama desktop">
+      <div class="dnav-in">
+        <button type="button" class="dtab active" data-tab="t-5w1h" onclick="goTab('t-5w1h')">ℹ️ 5W+1H</button>
+        <button type="button" class="dtab" data-tab="t-cek" onclick="goTab('t-cek')">🔍 Cek Barang</button>
+        <button type="button" class="dtab" data-tab="t-aa" onclick="goTab('t-aa')">🛡️ Anti-Anomali</button>
+        <button type="button" class="dtab" data-tab="t-cara" onclick="goTab('t-cara')">✍️ Cara Isi</button>
+        <button type="button" class="dtab" data-tab="t-ppl" onclick="goTab('t-ppl')">📋 Petugas</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <!-- ==================== TAB 1: 5W+1H ==================== -->
+    <section id="t-5w1h" class="panel active">
+      <div class="card hero">
+        <div class="hpills">
+          <span class="hpill teal">★ PANDUAN RESMI &amp; ANTI-ANOMALI</span>
+          <span class="hpill">🔒 DIJAMIN RAHASIA BPS</span>
+          <span class="hpill">✓ BUKAN UNTUK PAJAK</span>
+        </div>
+        <h1>Panduan Praktis &amp; Anti-Anomali SPKRT 2027</h1>
+        <p>Pegangan mudah dipahami bagi rumah tangga terpilih dan petugas lapangan untuk mengisi <strong>VPKRT27-BL</strong> dan <strong>VPKRT27-BLp</strong> dengan lengkap, benar, dan bebas anomali.</p>
+      </div>
+
+      <div class="banner-mandiri">
+        <strong>📌 Penting — Pengisian Dilakukan Secara MANDIRI oleh Anggota Rumah Tangga (Bukan Petugas):</strong><br/>
+        <strong>VPKRT27-BL</strong> diisi oleh Kepala/Ibu Rumah Tangga (pengeluaran bersama), dan <strong>VPKRT27-BLp</strong> diisi oleh masing-masing anggota usia <strong>≥ 13 tahun</strong> (pengeluaran pribadi). PPL membimbing, memeriksa, dan menyalin BLp ke BL.
+      </div>
+
+      <div class="grid2">
+        <div class="box-bl">
+          <span class="b b-bps">VPKRT27-BL • 10 Kolom (Hal. 4–16)</span>
+          <h3 class="card-h" style="margin-top:6px;">Buku Utama Rumah Tangga</h3>
+          <ul class="clean-ul">
+            <li>Diisi oleh <strong>Kepala atau Ibu Rumah Tangga</strong> untuk pengeluaran bersama.</li>
+            <li>Mencatat <strong>Blok I–V</strong>: identitas, daftar anggota (ARTE, ARTL, Bukan ART), &amp; tabel pengeluaran 10 kolom.</li>
+            <li><strong>Kolom [3] (Kode 10 digit)</strong> JANGAN diisi responden — khusus diisi oleh <strong>PML</strong> memakai Buku 5 Master Kode.</li>
+          </ul>
+        </div>
+        <div class="box-blp">
+          <span class="b b-teal">VPKRT27-BLp • 6 Kolom (Hal. 2–4)</span>
+          <h3 class="card-h" style="margin-top:6px;">Buku Pribadi ARTE (≥ 13 Tahun)</h3>
+          <ul class="clean-ul">
+            <li>Diisi oleh tiap <strong>ARTE usia ≥ 13 tahun</strong> untuk pengeluaran pribadinya (terutama yang beraktivitas di luar rumah).</li>
+            <li>Jika sudah mencatat langsung di VPKRT27-BL, <em>tidak perlu</em> diberi BLp.</li>
+            <li>Nanti <strong>PPL yang menyalin</strong> isian BLp ke Blok V VPKRT27-BL.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 5W+1H Accordion -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <h2 class="card-h" style="margin:0;">Mengenal VPKRT27-BL &amp; BLp (5W + 1H)</h2>
+          <button type="button" class="btn btn-out btn-sm no-print" onclick="toggleAllAcc('acc-5w1h', this)">Buka Semua</button>
+        </div>
+        <div id="acc-5w1h">
+          <div class="acc open">
+            <button type="button" class="acc-btn" onclick="tAcc(this)"><span class="acc-l"><span class="acc-tag">APA</span><span>Apa yang dicatat di BL &amp; BLp?</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="acc-body">Semua pengeluaran bulanan <strong>konsumsi bukan makanan</strong> (selain bahan makanan, makanan jadi, minuman, rokok &amp; tembakau) dan <strong>bukan konsumsi</strong> (seperti tabungan, cicilan, pajak, sumbangan). Bahan makanan, makanan jadi, minuman (termasuk kopi susu/jajan), rokok &amp; tembakau dicatat terpisah pada buku harian <strong>VPKRT27-HR / HRp</strong> di bulan ke-3.</div>
+          </div>
+          <div class="acc">
+            <button type="button" class="acc-btn" onclick="tAcc(this)"><span class="acc-l"><span class="acc-tag">MENGAPA</span><span>Mengapa data ini penting &amp; rahasia?</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="acc-body">Data Bapak/Ibu sangat bermanfaat bagi BPS untuk <strong>penghitungan inflasi di kota Anda</strong> dan Indeks Harga Konsumen (IHK). Seluruh data dijamin <strong>RAHASIA</strong> oleh undang-undang statistik, hanya untuk keperluan statistik, dan <strong>tidak ada hubungannya dengan pajak atau bantuan sosial</strong>.</div>
+          </div>
+          <div class="acc">
+            <button type="button" class="acc-btn" onclick="tAcc(this)"><span class="acc-l"><span class="acc-tag">SIAPA</span><span>Siapa menulis apa? (ARTE, ARTL, Bukan ART)</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="acc-body">
+              <ul class="clean-ul">
+                <li><strong>ARTE (Blok IV.1):</strong> Anggota keluarga yang tinggal &amp; makan bersama (termasuk pergi sementara &lt;1 tahun). Kepala/Ibu RT menulis <strong>VPKRT27-BL</strong>; ARTE ≥13 thn menulis <strong>VPKRT27-BLp</strong> (jika tidak langsung di BL).</li>
+                <li><strong>ARTL menginap (Blok IV.2):</strong> ART/babysitter/sopir/satpam yang <em>tinggal, menginap &amp; makan</em> bersama. <strong>Hanya upahnya yang dicatat</strong> di Blok V; belanja pribadi ARTL dari gajinya sendiri <strong>tidak dicatat</strong>.</li>
+                <li><strong>Bukan ART (Blok IV.3):</strong> Pekerja yang <em>mendapat makan tetapi tidak menginap</em>. Upahnya tetap dicatat di Blok V.</li>
+                <li><strong>PPL &amp; PML:</strong> PPL membimbing, memeriksa, mengambil buku, &amp; menyalin BLp ke BL. PML memeriksa kualitas &amp; mengisi kode 10 digit di Kolom [3] BL.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="acc">
+            <button type="button" class="acc-btn" onclick="tAcc(this)"><span class="acc-l"><span class="acc-tag teal">KAPAN</span><span>Kapan dicatat &amp; dikunjungi petugas?</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="acc-body">Dicatat setiap hari selama <strong>1 triwulan (3 bulan berturut-turut)</strong>. PPL berkunjung <strong>6 kali</strong>: setiap tanggal <strong>1</strong> dan <strong>15</strong> tiap bulan, serta kunjungan penutup tanggal <strong>1 bulan ke-4</strong> (awal triwulan berikutnya).</div>
+          </div>
+          <div class="acc">
+            <button type="button" class="acc-btn" onclick="tAcc(this)"><span class="acc-l"><span class="acc-tag teal">DI MANA</span><span>Di mana diperoleh &amp; dicatat?</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="acc-body">Dicatat langsung di rumah oleh anggota rumah tangga. Mencakup barang/jasa dari <strong>semua tempat</strong>: pasar tradisional, pasar modern, outlet/toko khusus, minimarket, maupun toko online/aplikasi.</div>
+          </div>
+          <div class="acc">
+            <button type="button" class="acc-btn" onclick="tAcc(this)"><span class="acc-l"><span class="acc-tag">BAGAIMANA</span><span>Bagaimana agar mudah &amp; tidak lupa?</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="acc-body">Tulis setiap kali selesai membeli/membayar/menerima/memberi barang. Manfaatkan riwayat <strong>m-banking, dompet digital (e-wallet), kartu kredit, dan aplikasi marketplace</strong> agar transaksi kecil maupun otomatis (admin bank, langganan) tidak terlewat.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 15 Aturan Emas -->
+      <div class="card">
+        <h2 class="card-h">⭐ 15 Aturan Emas Pencegahan Anomali SPKRT 2027</h2>
+        <p class="card-p">Pegangan wajib agar tidak salah catat atau ditolak saat pemeriksaan PML &amp; pengolahan.</p>
+        <div id="rules15"></div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <h2 class="card-h" style="margin:0;">❓ Tanya Jawab Praktis (FAQ)</h2>
+          <button type="button" class="btn btn-out btn-sm no-print" onclick="toggleAllAcc('acc-faq', this)">Buka Semua</button>
+        </div>
+        <div id="acc-faq"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: CEK BARANG (115+ ITEM) ==================== -->
+    <section id="t-cek" class="panel">
+      <div class="banner-mandiri">
+        <strong>Ingat:</strong> Pengisian ditulis langsung secara <strong>mandiri</strong> oleh anggota rumah tangga — <strong>VPKRT27-BL</strong> (Kepala/Ibu RT) dan <strong>VPKRT27-BLp</strong> (anggota usia ≥ 13 tahun).
+      </div>
+
+      <div class="card">
+        <h2 class="card-h">🔍 Cek Barang/Jasa: Masuk ke Mana?</h2>
+        <p class="card-p">Ketik nama barang, jasa, atau sinonim sehari-hari (contoh: <em>bensin, lifebuoy, odol, pampers, kopi susu, ongkir, e-money, pajak, antam, trade in</em>) untuk mengetahui pencatatan di BL/BLp/HR, satuan standar, kode, dan peringatan anomali.</p>
+        <input type="search" id="searchInp" class="inp" placeholder="Ketik nama barang/jasa/merek..." oninput="renderSearch()" />
+
+        <div style="margin-top:10px;">
+          <div class="lbl">Filter Status:</div>
+          <div class="chips-scroll" id="fStatus"></div>
+        </div>
+        <div style="margin-top:6px;">
+          <div class="lbl">Filter Kategori / Profil:</div>
+          <div class="chips-scroll" id="fCat"></div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px;flex-wrap:wrap;">
+          <span id="searchCount" style="font-size:0.84rem;font-weight:700;color:var(--bps);"></span>
+          <button type="button" class="btn btn-out btn-sm" onclick="resetSearchFilters()">Reset Filter</button>
+        </div>
+      </div>
+
+      <div id="searchList"></div>
+    </section>
+
+    <!-- ==================== TAB 3: ANTI-ANOMALI ==================== -->
+    <section id="t-aa" class="panel">
+      <div class="banner-mandiri">
+        <strong>Cegah Anomali Sebelum Buku Diambil:</strong> Periksa barang wajib &amp; rutin menurut kondisi serta anggota rumah tangga. Jika memang <strong>tidak ada</strong>, wajib tulis alasannya agar otomatis menjadi teks catatan <strong>Blok III VPKRT27-BL</strong> / <strong>hal. 4 BLp</strong>.
+      </div>
+
+      <!-- Pilih Ruta Aktif -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div style="flex:1;min-width:200px;">
+            <label class="lbl" for="aaRutaSel">Rumah Tangga Sampel Aktif (Sinkron dengan Tab Petugas)</label>
+            <select id="aaRutaSel" class="sel" onchange="switchRuta(this.value)"></select>
+          </div>
+          <button type="button" class="btn btn-out btn-sm" style="margin-top:18px;" onclick="goTab('t-ppl')">+ Kelola Ruta</button>
+        </div>
+      </div>
+
+      <!-- Panel 1: Kondisi & Anggota -->
+      <div class="card">
+        <h2 class="card-h">1. Pilih Kondisi &amp; Anggota Rumah Tangga</h2>
+        <div class="grid2" style="margin-bottom:8px;">
+          <div>
+            <label class="lbl" for="aaRumah">Status Kepemilikan Rumah</label>
+            <select id="aaRumah" class="sel" onchange="updateAAProfile('rumah', this.value)">
+              <option value="milik">Milik Sendiri (Wajib imputasi sewa)</option>
+              <option value="kontrak">Kontrak / Sewa</option>
+              <option value="dinas">Rumah Dinas / Jabatan (Wajib imputasi sewa)</option>
+              <option value="bebas">Bebas Sewa</option>
+            </select>
+          </div>
+          <div>
+            <label class="lbl" for="aaListrik">Sumber Listrik</label>
+            <select id="aaListrik" class="sel" onchange="updateAAProfile('listrik', this.value)">
+              <option value="pln">Listrik PLN (Wajib imputasi!)</option>
+              <option value="nonpln">Listrik Non-PLN</option>
+            </select>
+          </div>
+          <div>
+            <label class="lbl" for="aaAir">Sumber Air Utama</label>
+            <select id="aaAir" class="sel" onchange="updateAAProfile('air', this.value)">
+              <option value="pdam">Air PDAM / PAM (Wajib imputasi!)</option>
+              <option value="tanah">Air Tanah / Sumur (tidak diimputasi)</option>
+            </select>
+          </div>
+        </div>
+        <div class="lbl">Centang Anggota &amp; Kondisi yang Ada di Rumah Tangga:</div>
+        <div class="chips" id="aaProfileChips"></div>
+      </div>
+
+      <!-- Panel 2: Sticky Score -->
+      <div class="score-bar" id="aaScoreBar">
+        <div><div class="sc-val" style="color:var(--green);" id="scOk">0</div><div class="sc-lbl">Dicatat</div></div>
+        <div><div class="sc-val" style="color:var(--amber);" id="scNo">0</div><div class="sc-lbl">Tdk Ada (Berisi)</div></div>
+        <div><div class="sc-val" style="color:var(--red);" id="scErr">0</div><div class="sc-lbl">Perlu Alasan!</div></div>
+        <div><div class="sc-val" style="color:var(--light);" id="scUn">0</div><div class="sc-lbl">Belum Dicek</div></div>
+      </div>
+
+      <div id="aaAlerts"></div>
+
+      <!-- Panel 3: Daftar Cek Barang -->
+      <div id="aaChecklist"></div>
+
+      <!-- Panel 4: Generator Catatan Wajib -->
+      <div class="card">
+        <h2 class="card-h">4. Generator Catatan Wajib (Blok III BL &amp; Hal. 4 BLp)</h2>
+        <p class="card-p">Teks ini otomatis menyusun semua item berstatus <strong>✕ Tdk Ada</strong> beserta alasannya untuk disalin ke <strong>Blok III Catatan VPKRT27-BL</strong>.</p>
+        <label class="lbl" for="genBlok3">Teks Catatan untuk Blok III VPKRT27-BL:</label>
+        <textarea id="genBlok3" class="ta" readonly style="background:#f8fafc;min-height:130px;"></textarea>
+        <div id="genBlpNote" class="callout warn" style="display:none;"></div>
+        <div class="brow" style="margin-top:10px;">
+          <button type="button" class="btn btn-teal" onclick="copyTextEl('genBlok3', 'Teks catatan Blok III berhasil disalin!')">📋 Salin Teks Catatan</button>
+          <button type="button" class="btn btn-out" onclick="resetAARuta()">Reset Status Ruta Ini</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CARA ISI ==================== -->
+    <section id="t-cara" class="panel">
+      <div class="banner-mandiri">
+        <strong>VPKRT27-BL</strong> diisi Kepala/Ibu RT (10 kolom) • <strong>VPKRT27-BLp</strong> diisi masing-masing ARTE ≥13 tahun (6 kolom). Kolom <strong>[3] Kode 10 digit</strong> di BL hanya diisi oleh <strong>PML</strong>.
+      </div>
+
+      <!-- Perbandingan Kolom -->
+      <div class="card">
+        <h2 class="card-h">📐 Struktur Kolom VPKRT27-BL vs VPKRT27-BLp</h2>
+        <div class="seg">
+          <button type="button" class="active" id="sBL" onclick="showColMode('bl')">VPKRT27-BL (10 Kolom)</button>
+          <button type="button" id="sBLp" onclick="showColMode('blp')">VPKRT27-BLp (6 Kolom)</button>
+        </div>
+        <div id="mBL">
+          <div class="callout" style="margin:0 0 9px 0;"><strong>Rincian 1.11 (Jumlah Baris Terisi pada Blok V)</strong> di halaman 1 WAJIB sama persis dengan jumlah baris terisi (tidak termasuk baris yang dicoret).</div>
+          <div class="col-row"><div class="col-no">[1]</div><div><strong>Tanggal</strong> — Saat barang/jasa diterima atau dikuasai fisik (konsep akuisisi).</div></div>
+          <div class="col-row"><div class="col-no">[2]</div><div><strong>No. Urut</strong> — Mulai angka 1, 2, 3... berurutan tanpa lompat/ganda/0.</div></div>
+          <div class="col-row" style="border-color:var(--amber-bd);background:var(--amber-bg);"><div class="col-no pml">[3]</div><div><strong>Kode Jenis Barang/Jasa (10 digit)</strong> <span class="b b-amber">DIISI PML</span> — Gunakan Buku 5 Master Kode Komoditas &amp; Kualitas. Responden kosongkan kolom ini.</div></div>
+          <div class="col-row"><div class="col-no">[4]</div><div><strong>Jenis Barang/Jasa</strong> — Nama lengkap + merek/kualitas/ukuran dengan istilah nasional.</div></div>
+          <div class="col-row"><div class="col-no">[5]</div><div><strong>Jumlah dan Satuan</strong> — Wajib satuan standar (buah, botol, liter, kg, bulan, kali, pasang).</div></div>
+          <div class="col-row"><div class="col-no">[6]</div><div><strong>Harga per Satuan (Rp)</strong> — Harga 1 satuan barang/jasa.</div></div>
+          <div class="col-row"><div class="col-no">[7]</div><div><strong>Nilai (Rp)</strong> — Tulis di titik-titik dulu, lalu salin ke kotak <strong>rata kanan</strong> tanpa titik ribuan.</div></div>
+          <div class="col-row"><div class="col-no">[8]</div><div><strong>Cara Perolehan (Kode 1–6)</strong> — Jika kode 6, wajib jelaskan di Kolom [10].</div></div>
+          <div class="col-row"><div class="col-no">[9]</div><div><strong>Jenis Pasar (Kode 1–5)</strong> — Sesuai tempat perolehan.</div></div>
+          <div class="col-row"><div class="col-no">[10]</div><div><strong>Keterangan</strong> — Wajib diisi bila Kode [8] = 6 (Lainnya), bonus, atau keterangan khusus.</div></div>
+        </div>
+        <div id="mBLp" style="display:none;">
+          <div class="callout ok" style="margin:0 0 9px 0;">Halaman 1 berisi rincian 1–9 (harus sama persis dengan BL). Halaman 2–4 berisi tabel 6 kolom; halaman 4 memiliki kotak <strong>Catatan</strong>.</div>
+          <div class="col-row"><div class="col-no">[1]</div><div><strong>Tgl</strong> → disalin ke <strong>BL Kolom [1]</strong></div></div>
+          <div class="col-row"><div class="col-no">[2]</div><div><strong>Uraian Jenis &amp; Kualitas</strong> → disalin ke <strong>BL Kolom [4]</strong></div></div>
+          <div class="col-row"><div class="col-no">[3]</div><div><strong>Jumlah &amp; Satuan</strong> → disalin ke <strong>BL Kolom [5]</strong></div></div>
+          <div class="col-row"><div class="col-no">[4]</div><div><strong>Nilai (Rp.)</strong> → disalin ke <strong>BL Kolom [7]</strong></div></div>
+          <div class="col-row"><div class="col-no">[5]</div><div><strong>Cara Perolehan (Kode)</strong> → disalin ke <strong>BL Kolom [8]</strong></div></div>
+          <div class="col-row"><div class="col-no">[6]</div><div><strong>Jenis Pasar (Kode)</strong> → disalin ke <strong>BL Kolom [9]</strong></div></div>
+        </div>
+      </div>
+
+      <!-- Satuan Standar -->
+      <div class="card">
+        <h2 class="card-h">⚖️ Aturan Satuan Standar (Anti Salah Kemasan)</h2>
+        <p class="card-p"><strong>Dilarang:</strong> karton, kotak, kardus, lusin, pack, renteng.</p>
+        <div class="twrap">
+          <table class="tbl">
+            <thead><tr><th>❌ Salah (Kemasan Besar)</th><th>✅ Benar (Satuan Standar)</th></tr></thead>
+            <tbody>
+              <tr><td>1 kardus sabun mandi Lifebuoy (isi 12 @80 gr)</td><td><strong>12 buah</strong> (tulis ukuran 80 gr di Kolom [4])</td></tr>
+              <tr><td>1 lusin pulpen / kaos kaki</td><td><strong>12 buah / 12 pasang</strong></td></tr>
+              <tr><td>1 renteng sampo sachet (isi 12)</td><td><strong>12 sachet</strong></td></tr>
+              <tr><td>1 pack tisu isi 4 bungkus</td><td><strong>4 bungkus</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Kalkulator Rata Kanan -->
+      <div class="card">
+        <h2 class="card-h">🧮 Kalkulator Harga &amp; Kotak Angka Rata Kanan</h2>
+        <div class="grid2" style="margin-bottom:8px;">
+          <div><label class="lbl" for="cQty">Jumlah</label><input type="number" id="cQty" class="inp" value="2" min="0" step="0.5" oninput="updCalc()" /></div>
+          <div><label class="lbl" for="cPrice">Harga per Satuan (Rp)</label><input type="number" id="cPrice" class="inp" value="25000" min="0" step="500" oninput="updCalc()" /></div>
+        </div>
+        <div class="callout" style="margin:0;">
+          <div>Total ditulis di titik-titik: <strong id="cTotal" style="color:var(--bps);font-size:1.15rem;">Rp 50.000</strong></div>
+          <div style="font-size:0.79rem;margin-top:4px;font-weight:700;">Penulisan di kotak Kolom [7] BL (rata kanan, tanpa titik ribuan):</div>
+          <div class="dboxes" id="cBoxes"></div>
+        </div>
+      </div>
+
+      <!-- Referensi Kode -->
+      <div class="grid2">
+        <div class="card" style="margin:0;">
+          <h3 class="card-h">Kode Cara Perolehan (BL [8] / BLp [5])</h3>
+          <ul class="clean-ul">
+            <li><strong>1</strong> — Pembelian dibayar lunas</li>
+            <li><strong>2</strong> — Pembelian dibayar kredit</li>
+            <li><strong>3</strong> — Pemberian dari rumah tangga lain</li>
+            <li><strong>4</strong> — Pemberian dari pihak lain selain rumah tangga</li>
+            <li><strong>5</strong> — Diberikan kepada pihak lain (<em>HANYA tanpa balas jasa</em>: sumbangan/zakat/sedekah/kado; bukan upah ART/sewa rumah)</li>
+            <li><strong>6</strong> — Lainnya, sebutkan (<strong>wajib isi Kolom [10] Keterangan di BL!</strong>)</li>
+          </ul>
+        </div>
+        <div class="card" style="margin:0;">
+          <h3 class="card-h">Kode Jenis Pasar (BL [9] / BLp [6])</h3>
+          <ul class="clean-ul">
+            <li><strong>1</strong> — Pasar tradisional</li>
+            <li><strong>2</strong> — Pasar modern</li>
+            <li><strong>3</strong> — <em>Outlet / toko khusus</em>: kelontong, apotek, bangunan, elektronik, pakaian, emas, kosmetik, buku, barbershop, tukang harian, guru les ke rumah, iuran RT/RW/sampah/keamanan, bank/admin, fotokopi, parkir</li>
+            <li><strong>4</strong> — Minimarket (Alfamart, Indomaret, dll.)</li>
+            <li><strong>5</strong> — <em>Marketplace / website / online shop / aplikasi online lainnya</em></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Kode Blok IV -->
+      <div class="card" style="margin-top:13px;">
+        <h3 class="card-h">Kode Blok IV (Keterangan Anggota Rumah Tangga)</h3>
+        <div class="twrap">
+          <table class="tbl">
+            <thead><tr><th>Subblok / Kolom</th><th>Kode</th></tr></thead>
+            <tbody>
+              <tr><td><strong>IV.1 Kol [3] Hubungan KRT</strong></td><td>1 KRT • 2 Istri/Suami • 3 Anak • 4 Menantu • 5 Cucu • 6 Orang tua/mertua • 7 Famili lain</td></tr>
+              <tr><td><strong>IV.1 Kol [4] Jenis Kelamin</strong></td><td>1 Laki-laki • 2 Perempuan</td></tr>
+              <tr><td><strong>IV.1 Kol [6] Partisipasi Sekolah</strong></td><td>1 Tdk/blm pernah sekolah • 2 Masih bersekolah • 3 Tdk bersekolah lagi</td></tr>
+              <tr><td><strong>IV.1 Kol [7] Jenjang Pendidikan</strong></td><td>1 PAUD • 2 SD • 3 SMP • 4 SMA • 5 D-I/II • 6 D-III • 7 D-IV/S1/S2/S3</td></tr>
+              <tr><td><strong>IV.1 Kol [8] Ijazah Tertinggi</strong></td><td>1 PAUD • 2 SD • 3 SMP • 4 SMA • 5 D-I/II • 6 D-III • 7 D-IV/S1/S2/S3 • 8 Tdk punya ijazah</td></tr>
+              <tr><td><strong>IV.2 ARTL (menginap)</strong></td><td>1 ART • 2 Babysitter • 3 Sopir • 4 Satpam • 5 Lainnya (no. urut lanjut dari ARTE)</td></tr>
+              <tr><td><strong>IV.3 Bukan ART (makan, tak menginap)</strong></td><td>1 Ada (isi jumlah orang) • 2 Tidak</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 10 Kelompok Pengeluaran -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <h2 class="card-h" style="margin:0;">📚 10 Kelompok Pengeluaran (Hal. 3 VPKRT27-BL)</h2>
+          <button type="button" class="btn btn-out btn-sm no-print" onclick="toggleAllAcc('acc-grp10', this)">Buka Semua</button>
+        </div>
+        <div id="acc-grp10"></div>
+      </div>
+
+      <!-- Contoh Pengisian Nyata (Ilustrasi) -->
+      <div class="card">
+        <h2 class="card-h">✍️ Ilustrasi Contoh Pengisian Nyata</h2>
+        <p class="card-p">Diadaptasi dari ilustrasi resmi keluarga <strong>Andi Pratama</strong> &amp; <strong>Alya Pratama</strong> (hanya sebagai contoh).</p>
+        <div class="twrap">
+          <table class="tbl">
+            <thead><tr><th>Uraian (Ilustrasi)</th><th>Jumlah/Satuan</th><th>Nilai (Rp)</th><th>Kode [8]/[9]</th><th>Catatan</th></tr></thead>
+            <tbody>
+              <tr><td>Upah ART menginap (Mimin)</td><td>1 bulan</td><td>2.200.000</td><td>1 / 3</td><td>Wajib ada bila tercatat di IV.2</td></tr>
+              <tr><td>Sumbangan pernikahan teman</td><td>1 kali</td><td>100.000</td><td>5 / 3</td><td>Kode 5 = tanpa balas jasa</td></tr>
+              <tr><td>Parkir sepeda motor</td><td>1 kali</td><td>3.000</td><td>1 / 3</td><td>Outlet/toko khusus</td></tr>
+              <tr><td>Powerbank Anker</td><td>1 buah</td><td>250.000</td><td>1 / 5</td><td>Marketplace</td></tr>
+              <tr><td>Paket data XL / Telkomsel</td><td>1 kali</td><td>95.000</td><td>1 / 5</td><td>Aplikasi online</td></tr>
+              <tr><td>Biaya admin BRI Junio/SimPel</td><td>1 bulan</td><td>5.000</td><td>1 / 3</td><td>Jasa keuangan</td></tr>
+              <tr><td>Langganan ChatGPT / M365</td><td>1 bulan</td><td>129.000</td><td>1 / 5</td><td>Aplikasi online</td></tr>
+              <tr><td>Ojek online Gojek</td><td>1 kali</td><td>22.000</td><td>1 / 5</td><td>Transportasi online</td></tr>
+              <tr><td>Lip balm Nivea</td><td>1 buah</td><td>45.000</td><td>1 / 3</td><td>Perawatan pribadi</td></tr>
+              <tr><td>Jilbab segi empat voal + <strong>Bonus peniti</strong></td><td>1 buah + 1 buah</td><td>75.000 + wajar</td><td>1/5 &amp; 4/5</td><td>Tulis <strong>2 baris terpisah!</strong></td></tr>
+              <tr><td>Stabilo Boss Original</td><td>1 set</td><td>35.000</td><td>1 / 3</td><td>Alat tulis</td></tr>
+              <tr><td>Fotokopi &amp; print tugas kuliah</td><td>40 halaman</td><td>20.000</td><td>1 / 3</td><td>Jasa lainnya</td></tr>
+              <tr><td>Voucher Mobile Legends</td><td>1 buah</td><td>100.000</td><td>1 / 5</td><td>Rekreasi digital</td></tr>
+              <tr><td>Potong rambut barbershop</td><td>1 kali</td><td>45.000</td><td>1 / 3</td><td>Perawatan pribadi</td></tr>
+              <tr style="background:var(--amber-bg);"><td><s>Es kopi susu / minuman jadi</s></td><td>—</td><td>—</td><td>—</td><td><strong>Masuk HR/HRp, bukan BL/BLp!</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: PETUGAS ==================== -->
+    <section id="t-ppl" class="panel">
+      <!-- Timeline 6 Kunjungan -->
+      <div class="card">
+        <h2 class="card-h">📅 Jadwal 6 Kunjungan PPL (K1–K6)</h2>
+        <div class="chips" style="margin-bottom:10px;" id="twPills">
+          <button type="button" class="chip active" onclick="selTW(1)">Triwulan I</button>
+          <button type="button" class="chip" onclick="selTW(2)">Triwulan II</button>
+          <button type="button" class="chip" onclick="selTW(3)">Triwulan III</button>
+          <button type="button" class="chip" onclick="selTW(4)">Triwulan IV</button>
+        </div>
+        <div class="tl" id="tlBox"></div>
+      </div>
+
+      <!-- Manajer Multi-Ruta -->
+      <div class="card">
+        <h2 class="card-h">🗂️ Manajer Multi-Ruta Sampel</h2>
+        <p class="card-p">Tersimpan offline di perangkat &amp; tersinkron langsung dengan tab <strong>Anti-Anomali</strong>.</p>
+        <div class="brow" style="align-items:center;">
+          <select id="pplRutaSel" class="sel" style="flex:1;min-width:200px;" onchange="switchRuta(this.value)"></select>
+          <button type="button" class="btn btn-bps btn-sm" onclick="openRutaForm(false)">+ Tambah</button>
+          <button type="button" class="btn btn-out btn-sm" onclick="openRutaForm(true)">Edit</button>
+          <button type="button" class="btn btn-out btn-sm" onclick="askDelRuta()">Hapus</button>
+        </div>
+        <div id="rutaInfo" style="margin-top:8px;font-size:0.83rem;color:var(--muted);"></div>
+
+        <div id="rutaForm" class="inline-box" style="display:none;">
+          <div style="font-weight:800;margin-bottom:8px;" id="rfTitle">Tambah Rumah Tangga</div>
+          <div class="grid2" style="margin-bottom:0;">
+            <div><label class="lbl">Nama Kepala Ruta</label><input id="rfNama" class="inp" placeholder="Nama Kepala Ruta" /></div>
+            <div><label class="lbl">Alamat / SLS</label><input id="rfAlamat" class="inp" placeholder="Jl./RT/RW/SLS" /></div>
+            <div><label class="lbl">NKS</label><input id="rfNks" class="inp" placeholder="Contoh: 150027" /></div>
+            <div><label class="lbl">No. Urut Ruta</label><input id="rfNo" class="inp" placeholder="001" /></div>
+            <div><label class="lbl">Status Sampel</label><select id="rfStat" class="sel"><option value="Utama">Sampel Utama</option><option value="Pengganti">Sampel Pengganti</option></select></div>
+            <div><label class="lbl">Jumlah BLp dibagikan (ARTE ≥13 thn)</label><input id="rfJmlBlp" type="number" min="0" class="inp" value="0" /></div>
+          </div>
+          <div style="margin-top:8px;"><label class="lbl">Nama ARTE Penerima BLp</label><input id="rfArte" class="inp" placeholder="Pisahkan dengan koma" /></div>
+          <div class="brow" style="margin-top:10px;">
+            <button type="button" class="btn btn-bps btn-sm" onclick="saveRuta()">Simpan</button>
+            <button type="button" class="btn btn-out btn-sm" onclick="document.getElementById('rutaForm').style.display='none'">Batal</button>
+          </div>
+        </div>
+
+        <div id="delConfirm" class="inline-box" style="display:none;background:var(--red-bg);border-color:var(--red-bd);">
+          <div style="font-size:0.86rem;font-weight:700;color:var(--red);margin-bottom:8px;">Hapus ruta ini beserta seluruh checklist?</div>
+          <div class="brow">
+            <button type="button" class="btn btn-red btn-sm" onclick="doDelRuta()">Ya, Hapus</button>
+            <button type="button" class="btn btn-out btn-sm" onclick="document.getElementById('delConfirm').style.display='none'">Batal</button>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:700;">
+            <span>Progres Checklist K1–K6 &amp; Konsistensi Akhir</span>
+            <span id="pplProgTxt" style="color:var(--bps);">0%</span>
+          </div>
+          <div class="pbar"><div class="pfill" id="pplProgFill"></div></div>
+        </div>
+      </div>
+
+      <!-- Checklist K1–K6 & Konsistensi Akhir -->
+      <div class="card">
+        <h3 class="card-h">✅ Checklist K1–K6 (Per Ruta)</h3>
+        <div id="pplChkK"></div>
+      </div>
+      <div class="card">
+        <h3 class="card-h">🛡️ Checklist Konsistensi Akhir PPL / PML</h3>
+        <div id="pplChkEnd"></div>
+      </div>
+
+      <!-- Catatan Lapangan & Salin WA -->
+      <div class="card">
+        <h3 class="card-h">📝 Catatan Lapangan &amp; Laporan WA</h3>
+        <textarea id="pplNotes" class="ta" placeholder="Tulis janji kunjungan ulang, temuan lapangan, atau catatan khusus..." oninput="savePplNotes()"></textarea>
+        <div class="brow no-print" style="margin-top:10px;">
+          <button type="button" class="btn btn-green" onclick="copyRutaWA()">📲 Salin Ringkasan Ruta (WA)</button>
+          <button type="button" class="btn btn-out" onclick="window.print()">🖨 Cetak Checklist</button>
+        </div>
+      </div>
+
+      <!-- Skrip Bicara 1 Menit -->
+      <div class="acc open">
+        <button type="button" class="acc-btn" onclick="tAcc(this)"><span class="acc-l"><span class="acc-tag teal">SKRIP</span><span>Panduan Bicara 1 Menit untuk PPL</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="acc-body">
+          <em>“Selamat pagi/siang Bapak/Ibu, saya [Nama], petugas dari Badan Pusat Statistik (BPS). Rumah tangga Bapak/Ibu terpilih sebagai sampel SPKRT 2027 untuk membantu menghitung inflasi kota kita. Seluruh data dijamin <strong>rahasia</strong> oleh undang-undang dan bukan untuk pajak. Mohon bantuannya mencatat sendiri pengeluaran <strong>bukan makanan</strong> di buku BL (kebutuhan bersama) dan buku BLp (pribadi usia ≥13 tahun). Agar tidak ada yang terlewat, Bapak/Ibu boleh membuka riwayat <strong>m-banking, e-wallet, atau marketplace</strong> saat mencatat. Saya akan berkunjung setiap tanggal 1 dan 15 untuk membimbing dan memeriksa. Terima kasih banyak atas kerja samanya!”</em>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MOBILE BOTTOM NAV -->
+  <nav class="mnav" aria-label="Navigasi bawah mobile">
+    <button type="button" class="mtab active" data-tab="t-5w1h" onclick="goTab('t-5w1h')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>5W+1H
+    </button>
+    <button type="button" class="mtab" data-tab="t-cek" onclick="goTab('t-cek')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>Cek Barang
+    </button>
+    <button type="button" class="mtab" data-tab="t-aa" onclick="goTab('t-aa')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Anti-Anomali
+    </button>
+    <button type="button" class="mtab" data-tab="t-cara" onclick="goTab('t-cara')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M8 13h8M8 17h6"/></svg>Cara Isi
+    </button>
+    <button type="button" class="mtab" data-tab="t-ppl" onclick="goTab('t-ppl')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Petugas
+    </button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ================= DATA: 15 ATURAN EMAS ================= */
+    const RULES_15 = [
+      ["Konsep Akuisisi", "Catat pada tanggal saat barang diterima / dikuasai fisik oleh rumah tangga, bukan saat pesan, pre-order, atau bayar."],
+      ["Kredit / Cicilan", "Barang dicatat harga tunai penuh saat diterima. Uang muka (DP) dan cicilan dicatat terpisah sebagai bukan konsumsi."],
+      ["Top-Up E-Wallet / Uang Elektronik", "GoPay, OVO, DANA, ShopeePay, e-Money, Flazz, Brizzi, TapCash: TIDAK dicatat saat top-up (kecuali biaya admin top-up & harga kartu fisiknya). Baru dicatat saat dibelanjakan! (Berbeda jika fitur tabungan khusus seperti DANA Goals/GoPay Tabungan by Jago yang diakui tabungan)."],
+      ["Top-Up Kartu/Koin Permainan Anak", "Top-up kartu/koin wahana rekreasi (Timezone, dll.) DICATAT penuh sebesar nilai top-up meski saldo belum habis."],
+      ["Ongkir & Biaya Layanan Makanan Online", "Ongkir & biaya layanan GoFood/GrabFood/ShopeeFood tetap DICATAT di VPKRT27-BL (bukan HR), meski makanannya dibeli di luar minggu pendataan makanan."],
+      ["Makanan, Minuman, Rokok & Tembakau", "TIDAK dicatat di BL/BLp! Semua bahan makanan, makanan jadi, minuman (termasuk kopi susu/jajan/air galon), rokok & tembakau masuk VPKRT27-HR / HRp."],
+      ["Emas Perhiasan vs Batangan", "Emas perhiasan = Konsumsi. Emas batangan / logam mulia / tabungan emas digital / investasi = Bukan Konsumsi (konfirmasi tujuan ke responden)."],
+      ["Bonus / Hadiah Pembelian", "Misalnya beli jilbab bonus peniti: wajib tulis 2 baris terpisah — barang utama dan bonus dengan nilai perkiraan harga pasar wajar."],
+      ["Tukar Tambah (Trade-In)", "Catat harga PENUH barang baru, bukan selisih uang yang dibayarkan."],
+      ["Refund / Pembatalan", "Barang yang batal & dana kembali TIDAK dicatat. Potongan/biaya hangus dicatat sebagai bukan konsumsi (denda)."],
+      ["Deposit / Uang Jaminan", "Uang jaminan galon, tabung gas, hotel, atau rental: selama bisa kembali TIDAK dicatat; jika hangus baru dicatat."],
+      ["Hotel / Sewa Terpakai Sebagian", "Pesan 2 malam, pakai 1 malam, tapi bayar penuh: tetap catat PENUH 2 malam sebagai konsumsi."],
+      ["BPJS & Bantuan Pemerintah", "Klaim berobat BPJS (PBI/mandiri), KIP Kuliah, BOS, Cek Kesehatan Gratis (CKG) TIDAK dicatat. Iuran BPJS non-PBI/mandiri yang dibayar sendiri dicatat bukan konsumsi (kode 12)."],
+      ["Listrik PLN, PDAM & Sewa Rumah", "Khusus pelanggan PLN/PDAM tetap diperkirakan walau tidak bayar/beli token bulan itu (air tanah dikosongkan). Kontrak tahunan/6 bulan dikonversi bulanan. Rumah milik sendiri/dinas diperkirakan sewanya tiap bulan. SIM/STNK/uang pangkal sekolah catat sesuai bayar saja (jangan dikonversi bulanan)."],
+      ["Satuan Standar & Kode Pasar 3 / Kode 5", "Dilarang satuan dus/kardus/kotak/lusin/pack/renteng! Kode Jenis Pasar 3 (Outlet/toko khusus) berlaku juga untuk iuran RT/RW/sampah/keamanan, tukang harian, guru les ke rumah, apotek, barbershop, fotokopi, parkir & admin bank. Kode 5 (Diberikan ke pihak lain) HANYA untuk pemberian tanpa balas jasa (sumbangan/zakat/sedekah/kado), bukan upah ART/sewa rumah."]
+    ];
+
+    /* ================= DATA: FAQ ================= */
+    const FAQS = [
+      ["Apakah data pengeluaran dipakai untuk pajak?", "Tidak. Data dijamin <strong>RAHASIA</strong> oleh undang-undang statistik BPS dan hanya digunakan untuk penghitungan inflasi &amp; statistik."],
+      ["Mengapa buku BLp diberikan ke anggota usia ≥ 13 tahun?", "Karena remaja/dewasa usia ≥13 tahun biasanya memiliki pengeluaran pribadi di luar rumah yang sering tidak diketahui secara rinci oleh Kepala/Ibu RT."],
+      ["Jika anggota usia ≥ 13 tahun sudah mencatat langsung di BL, apakah perlu BLp?", "Tidak perlu. Cukup dicatat sekali di VPKRT27-BL agar tidak tercatat ganda."],
+      ["Bagaimana jika dalam 1 bulan tidak membeli token listrik atau bayar PDAM?", "Khusus pelanggan PLN dan PDAM, tetap tulis nilai perkiraan pemakaian bulan itu. Untuk air tanah/sumur tidak perlu diimputasi."],
+      ["Bagaimana menulis barang pemberian dari orang lain?", "Tetap dicatat dengan Kode Cara Perolehan <strong>3</strong> (dari rumah tangga lain) atau <strong>4</strong> (dari selain rumah tangga) dengan perkiraan harga pasar wajar."],
+      ["Apakah belanja pakai Paylater dicatat?", "Ya. Dicatat harga tunai penuh saat barang diterima dengan Kode Cara Perolehan <strong>2</strong> (Pembelian dibayar kredit)."],
+      ["Kapan menggunakan Kode 6 (Lainnya) di Kolom [8]?", "Contohnya untuk perkiraan sewa rumah milik sendiri atau hasil produksi sendiri. Wajib menambahkan penjelasan di <strong>Kolom [10] Keterangan</strong> pada BL."],
+      ["Apakah sumbangan, zakat, dan kondangan dicatat?", "Ya, sebagai pengeluaran bukan konsumsi dengan Kode Cara Perolehan <strong>5</strong> (Diberikan kepada pihak lain tanpa balas jasa)."],
+      ["Bagaimana jika terjadi pembatalan/refund belanja online?", "Jika dana kembali penuh, tidak perlu dicatat. Jika ada biaya admin/potongan hangus, catat potongan tersebut sebagai bukan konsumsi."],
+      ["Apakah petugas boleh mengisi semua transaksi untuk responden?", "Tidak. Pengisian ditulis secara <strong>mandiri</strong> oleh anggota rumah tangga. PPL bertugas membimbing, memeriksa, mengklarifikasi, dan menyalin BLp ke BL."]
+    ];
+
+    /* ================= DATA: 10 KELOMPOK ================= */
+    const GRP10 = [
+      [1,"Pakaian dan alas kaki","Bahan katun/tenun/batik, baju muslim, celana, jaket, kaus kaki, sarung, jas hujan, pakaian olahraga, baju tidur, daster, gaun, kebaya, mukena, kerudung, seragam sekolah, topi, ongkos jahit, sandal, sepatu, dll."],
+      [2,"Perumahan, air, listrik, dan bahan bakar RT","Sewa/kontrak rumah, bahan bangunan (semen, cat, bata, kayu, keramik, genteng, kran, paku, pasir), tukang, tangki air, keamanan, air PAM/pikulan, iuran RT/sampah, listrik, LPG/bright gas/blue gas/gas kota/minyak tanah, dll."],
+      [3,"Perlengkapan, peralatan & pemeliharaan rutin RT","Lampu, jam dinding, karpet, kasur, kursi, lemari, sprei, gorden, handuk, AC, blender, kipas angin, kulkas, mesin cuci, setrika, kompor, servis AC, ember, gelas, piring, panci, baterai, pompa air, lilin, sapu, pembasmi nyamuk, pembersih lantai, sabun cuci piring, upah ART/babysitter, dll."],
+      [4,"Kesehatan","Obat resep/bebas, jamu, vitamin, kacamata, dokter spesialis, bidan, KB, pijat/urut, imunisasi, rumah sakit, check up, lab, dll."],
+      [5,"Transportasi","Mobil, sepeda, motor, kursus mengemudi, rental, oli, solar, bensin, aki, ban luar, busi, helm, SIM, servis, tambal ban, tol, parkir, cuci kendaraan, ojek online, angkutan antar kota, ongkos kirim/pengiriman barang, dll."],
+      [6,"Informasi, komunikasi, dan jasa keuangan","Laptop, printer, TV, flash disk, power bank, HP, tablet, aksesori HP, internet, telepon, pulsa, biaya admin asuransi/bank/ATM/pegadaian/transfer, kartu uang elektronik, dll."],
+      [7,"Rekreasi, olahraga, dan budaya","Kamera, sepeda anak, mainan anak, bola, raket, futsal, rekreasi, fitness, kursus musik, bioskop, foto studio, buku tulis, surat kabar, langganan streaming, voucher game, top-up wahana anak, dll."],
+      [8,"Pendidikan","PAUD, KB, TK, SD, SMP, SMA, Akademi/Perguruan Tinggi, bimbingan belajar, les privat, uang bulanan mengaji, dll."],
+      [9,"Perawatan pribadi dan jasa lainnya","Tisu, lotion, pembalut, creambath, facial/lulur, makeup salon, gunting rambut, semir, pijat/refleksi non medis, bedak, lipstik, parfum, pasta gigi, sikat gigi, sabun mandi, sampo, masker, pisau cukur, korek api gas, dompet, emas perhiasan, daycare, fotokopi, print, paspor, dll."],
+      [10,"Pengeluaran bukan konsumsi","Menabung, biaya pesta, pembelian rumah, kendaraan usaha, asuransi pendidikan/jiwa/BPJS non-PBI, uang muka, cicilan, pajak PBB/PKB, sumbangan/zakat/transfer tanpa balas jasa, dll."]
+    ];
+
+    /* ================= DATA: 115+ ITEM PENCARIAN ================= */
+    // st: konsumsi | bukan | hr | no
+    const ITEMS = [
+      // Perumahan, Listrik & Air
+      ["Perkiraan sewa rumah milik sendiri","imputasi sewa rumah sendiri","konsumsi","Perumahan, Listrik & Air","2","BL (Kepala/Ibu RT)","Perkiraan sewa rumah milik sendiri","1 bulan","6","3","Wajib tiap bulan untuk rumah milik sendiri/dinas. Wajib isi Kolom [10].",true],
+      ["Sewa / kontrak rumah bulanan","kontrak sewa kos rumah","konsumsi","Perumahan, Listrik & Air","2","BL (Kepala/Ibu RT)","Kontrak rumah tinggal","1 bulan","1","3","Jika bayar tahunan/6 bulan, konversi nilai ke per bulan!",true],
+      ["Listrik PLN (Token / Pascabayar)","pln token listrik tagihan listrik","konsumsi","Perumahan, Listrik & Air","2","BL (Kepala/Ibu RT)","Token listrik PLN 1300 VA","1 kali","1","5","Wajib imputasi walau tidak beli token/bayar bulan ini!",true],
+      ["Air PDAM / PAM","pam pdam air ledeng","konsumsi","Perumahan, Listrik & Air","2","BL (Kepala/Ibu RT)","Tagihan air PDAM","1 bulan","1","3","Wajib imputasi walau tidak bayar bulan ini!",true],
+      ["Air tanah / sumur sendiri","sumur air tanah pompa sumur","no","Perumahan, Listrik & Air","—","Tidak dicatat","—","—","—","—","Air tanah tidak diimputasi nilainya (kosongkan).",false],
+      ["Gas LPG 3 kg / Bright Gas / Blue Gaz","lpg gas melon bright gas bluegaz elpiji minyak tanah","konsumsi","Perumahan, Listrik & Air","2","BL (Kepala/Ibu RT)","Gas LPG 3 kg","1 tabung","1","3","Jangan lupa pisahkan uang jaminan tabung bila ada.",true],
+      ["Iuran RT / RW / Sampah / Keamanan","iuran rt rw sampah keamanan satpam komplek","konsumsi","Perumahan, Listrik & Air","2","BL (Kepala/Ibu RT)","Iuran bulanan RT dan sampah","1 bulan","1","3","Gunakan Kode Jenis Pasar 3 (Outlet/toko khusus).",true],
+      ["Bahan bangunan (semen, cat, bata, paku, keramik)","semen cat bata kayu keramik triplek genteng kran paku pasir","konsumsi","Perumahan, Listrik & Air","2","BL (Kepala/Ibu RT)","Cat tembok Dulux 5 kg","1 kaleng","1","3","Gunakan satuan standar (kaleng/sak/batang).",false],
+      ["Upah tukang bangunan / perbaikan rumah","tukang bangunan renovasi perbaikan rumah","konsumsi","Perumahan, Listrik & Air","2","BL (Kepala/Ibu RT)","Upah tukang harian","2 hari","1","3","Kode Jenis Pasar 3 (Outlet/toko khusus).",false],
+      ["Lampu LED / neon / kabel listrik","lampu led neon bohlam kabel colokan","konsumsi","Perumahan, Listrik & Air","3","BL (Kepala/Ibu RT)","Lampu LED Philips 10 watt","2 buah","1","4","Hindari satuan dus/pack; tulis jumlah buah.",false],
+      // Rumah Tangga & Wajib
+      ["Sabun cuci piring","sunlight mama lemon sabun piring","konsumsi","Rumah Tangga & Wajib","3","BL (Kepala/Ibu RT)","Sabun cuci piring Sunlight 650 ml","1 bungkus","1","4","Gunakan satuan bungkus/botol, bukan dus.",true],
+      ["Detergen / sabun cuci baju / pewangi","rinso daia molto detergen pewangi pakaian","konsumsi","Rumah Tangga & Wajib","3","BL (Kepala/Ibu RT)","Detergen Rinso cair 750 ml","1 bungkus","1","4","Termasuk kebutuhan rutin rumah tangga.",true],
+      ["Pembersih lantai / kamar mandi / obat nyamuk","wipol superpell baygon vape nyamuk pembersih lantai","konsumsi","Rumah Tangga & Wajib","3","BL (Kepala/Ibu RT)","Pembersih lantai Superpell 770 ml","1 bungkus","1","4","Catat sesuai jumlah botol/bungkus.",false],
+      ["Batu baterai / sapu / pel / ember / panci / piring","baterai sapu pel ember piring gelas panci termos sendok","konsumsi","Rumah Tangga & Wajib","3","BL (Kepala/Ibu RT)","Batu baterai Alkaline AA","2 buah","1","4","Tulis jumlah buah, bukan pack/lusin.",false],
+      ["Furnitur & tekstil (kasur, lemari, sprei, handuk, gorden)","kasur springbed lemari meja kursi sprei selimut bantal handuk gorden karpet","konsumsi","Rumah Tangga & Wajib","3","BL (Kepala/Ibu RT)","Sprei katun ukuran queen","1 set","1","3","Tulis merek/bahan jika diketahui.",false],
+      ["Elektronik & servis (AC, kulkas, mesin cuci, blender, setrika, kipas)","ac kulkas mesin cuci setrika kipas blender kompor pompa air genset servis ac","konsumsi","Rumah Tangga & Wajib","3","BL (Kepala/Ibu RT)","Pencucian & servis ringan AC","2 unit","1","3","Jika dibeli kredit, catat harga tunai penuh saat diterima!",true],
+      ["Upah Asisten Rumah Tangga (ART) / Pembantu","art pembantu asisten rumah tangga gaji art","konsumsi","Rumah Tangga & Wajib","3","BL (Kepala/Ibu RT)","Upah ART menginap (Mimin)","1 bulan","1","3","WAJIB ada bila tercatat di Blok IV.2/IV.3. Jangan pakai Kode 5!",true],
+      ["Upah Babysitter / Pengasuh Anak","babysitter pengasuh anak gaji babysitter","konsumsi","Rumah Tangga & Wajib","3","BL (Kepala/Ibu RT)","Upah babysitter","1 bulan","1","3","WAJIB ada bila tercatat di Blok IV.2/IV.3.",true],
+      ["Upah Sopir / Satpam Pribadi","sopir supir satpam gaji sopir gaji satpam","konsumsi","Rumah Tangga & Wajib","3","BL (Kepala/Ibu RT)","Upah sopir pribadi","1 bulan","1","3","WAJIB ada bila tercatat di Blok IV.2/IV.3.",true],
+      ["Belanja pribadi ARTL dari gajinya sendiri","belanja art sendiri gaji art","no","Rumah Tangga & Wajib","—","Tidak dicatat","—","—","—","—","Bukan pengeluaran rumah tangga responden.",false],
+      ["Sabun mandi","lifebuoy lux sabun mandi","konsumsi","Rumah Tangga & Wajib","9","BL / BLp","Sabun mandi Lifebuoy 80 gr","12 buah","1","4","Jangan tulis 1 kardus! Tulis 12 buah. Min 1 item kebersihan wajib ada.",true],
+      ["Pasta gigi / Odol","odol pasta gigi pepsodent ciptadent","konsumsi","Rumah Tangga & Wajib","9","BL / BLp","Pasta gigi Pepsodent 190 gr","1 buah","1","4","Minimal 1 dari sabun/odol/sampo/cukur wajib terisi!",true],
+      ["Sikat gigi","sikat gigi formula pepsodent","konsumsi","Rumah Tangga & Wajib","9","BL / BLp","Sikat gigi soft","2 buah","1","4","Tulis jumlah buah (bukan pack).",false],
+      ["Sampo / Shampo","shampo sampo pantene clear sunsilk","konsumsi","Rumah Tangga & Wajib","9","BL / BLp","Sampo Pantene 170 ml","1 botol","1","4","Jangan tulis 1 renteng; tulis 12 sachet!",true],
+      ["Tisu wajah / tisu toilet","tisu tissue paseo nice","konsumsi","Rumah Tangga & Wajib","9","BL / BLp","Tisu wajah Paseo 250 sheet","2 bungkus","1","4","Jangan tulis 1 pack isi 4; tulis 4 bungkus.",false],
+      // Wanita (>10 thn)
+      ["Pembalut wanita","pembalut softex charm lauriers","konsumsi","Wanita (>10 thn)","9","BL / BLp","Pembalut Charm 23 cm isi 20","1 bungkus","1","4","Rutin dicek bila ada wanita >10 tahun.",true],
+      ["Skincare / serum / moisturizer / sunscreen","skincare serum moisturizer sunscreen skintific wardah","konsumsi","Wanita (>10 thn)","9","BL / BLp","Moisturizer Skintific 30 gr","1 buah","1","5","Jika pakai paylater, catat Kode 2 (kredit).",true],
+      ["Lipstik / lip balm / bedak / makeup","lipstik lip balm nivea bedak cushion make over","konsumsi","Wanita (>10 thn)","9","BL / BLp","Lip balm Nivea","1 buah","1","3","Cocok dicatat oleh remaja/ibu di BLp atau BL.",false],
+      ["Hand body lotion / lulur / masker kecantikan","lotion hand body lulur masker kecantikan parfum","konsumsi","Wanita (>10 thn)","9","BL / BLp","Hand body lotion Vaseline 200 ml","1 botol","1","4","Sertakan merek & ukuran bila tahu.",false],
+      ["Salon / creambath / facial / spa / makeup salon","salon creambath facial spa lulur cat rambut","konsumsi","Wanita (>10 thn)","9","BL / BLp","Creambath & potong rambut salon","1 kali","1","3","Kode Jenis Pasar 3 (Outlet/toko khusus).",true],
+      ["Emas perhiasan (cincin, kalung, gelang)","emas perhiasan cincin kalung gelang anting","konsumsi","Wanita (>10 thn)","9","BL (Kepala/Ibu RT)","Cincin emas perhiasan 24K","2 gram","1","3","Emas PERHIASAN = Konsumsi! Beda dgn emas batangan.",true],
+      // Pria Dewasa / Bapak
+      ["Gunting rambut / Barbershop pria","barbershop potong rambut cukur rambut pria","konsumsi","Pria Dewasa / Bapak","9","BL / BLp","Potong rambut barbershop","1 kali","1","3","Rutin dicek bila ada pria dewasa (≥13 thn).",true],
+      ["Pisau cukur / silet / foam cukur","pisau cukur silet gillette foam cukur","konsumsi","Pria Dewasa / Bapak","9","BL / BLp","Pisau cukur Gillette","1 buah","1","4","Tulis jumlah buah, bukan pack/renteng.",true],
+      ["Minyak rambut / pomade / deodoran pria","pomade minyak rambut gatsby deodoran pria","konsumsi","Pria Dewasa / Bapak","9","BL / BLp","Pomade rambut 75 gr","1 buah","1","4","Sertakan merek jika ada.",false],
+      ["Korek api gas / dompet / ikat pinggang","korek api gas dompet ikat pinggang","konsumsi","Pria Dewasa / Bapak","9","BL / BLp","Korek api gas Tokai","1 buah","1","4","Termasuk perawatan pribadi & jasa lainnya.",false],
+      // Remaja (≥13 thn / BLp)
+      ["Paket data / kuota internet HP","paket data kuota telkomsel xl indosat tri smartfren","konsumsi","Remaja (≥13 thn / BLp)","6","BLp (≥13 thn) / BL","Paket data Telkomsel 85 GB","1 kali","1","5","Catat di BLp bila pakai uang saku/pribadi.",true],
+      ["Pulsa seluler / telepon","pulsa isi pulsa hp telepon","konsumsi","Remaja (≥13 thn / BLp)","6","BLp (≥13 thn) / BL","Pulsa reguler","1 kali","1","5","Jangan dobel catat saat menyalin BLp ke BL.",false],
+      ["Ojek online (Gojek / Grab / Maxim)","ojol gojek grab maxim goride grabride","konsumsi","Remaja (≥13 thn / BLp)","5","BLp (≥13 thn) / BL","Ojek online Gojek","1 kali","1","5","Tulis tiap kali perjalanan/transaksi.",true],
+      ["Voucher game / top-up Mobile Legends / FF","voucher game mobile legends diamond ff top up game","konsumsi","Remaja (≥13 thn / BLp)","7","BLp (≥13 thn) / BL","Voucher Mobile Legends","1 buah","1","5","Masuk kelompok 7 (Rekreasi & budaya).",false],
+      ["Langganan ChatGPT / Netflix / Spotify / iCloud / Google One","chatgpt netflix spotify icloud google one microsoft 365 youtube premium","konsumsi","Remaja (≥13 thn / BLp)","7","BLp (≥13 thn) / BL","Langganan ChatGPT Plus","1 bulan","1","5","Sering terlewat! Cek mutasi kartu/e-wallet.",true],
+      ["Admin bank pelajar (BRI Junio / SimPel)","bri junio simpel admin bank pelajar","konsumsi","Remaja (≥13 thn / BLp)","6","BLp (≥13 thn) / BL","Biaya admin rekening BRI SimPel","1 bulan","1","3","Kode Jenis Pasar 3 (Bank).",false],
+      // Anak & Bayi
+      ["Popok sekali pakai / Pampers","pampers popok diapers mamy poko sweety","konsumsi","Anak & Bayi","9","BL (Kepala/Ibu RT)","Popok sekali pakai MamyPoko M","30 buah","1","4","Rutin dicek bila ada bayi/balita.",true],
+      ["Minyak telon / minyak kayu putih bayi","minyak telon kayu putih bayi zwitsal","konsumsi","Anak & Bayi","4","BL (Kepala/Ibu RT)","Minyak telon Zwitsal 100 ml","1 botol","1","4","Atau kelompok 9 sesuai penggunaan.",true],
+      ["Pakaian bayi / perlengkapan bayi","baju bayi bedong gurita botol susu","konsumsi","Anak & Bayi","1","BL (Kepala/Ibu RT)","Baju bayi katun","2 buah","1","3","Sertakan jumlah buah/set.",false],
+      ["Dokter anak / imunisasi / vaksin anak","dokter anak imunisasi vaksin posyandu","konsumsi","Anak & Bayi","4","BL (Kepala/Ibu RT)","Konsultasi dokter anak","1 kali","1","3","Jika gratis program pemerintah, tidak dicatat.",false],
+      ["Top-up kartu / koin permainan anak (Timezone)","timezone funworld koin mainan wahana anak","konsumsi","Anak & Bayi","7","BL (Kepala/Ibu RT)","Top-up kartu Timezone","1 kali","1","3","DICATAT penuh sebesar nilai top-up meski saldo belum habis!",true],
+      ["Mainan anak / bola / sepeda anak","mainan anak bola raket sepeda anak","konsumsi","Anak & Bayi","7","BL (Kepala/Ibu RT)","Mainan anak lego","1 set","1","3","Tulis merek/ukuran bila diketahui.",false],
+      ["Jasa penitipan anak / daycare","daycare penitipan anak","konsumsi","Anak & Bayi","9","BL (Kepala/Ibu RT)","Jasa penitipan anak daycare","1 bulan","1","3","Kode Jenis Pasar 3.",false],
+      // Pendidikan & Sekolah
+      ["SPP sekolah / UKT kuliah / uang semester","spp ukt uang kuliah semester sekolah paud tk sd smp sma","konsumsi","Pendidikan & Sekolah","8","BL (Kepala/Ibu RT)","SPP sekolah bulan berjalan","1 bulan","1","3","Wajib cek bila ada anggota bersekolah.",true],
+      ["Uang pangkal sekolah / pendaftaran","uang pangkal gedung pendaftaran sekolah","konsumsi","Pendidikan & Sekolah","8","BL (Kepala/Ibu RT)","Uang pangkal masuk sekolah","1 kali","1","3","Catat sesuai bayar saja (jangan dikonversi bulanan)!",true],
+      ["Buku pelajaran / buku tulis / alat tulis / stabilo","buku pelajaran buku tulis pensil pulpen stabilo krayon","konsumsi","Pendidikan & Sekolah","7","BL / BLp","Stabilo Boss Original","1 set","1","3","Alat tulis untuk sekolah/kuliah.",false],
+      ["Seragam sekolah / tas / sepatu sekolah","seragam sekolah tas sekolah sepatu sekolah","konsumsi","Pendidikan & Sekolah","1","BL (Kepala/Ibu RT)","Seragam sekolah merah putih","1 pasang","1","3","Catat per pasang/stel.",false],
+      ["Bimbingan belajar / les privat / guru les ke rumah / mengaji","bimbel les privat guru les mengaji kursus","konsumsi","Pendidikan & Sekolah","8","BL (Kepala/Ibu RT)","Les privat matematika ke rumah","1 bulan","1","3","Guru les ke rumah tetap Kode Jenis Pasar 3!",true],
+      ["Fotokopi / print tugas sekolah & kuliah","fotokopi print tugas jilid","konsumsi","Pendidikan & Sekolah","9","BLp (≥13 thn) / BL","Fotokopi & print tugas kuliah","40 halaman","1","3","Kode Jenis Pasar 3.",false],
+      ["Uang kas orang tua murid","uang kas sekolah komite murid","konsumsi","Pendidikan & Sekolah","8","BL (Kepala/Ibu RT)","Uang kas orang tua murid","1 bulan","1","3","Termasuk pengeluaran pendidikan.",false],
+      // Kesehatan
+      ["Obat dengan resep dokter / apotek","obat resep apotek dokter","konsumsi","Kesehatan","4","BL / BLp","Obat resep dokter","1 paket","1","3","Kode Jenis Pasar 3 (Apotek/RS).",false],
+      ["Obat tanpa resep / paracetamol / vitamin / jamu","obat bebas paracetamol panadol bodrex vitamin jamu tolakin","konsumsi","Kesehatan","4","BL / BLp","Vitamin C 500 mg","10 tablet","1","3","Hindari satuan dus/box; tulis tablet/botol.",false],
+      ["Kacamata minus / baca","kacamata lensa optik","konsumsi","Kesehatan","4","BL / BLp","Kacamata minus + frame","1 buah","1","3","Kode Jenis Pasar 3 (Optik).",false],
+      ["Tarif dokter / bidan / RS / check up / lab / KB / pijat urut","dokter bidan rumah sakit check up lab kb pijat urut","konsumsi","Kesehatan","4","BL (Kepala/Ibu RT)","Pemeriksaan dokter umum","1 kali","1","3","Jika klaim gratis BPJS, tidak dicatat!",true],
+      ["Klaim berobat BPJS (PBI / Mandiri)","klaim bpjs berobat gratis bpjs","no","Kesehatan","—","Tidak dicatat","—","—","—","—","Klaim berobat BPJS tidak dicatat (bukan biaya langsung RT).",true],
+      ["Bantuan pemerintah (KIP Kuliah / BOS / CKG)","kip kuliah bos ckg cek kesehatan gratis bantuan pemerintah","no","Kesehatan","—","Tidak dicatat","—","—","—","—","Merupakan pengeluaran Pemerintah, bukan pengeluaran RT.",true],
+      // Transportasi & Kendaraan
+      ["Bensin Pertalite / Pertamax / Solar","bensin pertalite pertamax solar pertamina shell","konsumsi","Transportasi & Kendaraan","5","BL / BLp","Bensin Pertalite","4 liter","1","3","Wajib cek bila punya motor/mobil! Kode Pasar 3 (SPBU).",true],
+      ["Oli mesin / servis kendaraan / tambal ban / aki / busi","oli mesin servis motor mobil tambal ban ban luar aki busi helm","konsumsi","Transportasi & Kendaraan","5","BL (Kepala/Ibu RT)","Ganti oli mesin motor","1 botol","1","3","Kode Jenis Pasar 3 (Bengkel).",true],
+      ["Parkir motor / mobil","parkir karcis parkir","konsumsi","Transportasi & Kendaraan","5","BL / BLp","Parkir sepeda motor","1 kali","1","3","Sering lupa! Kode Jenis Pasar 3.",true],
+      ["Tarif jalan tol / e-toll","tol jalan tol e-toll","konsumsi","Transportasi & Kendaraan","5","BL (Kepala/Ibu RT)","Tarif jalan tol","1 kali","1","3","Catat saat dipakai melintas tol (bukan saat top-up e-toll).",true],
+      ["Cuci motor / mobil","cuci motor cuci mobil doorsmeer","konsumsi","Transportasi & Kendaraan","5","BL (Kepala/Ibu RT)","Cuci sepeda motor","1 kali","1","3","Kode Jenis Pasar 3.",false],
+      ["Ongkir & biaya layanan pesan makanan online (GoFood/GrabFood/ShopeeFood)","ongkir biaya layanan gofood grabfood shopeefood","konsumsi","Transportasi & Kendaraan","5","BL / BLp","Ongkos kirim GoFood","1 kali","1","5","DICATAT di VPKRT27-BL (bukan HR) meski di luar minggu makanan!",true],
+      ["Ongkir belanja online (Shopee/Tokopedia/JNE/J&T)","ongkir shopee tokopedia lazada jne jnt spx sicepat","konsumsi","Transportasi & Kendaraan","5","BL / BLp","Ongkos kirim paket","1 kali","1","5","Tulis di baris terpisah! Jika gratis ongkir penuh (Rp0) tdk dicatat.",true],
+      ["Perpanjangan / pembuatan SIM","sim perpanjangan sim baru","konsumsi","Transportasi & Kendaraan","5","BL (Kepala/Ibu RT)","Perpanjangan SIM C","1 kali","1","3","Catat sesuai bayar saja (jangan dikonversi bulanan).",true],
+      ["Beli motor / mobil / sepeda baru atau bekas","beli motor mobil sepeda","konsumsi","Transportasi & Kendaraan","5","BL (Kepala/Ibu RT)","Sepeda motor baru","1 unit","1/2","3","Jika tukar tambah (trade-in), catat harga PENUH barang baru!",true],
+      ["Tukar tambah (Trade-In) HP / kendaraan / elektronik","trade in tukar tambah","konsumsi","Transportasi & Kendaraan","5/6","BL (Kepala/Ibu RT)","HP baru (trade-in)","1 buah","1","3","WAJIB catat harga PENUH barang baru, bukan selisih bayar!",true],
+      ["Hotel / penginapan (terpakai sebagian)","hotel penginapan vila resort","konsumsi","Transportasi & Kendaraan","9","BL (Kepala/Ibu RT)","Menginap hotel (bayar 2 malam)","2 malam","1","5","Bayar penuh 2 malam walau pakai 1 malam tetap catat PENUH!",true],
+      ["Angkutan antar kota / kereta / bus / pesawat","kereta bus pesawat travel tiket","konsumsi","Transportasi & Kendaraan","5","BL / BLp","Tiket kereta antar kota","1 kali","1","5","Catat tanggal keberangkatan/pemakaian.",false],
+      // Komunikasi, Digital & Bank
+      ["WiFi rumah / internet IndiHome / Biznet","wifi indihome biznet myrepublic internet rumah","konsumsi","Komunikasi, Digital & Bank","6","BL (Kepala/Ibu RT)","Tagihan internet WiFi rumah","1 bulan","1","5","Termasuk kebutuhan rutin rumah tangga modern.",true],
+      ["Top-up E-Wallet (GoPay / OVO / DANA / ShopeePay)","top up gopay ovo dana shopeepay linkaja","no","Komunikasi, Digital & Bank","—","Tidak dicatat","—","—","—","—","TIDAK dicatat saat top-up! Baru dicatat saat dibelanjakan (kecuali admin top-up).",true],
+      ["Biaya admin top-up e-wallet / transfer bank","admin top up biaya transfer admin bank atm pegadaian","konsumsi","Komunikasi, Digital & Bank","6","BL / BLp","Biaya admin top-up / transfer","1 kali","1","3","Kode Jenis Pasar 3.",true],
+      ["Top-up e-Money / Flazz / Brizzi / TapCash","emoney e-money flazz brizzi tapcash kartu tol","no","Komunikasi, Digital & Bank","—","Tidak dicatat","—","—","—","—","Top-up saldo tidak dicatat; harga kartu fisik & biaya adminnya dicatat!",true],
+      ["DANA Goals / GoPay Tabungan by Jago","dana goals gopay tabungan jago","bukan","Komunikasi, Digital & Bank","10","BL / BLp","Setoran DANA Goals / tabungan","1 kali","1","3","Diakui sebagai tabungan (bukan konsumsi).",true],
+      ["HP / laptop / tablet / printer / TV / flash disk / power bank","hp laptop tablet printer tv flashdisk powerbank charger","konsumsi","Komunikasi, Digital & Bank","6","BL / BLp","Powerbank Anker","1 buah","1","5","Catat saat barang diterima (konsep akuisisi).",false],
+      // Pakaian & Alas Kaki
+      ["Jilbab / hijab / kerudung / mukena / sarung","jilbab hijab kerudung mukena sarung voal","konsumsi","Pakaian & Alas Kaki","1","BL / BLp","Jilbab segi empat voal","1 buah","1","5","Jika dapat bonus peniti, tulis bonus di baris terpisah!",true],
+      ["Bonus / hadiah pembelian (mis. peniti gratis)","bonus hadiah gratis pembelian peniti","konsumsi","Pakaian & Alas Kaki","1","BL / BLp","Bonus peniti (perkiraan)","1 buah","4","5","Wajib tulis 2 baris terpisah dgn harga pasar wajar!",true],
+      ["Baju / kemeja / celana / jaket / daster / kebaya / baju tidur","baju kemeja celana jaket daster kebaya batik gamis baju tidur","konsumsi","Pakaian & Alas Kaki","1","BL / BLp","Kemeja katun lengan panjang","1 buah","1","3","Sertakan bahan/merek bila diketahui.",false],
+      ["Sepatu / sandal / kaos kaki","sepatu sandal kaos kaki","konsumsi","Pakaian & Alas Kaki","1","BL / BLp","Sandal harian","1 pasang","1","3","Gunakan satuan pasang.",false],
+      ["Ongkos jahit pakaian","ongkos jahit penjahit vermak","konsumsi","Pakaian & Alas Kaki","1","BL / BLp","Ongkos jahit baju","1 kali","1","3","Kode Jenis Pasar 3.",false],
+      // Rekreasi & Jasa Lain
+      ["Bioskop / rekreasi / wisata / fitness / futsal / kursus musik","bioskop wisata rekreasi gym fitness futsal renang","konsumsi","Rekreasi & Jasa Lain","7","BL / BLp","Tiket bioskop XXI","2 lembar","1","3","Kode Jenis Pasar 3.",false],
+      ["Pembuatan / perpanjangan paspor","paspor imigrasi","konsumsi","Rekreasi & Jasa Lain","9","BL (Kepala/Ibu RT)","Pembuatan paspor","1 kali","1","3","Kode Jenis Pasar 3.",false],
+      ["Foto studio / surat kabar / majalah","foto studio koran majalah surat kabar","konsumsi","Rekreasi & Jasa Lain","7","BL / BLp","Surat kabar harian","1 bulan","1","3","Termasuk kelompok 7.",false],
+      // Bukan Konsumsi & Usaha
+      ["Pajak PBB / PKB STNK / SWDKLLJ / PPh","pajak pbb pkb stnk swdkllj pph","bukan","Bukan Konsumsi & Usaha","10","BL (Kepala/Ibu RT)","Pajak kendaraan bermotor (PKB)","1 kali","1","5","Bukan konsumsi. Catat sesuai bayar (jangan dikonversi bulanan).",true],
+      ["Iuran BPJS Kesehatan non-PBI / Mandiri","bpjs mandiri non pbi iuran bpjs","bukan","Bukan Konsumsi & Usaha","10","BL (Kepala/Ibu RT)","Iuran BPJS Kesehatan Mandiri","1 bulan","1","3","Bukan konsumsi (kode 12 di pengolahan).",true],
+      ["Menabung / deposito / tabungan bank","menabung tabungan deposito simpanan","bukan","Bukan Konsumsi & Usaha","10","BL / BLp","Menabung di bank","1 kali","1","3","Bukan konsumsi (kelompok 10).",false],
+      ["Emas batangan / Logam Mulia Antam / Tabungan Emas","antam emas batangan logam mulia tabungan emas investasi","bukan","Bukan Konsumsi & Usaha","10","BL (Kepala/Ibu RT)","Emas batangan Antam 1 gr","1 buah","1","3","Konfirmasi tujuan ke responden: investasi = bukan konsumsi!",true],
+      ["Asuransi jiwa / pendidikan / kendaraan","asuransi jiwa pendidikan mobil","bukan","Bukan Konsumsi & Usaha","10","BL (Kepala/Ibu RT)","Premi asuransi jiwa","1 bulan","1","3","Bukan konsumsi.",false],
+      ["Uang muka (DP) / cicilan kredit / arisan / bayar hutang","dp uang muka cicilan kredit arisan hutang pinjol","bukan","Bukan Konsumsi & Usaha","10","BL (Kepala/Ibu RT)","Cicilan bulanan motor","1 bulan","1","3","Barang sudah dicatat penuh saat diterima; DP & cicilan bukan konsumsi!",true],
+      ["Sumbangan / kondangan / zakat / infaq / sedekah / kado","sumbangan kondangan zakat infaq sedekah kado hadiah","bukan","Bukan Konsumsi & Usaha","10","BL / BLp","Sumbangan pernikahan teman","1 kali","5","3","Kode 5 HANYA untuk pemberian tanpa balas jasa!",true],
+      ["Transfer uang untuk orang tua / keluarga lain","transfer orang tua kiriman uang","bukan","Bukan Konsumsi & Usaha","10","BL / BLp","Transfer uang untuk orang tua","1 kali","5","3","Kode 5 (tanpa balas jasa).",false],
+      ["Biaya pesta / hajatan / acara keagamaan","pesta hajatan acara keagamaan adat","bukan","Bukan Konsumsi & Usaha","10","BL (Kepala/Ibu RT)","Biaya acara keagamaan/adat","1 kali","5","3","Kode cara perolehan 5.",false],
+      ["Denda / potongan refund batal belanja","refund batal denda hangus","bukan","Bukan Konsumsi & Usaha","10","BL / BLp","Potongan biaya pembatalan","1 kali","1","5","Dana kembali TIDAK dicatat; potongan hangus dicatat bukan konsumsi.",true],
+      ["Deposit / uang jaminan galon / tabung gas / rental","deposit uang jaminan galon tabung hotel rental","no","Bukan Konsumsi & Usaha","—","Tidak dicatat","—","—","—","—","Selama bisa kembali TIDAK dicatat; jika hangus baru dicatat.",true],
+      ["Pembelian bahan baku / alat untuk usaha rumah tangga","usaha bahan baku alat usaha modal warung","no","Bukan Konsumsi & Usaha","—","Tidak dicatat","—","—","—","—","Pengeluaran usaha bukan konsumsi rumah tangga (Blok V hanya RT).",true],
+      // Makanan, Minuman & Rokok (Masuk HR/HRp)
+      ["Kopi susu / es kopi / Starbucks / Janji Jiwa / es boba","kopi susu es kopi starbucks janji jiwa boba teh thai tea","hr","Makanan/Minuman/Rokok (HR)","—","VPKRT27-HRp / HR","—","—","—","—","Minuman jadi TIDAK di BL/BLp! Masuk buku harian HR/HRp.",true],
+      ["Air minum isi ulang / Aqua galon","air galon aqua isi ulang air minum","hr","Makanan/Minuman/Rokok (HR)","—","VPKRT27-HR","—","—","—","—","Termasuk minuman → masuk VPKRT27-HR.",true],
+      ["Rokok / kretek / vape liquid / tembakau","rokok kretek mild sampoerna gudang garam vape liquid tembakau","hr","Makanan/Minuman/Rokok (HR)","—","VPKRT27-HR / HRp","—","—","—","—","Rokok & tembakau TIDAK di BL/BLp! Masuk HR/HRp.",true],
+      ["Beras / sayur / daging / ayam / ikan / telur / bumbu / minyak goreng","beras sayur daging ayam ikan telur bumbu minyak goreng gula garam","hr","Makanan/Minuman/Rokok (HR)","—","VPKRT27-HR","—","—","—","—","Bahan makanan masuk VPKRT27-HR.",false],
+      ["Nasi goreng / bakso / mie ayam / roti / jajanan / makanan siap saji","nasi goreng bakso mie ayam roti jajanan seblak gofood makanan","hr","Makanan/Minuman/Rokok (HR)","—","VPKRT27-HR / HRp","—","—","—","—","Makanannya masuk HR/HRp; namun ONGKIR GoFood/GrabFood masuk BL!",true],
+      ["Pakaian dalam (celana dalam / bra / singlet)","celana dalam bra singlet kaos dalam","konsumsi","Pakaian & Alas Kaki","1","BL / BLp","Celana dalam katun","3 buah","1","4","Hindari satuan dus/pack; tulis jumlah buah.",false],
+      ["Jas hujan / topi / payung","jas hujan topi payung","konsumsi","Pakaian & Alas Kaki","1","BL / BLp","Jas hujan ponco","1 buah","1","4","Perlengkapan pribadi.",false],
+      ["Helm motor / aksesori kendaraan","helm jas motor aksesori motor","konsumsi","Transportasi & Kendaraan","5","BL / BLp","Helm half face SNI","1 buah","1","3","Kode Jenis Pasar 3.",false],
+      ["Cermin / rak piring / ember / keranjang sampah","rak piring keranjang sampah cermin","konsumsi","Rumah Tangga & Wajib","3","BL (Kepala/Ibu RT)","Rak piring plastik","1 buah","1","3","Perlengkapan rumah tangga.",false],
+      ["Lilin / pembasmi serangga / kapur barus","lilin kapur barus kamper","konsumsi","Rumah Tangga & Wajib","3","BL (Kepala/Ibu RT)","Kapur barus gantung","2 buah","1","4","Pemeliharaan rutin rumah tangga.",false],
+      ["Bedak bayi / tisu basah bayi / botol susu","bedak bayi tisu basah botol susu","konsumsi","Anak & Bayi","9","BL (Kepala/Ibu RT)","Tisu basah bayi 50 lembar","2 bungkus","1","4","Kebutuhan bayi/balita.",false],
+      ["Masker medis / plester luka / handsanitizer","masker medis plester hansaplast handsanitizer","konsumsi","Kesehatan","4","BL / BLp","Plester luka Hansaplast","10 buah","1","4","Kebutuhan kesehatan harian.",false],
+      ["Semir rambut / pijat refleksi non medis","semir rambut refleksi pijat","konsumsi","Perawatan Pribadi","9","BL / BLp","Pijat refleksi","1 kali","1","3","Kode Jenis Pasar 3.",false],
+      ["Makanan anjing/kucing & pasir kucing","pakan kucing whiskas pasir kucing","konsumsi","Rekreasi & Jasa Lain","7","BL (Kepala/Ibu RT)","Pasir kucing wangi 10 liter","1 bungkus","1","3","Perlengkapan hewan peliharaan.",false],
+      ["Iuran sosial warga / arisan sosial kematian","iuran sosial warga kematian","konsumsi","Perumahan, Listrik & Air","2","BL (Kepala/Ibu RT)","Iuran sosial warga","1 bulan","1","3","Contoh resmi keluarga Andi Pratama.",false],
+      ["Biaya cetak foto / pas foto","cetak foto pas foto","konsumsi","Perawatan Pribadi","9","BL / BLp","Cetak pas foto 3x4","4 lembar","1","3","Kode Jenis Pasar 3.",false],
+      ["Sewa lapangan futsal / badminton","futsal badminton lapangan sewa olahraga","konsumsi","Rekreasi & Jasa Lain","7","BLp (≥13 thn) / BL","Sewa lapangan futsal","1 jam","1","3","Kode Jenis Pasar 3.",false]
+    ];
+
+    const STATUS_FILTERS = [
+      ["all","Semua"],
+      ["konsumsi","Masuk BL/BLp (Konsumsi)"],
+      ["bukan","Bukan Konsumsi (Tetap BL/BLp)"],
+      ["hr","Tidak di BL (HR/HRp)"],
+      ["no","Tidak Dicatat"],
+      ["warn","Rawan Anomali"]
+    ];
+    const CAT_FILTERS = [
+      "Semua","Rumah Tangga & Wajib","Perumahan, Listrik & Air","Wanita (>10 thn)","Pria Dewasa / Bapak",
+      "Remaja (≥13 thn / BLp)","Anak & Bayi","Pendidikan & Sekolah","Kesehatan","Transportasi & Kendaraan",
+      "Komunikasi, Digital & Bank","Pakaian & Alas Kaki","Rekreasi & Jasa Lain","Bukan Konsumsi & Usaha"
+    ];
+
+    /* ================= DATA: ANTI-ANOMALI ================= */
+    const AA_PROFILES = [
+      ["rutin","Kebutuhan Rutin Dasar RT",true],
+      ["artl","Punya ARTL / Bukan ART (ART, Babysitter, Sopir, Satpam)",false],
+      ["kendaraan","Punya Kendaraan (Motor / Mobil)",false],
+      ["wanita","Ada Wanita (> 10 thn) — Ibu / Remaja Putri",false],
+      ["pria","Ada Pria Dewasa / Bapak (≥ 13 thn)",false],
+      ["remaja","Ada Remaja / Dewasa Muda (≥ 13 thn — BLp)",false],
+      ["sekolah","Ada Anak Sekolah / Kuliah",false],
+      ["bayi","Ada Anak-anak / Bayi",false],
+      ["digital","Transaksi Digital / E-Wallet / Rekening Bank",false],
+      ["usaha","Ada Usaha Rumah Tangga",false]
+    ];
+
+    const AA_ITEMS = [
+      { id:"sewa_milik", prof:"_rumah_milik_dinas", name:"Imputasi sewa rumah milik sendiri / dinas", wajib:true },
+      { id:"sewa_kontrak", prof:"_rumah_kontrak", name:"Biaya sewa / kontrak rumah (konversi bulanan)", wajib:true },
+      { id:"listrik_pln", prof:"_listrik_pln", name:"Listrik PLN (wajib imputasi walau tak beli token)", wajib:true },
+      { id:"air_pdam", prof:"_air_pdam", name:"Air PDAM / PAM (wajib imputasi walau tak bayar)", wajib:true },
+      { id:"gas_rt", prof:"rutin", name:"Bahan bakar memasak (LPG 3 kg / Bright Gas / Blue Gaz / dll.)", wajib:false },
+      { id:"iuran_rt", prof:"rutin", name:"Iuran RT / RW / sampah / keamanan", wajib:false },
+      { id:"sabun_cuci", prof:"rutin", name:"Sabun cuci piring / detergen / pembersih lantai", wajib:false },
+      { id:"sabun_mandi", prof:"rutin", name:"Sabun mandi (min. 1 item kebersihan wajib ada)", wajib:true },
+      { id:"pasta_gigi", prof:"rutin", name:"Pasta gigi / sikat gigi", wajib:true },
+      { id:"sampo", prof:"rutin", name:"Sampo", wajib:true },
+      { id:"tisu_lampu", prof:"rutin", name:"Tisu / lampu LED / baterai / sapu", wajib:false },
+      { id:"upah_artl", prof:"artl", name:"Upah ART / Babysitter / Sopir / Satpam (0462001/002/003/0322013)", wajib:true },
+      { id:"bensin", prof:"kendaraan", name:"Bensin / Solar kendaraan", wajib:false },
+      { id:"oli_servis", prof:"kendaraan", name:"Oli mesin / servis / tambal ban / ban / aki / busi", wajib:false },
+      { id:"stnk_pkb", prof:"kendaraan", name:"STNK / PKB / SWDKLLJ / perpanjangan SIM", wajib:false },
+      { id:"parkir_tol", prof:"kendaraan", name:"Parkir / jalan tol / cuci kendaraan", wajib:false },
+      { id:"pembalut", prof:"wanita", name:"Pembalut wanita", wajib:false },
+      { id:"skincare", prof:"wanita", name:"Skincare / kosmetik / bedak / lipstik / lotion", wajib:false },
+      { id:"salon", prof:"wanita", name:"Salon (potong rambut, creambath, facial, spa)", wajib:false },
+      { id:"cukur_pria", prof:"pria", name:"Gunting rambut / barbershop pria", wajib:false },
+      { id:"silet_pria", prof:"pria", name:"Pisau cukur / minyak rambut / perlengkapan pria", wajib:false },
+      { id:"pakai_pria", prof:"pria", name:"Pakaian / alas kaki pria dewasa", wajib:false },
+      { id:"blp_bagi", prof:"remaja", name:"Buku BLp sudah dibagikan ke ARTE ≥13 thn (atau catat langsung di BL)", wajib:true },
+      { id:"paket_data", prof:"remaja", name:"Paket data / pulsa / internet HP", wajib:false },
+      { id:"langganan", prof:"remaja", name:"Langganan digital (ChatGPT/Netflix/Spotify/iCloud/voucher game)", wajib:false },
+      { id:"ojol", prof:"remaja", name:"Ojek online (Gojek/Grab/Maxim)", wajib:false },
+      { id:"spp", prof:"sekolah", name:"SPP / UKT / uang kas sekolah / les / mengaji", wajib:false },
+      { id:"alat_tulis", prof:"sekolah", name:"Buku / alat tulis / fotokopi / print tugas", wajib:false },
+      { id:"seragam", prof:"sekolah", name:"Seragam / tas / sepatu sekolah", wajib:false },
+      { id:"popok", prof:"bayi", name:"Popok sekali pakai (Pampers)", wajib:false },
+      { id:"telon", prof:"bayi", name:"Minyak telon / obat anak / dokter anak", wajib:false },
+      { id:"wahana", prof:"bayi", name:"Pakaian bayi / mainan / koin wahana permainan anak", wajib:false },
+      { id:"admin_bank", prof:"digital", name:"Biaya admin rekening bank / transfer / top-up e-wallet", wajib:false },
+      { id:"ongkir_food", prof:"digital", name:"Ongkir & biaya layanan pesan makanan online (GoFood/GrabFood)", wajib:false },
+      { id:"pisah_usaha", prof:"usaha", name:"Pisahkan pengeluaran usaha dari konsumsi rumah tangga (Blok V hanya RT)", wajib:true }
+    ];
+
+    const QUICK_REASONS = [
+      "Stok bulan lalu masih ada",
+      "Belum jadwal beli/bayar bulan ini",
+      "Gratis / fasilitas kantor / dibayar keluarga",
+      "Bantuan pemerintah (KIP/BOS/CKG/PBI)",
+      "Tidak memakai / tidak diperlukan bulan ini"
+    ];
+
+    /* ================= DATA: PETUGAS ================= */
+    const TW_M = {
+      1:["Januari","Februari","Maret","April"],
+      2:["April","Mei","Juni","Juli"],
+      3:["Juli","Agustus","September","Oktober"],
+      4:["Oktober","November","Desember","Januari (thn berikut)"]
+    };
+    const CHK_K = [
+      "K1 (Tgl 1 Bln 1): Sosialisasi tujuan/kewajiban, cek eligibilitas, leaflet (opsional), serahkan BL & BLp kosong bln 1, jelaskan pengisian mandiri",
+      "K2 (Tgl 15 Bln 1): Periksa kebenaran & kelengkapan isian bln 1, jelaskan ulang jika salah, souvenir (opsional kebijakan Kab/Kota)",
+      "K3 (Tgl 1 Bln 2): Ambil BL & BLp bln 1, serahkan BL & BLp kosong bln 2, salin BLp bln 1 ke BL bln 1",
+      "K4 (Tgl 15 Bln 2): Periksa BL & BLp bln 2, koreksi & bimbing",
+      "K5 (Tgl 1 Bln 3): Ambil BL & BLp bln 2, serahkan BL & BLp kosong bln 3, salin BLp bln 2 ke BL bln 2",
+      "K6 (Tgl 1 Bln 4): Periksa & ambil BL & BLp bln 3, salin BLp bln 3 ke BL bln 3"
+    ];
+    const CHK_END = [
+      "Semua ARTE ≥13 thn sudah menerima BLp (atau langsung catat di BL)",
+      "Urutan ARTE Blok IV.1 sudah benar (KRT → pasangan → anak belum nikah → ...)",
+      "ARTL menginap (IV.2) & Bukan ART makan (IV.3) sudah terisi & upahnya ada di Blok V",
+      "Semua BLp sudah disalin ke BL (tidak ada dobel catat)",
+      "Satuan sudah standar (bukan dus/kardus/lusin/pack/renteng)",
+      "Nomor urut Kolom [2] berurutan mulai 1, tidak lompat/ganda/0",
+      "Rincian 1.11 (Jumlah Baris Blok V) sama persis dengan jumlah baris terisi",
+      "Kode 6 pada Kolom [8] sudah ada penjelasan di Kolom [10]",
+      "Listrik PLN / PDAM / Sewa rumah sudah diimputasi (jika berlaku)",
+      "Barang rutin kosong/anomali sudah dijelaskan di Blok III Catatan BL / hal. 4 BLp",
+      "Kode 10 digit Kolom [3] sudah diisi PML (Buku 5 Master Kode)",
+      "Blok II Tanda tangan & tanggal PPL & PML sudah lengkap",
+      "Saat entri: jumlah Error/Galat = 0 sebelum submit"
+    ];
+
+    /* ================= STATE ================= */
+    const LS_KEY = "spkrt2027_aa_v2";
+    let S = {
+      scale: 1, tab: "t-5w1h", tw: 1, stF: "all", catF: "Semua",
+      activeId: "r1",
+      rutas: [{
+        id:"r1", nama:"Rumah Tangga Sampel #1", alamat:"", nks:"", no:"001", stat:"Utama", jmlBlp:0, arte:"",
+        prof:{ rumah:"milik", listrik:"pln", air:"pdam", tags:["rutin","wanita","pria","remaja","sekolah","kendaraan","digital"] },
+        aa:{}, k:{}, end:{}, notes:""
+      }]
+    };
+    let editId = null;
+
+    function loadS() {
+      try {
+        const d = JSON.parse(localStorage.getItem(LS_KEY) || "null");
+        if (d && Array.isArray(d.rutas) && d.rutas.length) S = Object.assign(S, d);
+      } catch(e){}
+    }
+    function saveS() { try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch(e){} }
+    function getR() { let r = S.rutas.find(x => x.id === S.activeId); if (!r) { r = S.rutas[0]; S.activeId = r.id; } return r; }
+    function esc(s) { return String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])); }
+    function toast(m) {
+      const el = document.getElementById("toast"); el.textContent = m; el.classList.add("show");
+      clearTimeout(window._tt); window._tt = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+    function copyRaw(txt, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => toast(msg)).catch(() => fallbackCopy(txt, msg));
+      } else fallbackCopy(txt, msg);
+    }
+    function fallbackCopy(txt, msg) {
+      const t = document.createElement("textarea"); t.value = txt; t.style.position = "fixed"; t.style.left = "-9999px";
+      document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); toast(msg); } catch(e) { toast("Gagal menyalin"); }
+      document.body.removeChild(t);
+    }
+    function copyTextEl(id, msg) { copyRaw(document.getElementById(id).value, msg); }
+
+    /* ================= NAV & FONT ================= */
+    function setScale(v, id) {
+      S.scale = v; document.documentElement.style.setProperty("--scale", v);
+      document.querySelectorAll(".fbtn").forEach(b => b.classList.remove("active"));
+      const b = document.getElementById(id); if (b) b.classList.add("active"); saveS();
+    }
+    function goTab(id) {
+      S.tab = id;
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === id));
+      document.querySelectorAll(".dtab, .mtab").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
+      window.scrollTo({ top: 0, behavior: "smooth" }); saveS();
+    }
+    function tAcc(btn) { btn.parentElement.classList.toggle("open"); }
+    function toggleAllAcc(cid, btn) {
+      const arr = [...document.querySelectorAll(`#${cid} .acc`)];
+      const openAll = arr.some(x => !x.classList.contains("open"));
+      arr.forEach(x => x.classList.toggle("open", openAll));
+      btn.textContent = openAll ? "Tutup Semua" : "Buka Semua";
+    }
+
+    /* ================= RENDER TAB 1 & 4 STATIC ================= */
+    function initStatic() {
+      document.getElementById("rules15").innerHTML = RULES_15.map((r, i) => `
+        <div class="rule-item">
+          <span class="rule-num ${i>=2&&i<=5||i===13||i===14?"warn":""}">${i+1}</span>
+          <div><strong>${esc(r[0])}:</strong> <span style="font-size:0.87rem;color:var(--muted);">${esc(r[1])}</span></div>
+        </div>
+      `).join("");
+      document.getElementById("acc-faq").innerHTML = FAQS.map((f, i) => `
+        <div class="acc"><button type="button" class="acc-btn" onclick="tAcc(this)"><span class="acc-l"><span class="acc-tag">${i+1}</span><span>${f[0]}</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="acc-body">${f[1]}</div></div>
+      `).join("");
+      document.getElementById("acc-grp10").innerHTML = GRP10.map(g => `
+        <div class="acc"><button type="button" class="acc-btn" onclick="tAcc(this)"><span class="acc-l"><span class="acc-tag">${g[0]}</span><span>${esc(g[1])}</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="acc-body">${esc(g[2])}</div></div>
+      `).join("");
+      updCalc();
+    }
+
+    function showColMode(m) {
+      document.getElementById("sBL").classList.toggle("active", m === "bl");
+      document.getElementById("sBLp").classList.toggle("active", m === "blp");
+      document.getElementById("mBL").style.display = m === "bl" ? "block" : "none";
+      document.getElementById("mBLp").style.display = m === "blp" ? "block" : "none";
+    }
+    function updCalc() {
+      const q = parseFloat(document.getElementById("cQty").value) || 0;
+      const p = parseFloat(document.getElementById("cPrice").value) || 0;
+      const tot = Math.round(q * p);
+      document.getElementById("cTotal").textContent = "Rp " + tot.toLocaleString("id-ID");
+      const str = String(tot), n = Math.max(9, str.length), pad = n - str.length;
+      document.getElementById("cBoxes").innerHTML = Array.from({length:pad}, () => `<div class="dbox emp">0</div>`).join("") + [...str].map(ch => `<div class="dbox">${ch}</div>`).join("");
+    }
+
+    /* ================= TAB 2: SEARCH ================= */
+    function initSearchFilters() {
+      document.getElementById("fStatus").innerHTML = STATUS_FILTERS.map(s => `<button type="button" class="chip ${S.stF===s[0]?"active":""}" onclick="setStF('${s[0]}')">${s[1]}</button>`).join("");
+      document.getElementById("fCat").innerHTML = CAT_FILTERS.map(c => `<button type="button" class="chip teal ${S.catF===c?"active":""}" onclick="setCatF('${esc(c)}')">${esc(c)}</button>`).join("");
+    }
+    function setStF(v) { S.stF = v; initSearchFilters(); renderSearch(); }
+    function setCatF(v) { S.catF = v; initSearchFilters(); renderSearch(); }
+    function resetSearchFilters() { document.getElementById("searchInp").value = ""; S.stF = "all"; S.catF = "Semua"; initSearchFilters(); renderSearch(); }
+    function addAskPPL(term) {
+      const r = getR();
+      const line = `[Tanya PPL - Cek Barang] ${term}`;
+      r.notes = r.notes ? (r.notes + "\n" + line) : line;
+      saveS(); loadPplNotes(); toast("Ditambahkan ke Catatan Lapangan!");
+    }
+    function renderSearch() {
+      const q = document.getElementById("searchInp").value.trim().toLowerCase();
+      const toks = q ? q.split(/\s+/).filter(Boolean) : [];
+      const res = ITEMS.filter(it => {
+        if (S.stF !== "all") {
+          if (S.stF === "warn" && !it[11]) return false;
+          else if (S.stF !== "warn" && it[2] !== S.stF) return false;
+        }
+        if (S.catF !== "Semua" && it[3] !== S.catF) return false;
+        if (toks.length) {
+          const hay = (it[0] + " " + it[1] + " " + it[3] + " " + it[6] + " " + it[10]).toLowerCase();
+          if (!toks.every(t => hay.includes(t))) return false;
+        }
+        return true;
+      });
+      document.getElementById("searchCount").textContent = `Menampilkan ${res.length} dari ${ITEMS.length} barang/jasa`;
+      const el = document.getElementById("searchList");
+      if (!res.length) {
+        el.innerHTML = `<div class="card"><h3 class="card-h">Belum ada di daftar? Cek pakai 3 pertanyaan cepat:</h3>
+          <ol class="clean-ul">
+            <li>Apakah <strong>makanan/minuman/rokok/tembakau</strong>? → Masuk <strong>VPKRT27-HR/HRp</strong>.</li>
+            <li>Apakah hanya <strong>pindah saldo e-wallet, deposit kembali, atau bantuan pemerintah</strong>? → <strong>Tidak dicatat</strong>.</li>
+            <li>Selain itu → catat di <strong>VPKRT27-BL/BLp</strong> &amp; beri catatan bila ragu untuk ditanyakan PPL.</li>
+          </ol>
+          <button type="button" class="btn btn-bps btn-sm" style="margin-top:10px;" onclick="addAskPPL('${esc(q||"Barang belum dikenal")}')">📌 Tandai untuk Tanya PPL</button>
+        </div>`;
+        return;
+      }
+      el.innerHTML = res.map(it => {
+        const stBadge = it[2]==="konsumsi" ? `<span class="b b-green">✓ BL/BLp Konsumsi</span>`
+          : it[2]==="bukan" ? `<span class="b b-indigo">◆ Bukan Konsumsi (Tetap BL/BLp)</span>`
+          : it[2]==="hr" ? `<span class="b b-amber">→ Tidak di BL (Masuk HR/HRp)</span>`
+          : `<span class="b b-slate">✕ Tidak Dicatat</span>`;
+        const wBadge = it[11] ? `<span class="b b-red">Wajib Cek</span>` : "";
+        return `<div class="item-card s-${it[2]}">
+          <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:5px;">${stBadge} ${wBadge} <span class="b b-bps">Kel. ${esc(it[4])}</span></div>
+          <div style="font-weight:800;font-size:0.95rem;">${esc(it[0])}</div>
+          <div class="item-meta">
+            <div><strong>Siapa tulis:</strong> ${esc(it[5])}</div>
+            ${it[6]!=="—" ? `<div><strong>Contoh Kolom [4] BL / [2] BLp:</strong> ${esc(it[6])} • <strong>Satuan:</strong> ${esc(it[7])} • <strong>Kode [8]/[9]:</strong> ${esc(it[8])} / ${esc(it[9])}</div>` : ""}
+          </div>
+          ${it[10] ? `<div class="item-warn">⚠️ ${esc(it[10])}</div>` : ""}
+        </div>`;
+      }).join("");
+    }
+
+    /* ================= TAB 3: ANTI-ANOMALI ================= */
+    function renderAARutaSelects() {
+      const opts = S.rutas.map(r => `<option value="${r.id}" ${r.id===S.activeId?"selected":""}>${esc(r.nama)}${r.no?" (#"+esc(r.no)+")":""}</option>`).join("");
+      document.getElementById("aaRutaSel").innerHTML = opts;
+      document.getElementById("pplRutaSel").innerHTML = opts;
+    }
+    function switchRuta(id) {
+      S.activeId = id; saveS(); renderAARutaSelects(); renderAA(); renderPPL();
+    }
+    function updateAAProfile(k, v) { getR().prof[k] = v; saveS(); renderAA(); }
+    function toggleAAProfTag(tag) {
+      if (tag === "rutin") return;
+      const r = getR(); const arr = r.prof.tags || [];
+      const idx = arr.indexOf(tag);
+      if (idx >= 0) arr.splice(idx, 1); else arr.push(tag);
+      r.prof.tags = arr; saveS(); renderAA();
+    }
+    function setAAStatus(id, st) {
+      const r = getR(); r.aa = r.aa || {};
+      r.aa[id] = r.aa[id] || { s:"un", reason:"" };
+      r.aa[id].s = st; saveS(); renderAA();
+    }
+    function setAAReason(id, val, appendChip) {
+      const r = getR(); r.aa = r.aa || {};
+      r.aa[id] = r.aa[id] || { s:"no", reason:"" };
+      r.aa[id].reason = val;
+      saveS();
+      if (appendChip) renderAA(); else updateAAScoresAndGen();
+    }
+    function getVisibleAAItems(r) {
+      const p = r.prof || { rumah:"milik", listrik:"pln", air:"pdam", tags:["rutin"] };
+      const tags = new Set(p.tags || ["rutin"]); tags.add("rutin");
+      return AA_ITEMS.filter(it => {
+        if (it.prof === "_rumah_milik_dinas") return p.rumah === "milik" || p.rumah === "dinas";
+        if (it.prof === "_rumah_kontrak") return p.rumah === "kontrak";
+        if (it.prof === "_listrik_pln") return p.listrik === "pln";
+        if (it.prof === "_air_pdam") return p.air === "pdam";
+        return tags.has(it.prof);
+      });
+    }
+    function renderAA() {
+      const r = getR();
+      if (!r.prof) r.prof = { rumah:"milik", listrik:"pln", air:"pdam", tags:["rutin"] };
+      if (!r.aa) r.aa = {};
+      document.getElementById("aaRumah").value = r.prof.rumah || "milik";
+      document.getElementById("aaListrik").value = r.prof.listrik || "pln";
+      document.getElementById("aaAir").value = r.prof.air || "pdam";
+
+      document.getElementById("aaProfileChips").innerHTML = AA_PROFILES.map(pr => {
+        const active = pr[2] || (r.prof.tags || []).includes(pr[0]);
+        return `<button type="button" class="chip ${active?"active":""}" onclick="toggleAAProfTag('${pr[0]}')">${active?"✓ ":""}${esc(pr[1])}</button>`;
+      }).join("");
+
+      const tags = new Set(r.prof.tags || ["rutin"]);
+      const alerts = [];
+      alerts.push("Minimal salah satu dari <strong>Sabun mandi, Pasta gigi, Sampo, atau Gunting rambut</strong> WAJIB terisi (Blok VI.9.1 &amp; VI.9.2).");
+      if (r.prof.listrik === "pln") alerts.push("Listrik PLN aktif: <strong>Wajib imputasi listrik</strong> meski tidak beli token/bayar bulan ini!");
+      if (r.prof.air === "pdam") alerts.push("PDAM aktif: <strong>Wajib imputasi PDAM</strong> meski tidak bayar bulan ini!");
+      if (tags.has("artl")) alerts.push("Punya ARTL/Bukan ART: <strong>Upah ART/babysitter/sopir/satpam WAJIB ada di Blok V</strong> (kode acuan PML: 0462001/0462002/0462003/0322013)!");
+      if (tags.has("kendaraan")) alerts.push("Punya kendaraan: cek bensin, oli, servis, parkir, dan STNK/PKB/SWDKLLJ.");
+      if (tags.has("wanita")) alerts.push("Ada wanita >10 thn: cek pembalut, skincare/kecantikan, salon, pakaian/alas kaki.");
+      if (tags.has("pria")) alerts.push("Ada pria dewasa: cek gunting rambut, pisau cukur/minyak rambut, pakaian pria.");
+      if (tags.has("bayi")) alerts.push("Ada anak/bayi: cek popok sekali pakai, minyak telon, obat/dokter anak, koin wahana mainan.");
+      if (tags.has("remaja") || tags.has("sekolah")) alerts.push("Ada remaja/sekolah: pastikan BLp sudah dibagi ke ARTE ≥13 thn, cek paket data, langganan digital, fotokopi, ojol, alat tulis.");
+
+      document.getElementById("aaAlerts").innerHTML = `<div class="card" style="background:var(--amber-bg);border-color:var(--amber-bd);">
+        <h3 class="card-h" style="color:var(--amber);margin-bottom:4px;">⚠️ Peringatan Otomatis Anti-Anomali</h3>
+        <ul class="clean-ul" style="color:#78350f;">${alerts.map(a => `<li>${a}</li>`).join("")}</ul>
+      </div>`;
+
+      const vis = getVisibleAAItems(r);
+      document.getElementById("aaChecklist").innerHTML = vis.map(it => {
+        const stObj = r.aa[it.id] || { s:"un", reason:"" };
+        const hasReason = !!(stObj.reason && stObj.reason.trim());
+        const rowCls = stObj.s==="ok" ? "st-ok" : stObj.s==="no" ? (hasReason?"st-no":"st-err") : "";
+        return `<div class="aa-row ${rowCls}">
+          <div class="aa-head">
+            <div style="font-weight:700;font-size:0.9rem;">${esc(it.name)}</div>
+            ${it.wajib ? `<span class="b b-red">WAJIB</span>` : ""}
+          </div>
+          <div class="aa-btns">
+            <button type="button" class="st-btn ${stObj.s==="ok"?"active-ok":""}" onclick="setAAStatus('${it.id}','ok')">✓ Dicatat</button>
+            <button type="button" class="st-btn ${stObj.s==="no"?"active-no":""}" onclick="setAAStatus('${it.id}','no')">✕ Tdk Ada</button>
+            <button type="button" class="st-btn ${stObj.s==="un"?"active-un":""}" onclick="setAAStatus('${it.id}','un')">? Belum</button>
+          </div>
+          ${stObj.s==="no" ? `<div class="reason-box">
+            <div class="lbl" style="color:${hasReason?"var(--amber)":"var(--red)"};">${hasReason?"Alasan Catatan:":"⚠️ WAJIB isi alasan agar tidak dianggap anomali:"}</div>
+            <div class="chips" style="margin-bottom:6px;">
+              ${QUICK_REASONS.map(qr => `<button type="button" class="chip" style="min-height:32px;font-size:0.74rem;padding:4px 9px;" onclick="setAAReason('${it.id}','${esc(qr)}',true)">${esc(qr)}</button>`).join("")}
+            </div>
+            <input type="text" class="inp" style="min-height:40px;font-size:0.86rem;" value="${esc(stObj.reason)}" placeholder="Atau tulis alasan khusus..." oninput="setAAReason('${it.id}', this.value, false)" />
+          </div>` : ""}
+        </div>`;
+      }).join("");
+
+      updateAAScoresAndGen();
+    }
+    function updateAAScoresAndGen() {
+      const r = getR(); const vis = getVisibleAAItems(r);
+      let ok=0, noOk=0, err=0, un=0;
+      const lines = [], blpLines = [];
+      vis.forEach(it => {
+        const stObj = (r.aa && r.aa[it.id]) || { s:"un", reason:"" };
+        if (stObj.s==="ok") ok++;
+        else if (stObj.s==="no") {
+          const rs = (stObj.reason || "").trim();
+          if (rs) {
+            noOk++;
+            lines.push(`- ${it.name}: Tidak ada karena ${rs}.`);
+            if (["remaja","wanita","pria"].includes(it.prof)) blpLines.push(it.name);
+          } else err++;
+        } else un++;
+      });
+      document.getElementById("scOk").textContent = ok;
+      document.getElementById("scNo").textContent = noOk;
+      document.getElementById("scErr").textContent = err;
+      document.getElementById("scUn").textContent = un;
+
+      const gen = lines.length
+        ? `CATATAN BLOK III VPKRT27-BL (${r.nama}${r.no?" #"+r.no:""}):\nKonfirmasi item yang tidak tercatat bulan ini:\n` + lines.join("\n")
+        : `Belum ada item berstatus "Tidak Ada" yang beralasan untuk ${r.nama}.`;
+      document.getElementById("genBlok3").value = gen;
+
+      const blpEl = document.getElementById("genBlpNote");
+      if (blpLines.length) {
+        blpEl.style.display = "block";
+        blpEl.innerHTML = `<strong>Pengingat Catatan Hal. 4 VPKRT27-BLp:</strong> Ada ${blpLines.length} item pribadi ARTE ≥13 thn yang ditandai tidak ada (mis. ${esc(blpLines.slice(0,3).join(", "))}). Pastikan juga diberi catatan singkat pada kotak Catatan hal. 4 BLp bila relevan.`;
+      } else blpEl.style.display = "none";
+    }
+    function resetAARuta() { getR().aa = {}; saveS(); renderAA(); toast("Status Anti-Anomali ruta direset"); }
+
+    /* ================= TAB 5: PETUGAS ================= */
+    function selTW(tw) {
+      S.tw = tw;
+      document.querySelectorAll("#twPills .chip").forEach((c, i) => c.classList.toggle("active", i+1 === tw));
+      const [m1,m2,m3,m4] = TW_M[tw] || TW_M[1];
+      const data = [
+        ["K1", `1 ${m1}`, false, CHK_K[0]],
+        ["K2", `15 ${m1}`, true, CHK_K[1]],
+        ["K3", `1 ${m2}`, false, CHK_K[2]],
+        ["K4", `15 ${m2}`, true, CHK_K[3]],
+        ["K5", `1 ${m3}`, false, CHK_K[4]],
+        ["K6", `1 ${m4}`, true, CHK_K[5]]
+      ];
+      document.getElementById("tlBox").innerHTML = data.map(d => `
+        <div class="tl-it"><span class="tl-dot ${d[2]?"teal":""}"></span>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+            <strong>${d[0]}</strong><span class="b ${d[2]?"b-teal":"b-bps"}">${d[1]}</span>
+          </div>
+          <div style="font-size:0.85rem;color:var(--muted);">${esc(d[3].split(": ")[1])}</div>
+        </div>`).join("");
+      saveS();
+    }
+    function openRutaForm(isEdit) {
+      const f = document.getElementById("rutaForm");
+      if (isEdit) {
+        const r = getR(); editId = r.id;
+        document.getElementById("rfTitle").textContent = "Edit Rumah Tangga";
+        document.getElementById("rfNama").value = r.nama || "";
+        document.getElementById("rfAlamat").value = r.alamat || "";
+        document.getElementById("rfNks").value = r.nks || "";
+        document.getElementById("rfNo").value = r.no || "";
+        document.getElementById("rfStat").value = r.stat || "Utama";
+        document.getElementById("rfJmlBlp").value = r.jmlBlp || 0;
+        document.getElementById("rfArte").value = r.arte || "";
+      } else {
+        editId = null;
+        document.getElementById("rfTitle").textContent = "Tambah Rumah Tangga Sampel";
+        document.getElementById("rfNama").value = ""; document.getElementById("rfAlamat").value = "";
+        document.getElementById("rfNks").value = ""; document.getElementById("rfNo").value = "";
+        document.getElementById("rfStat").value = "Utama"; document.getElementById("rfJmlBlp").value = "0";
+        document.getElementById("rfArte").value = "";
+      }
+      f.style.display = "block";
+    }
+    function saveRuta() {
+      const obj = {
+        nama: document.getElementById("rfNama").value.trim() || "Rumah Tangga Sampel",
+        alamat: document.getElementById("rfAlamat").value.trim(),
+        nks: document.getElementById("rfNks").value.trim(),
+        no: document.getElementById("rfNo").value.trim(),
+        stat: document.getElementById("rfStat").value,
+        jmlBlp: parseInt(document.getElementById("rfJmlBlp").value, 10) || 0,
+        arte: document.getElementById("rfArte").value.trim()
+      };
+      if (editId) {
+        const r = S.rutas.find(x => x.id === editId); if (r) Object.assign(r, obj);
+        toast("Data ruta diperbarui");
+      } else {
+        const id = "r_" + Date.now();
+        S.rutas.push(Object.assign({ id, prof:{rumah:"milik",listrik:"pln",air:"pdam",tags:["rutin"]}, aa:{}, k:{}, end:{}, notes:"" }, obj));
+        S.activeId = id; toast("Ruta baru ditambahkan");
+      }
+      document.getElementById("rutaForm").style.display = "none";
+      saveS(); renderAARutaSelects(); renderAA(); renderPPL();
+    }
+    function askDelRuta() {
+      if (S.rutas.length <= 1) { toast("Minimal harus ada 1 rumah tangga."); return; }
+      document.getElementById("delConfirm").style.display = "block";
+    }
+    function doDelRuta() {
+      S.rutas = S.rutas.filter(x => x.id !== S.activeId);
+      S.activeId = S.rutas[0].id;
+      document.getElementById("delConfirm").style.display = "none";
+      saveS(); renderAARutaSelects(); renderAA(); renderPPL(); toast("Ruta dihapus");
+    }
+    function togPplChk(grp, idx, checked) {
+      const r = getR(); r[grp] = r[grp] || {}; r[grp][idx] = checked; saveS();
+      document.getElementById(`pc_${grp}_${idx}`).classList.toggle("done", checked);
+      updPplProg();
+    }
+    function updPplProg() {
+      const r = getR(); const tot = CHK_K.length + CHK_END.length; let done = 0;
+      CHK_K.forEach((_, i) => { if (r.k && r.k[i]) done++; });
+      CHK_END.forEach((_, i) => { if (r.end && r.end[i]) done++; });
+      const pct = Math.round((done/tot)*100);
+      document.getElementById("pplProgTxt").textContent = `${pct}% (${done}/${tot})`;
+      document.getElementById("pplProgFill").style.width = `${pct}%`;
+    }
+    function renderPPL() {
+      const r = getR(); r.k = r.k || {}; r.end = r.end || {};
+      document.getElementById("rutaInfo").innerHTML = `Status: <strong>${esc(r.stat||"Utama")}</strong> • NKS: <strong>${esc(r.nks||"-")}</strong> • SLS/Alamat: <strong>${esc(r.alamat||"-")}</strong> • BLp: <strong>${r.jmlBlp||0}</strong>${r.arte?" ("+esc(r.arte)+")":""}`;
+      document.getElementById("pplChkK").innerHTML = CHK_K.map((t, i) => `<label class="chk-row ${r.k[i]?"done":""}" id="pc_k_${i}"><input type="checkbox" ${r.k[i]?"checked":""} onchange="togPplChk('k',${i},this.checked)" /><span>${esc(t)}</span></label>`).join("");
+      document.getElementById("pplChkEnd").innerHTML = CHK_END.map((t, i) => `<label class="chk-row ${r.end[i]?"done":""}" id="pc_end_${i}"><input type="checkbox" ${r.end[i]?"checked":""} onchange="togPplChk('end',${i},this.checked)" /><span>${esc(t)}</span></label>`).join("");
+      loadPplNotes(); updPplProg();
+    }
+    function loadPplNotes() { document.getElementById("pplNotes").value = getR().notes || ""; }
+    function savePplNotes() { getR().notes = document.getElementById("pplNotes").value; saveS(); }
+    function copyRutaWA() {
+      const r = getR();
+      const kDone = CHK_K.filter((_, i) => r.k && r.k[i]).length;
+      const eDone = CHK_END.filter((_, i) => r.end && r.end[i]).length;
+      const txt = [
+        `*RINGKASAN RUTA SPKRT 2027 (BL/BLp)*`,
+        `Nama KRT: ${r.nama}${r.no?" (#"+r.no+")":""}`,
+        `Status: ${r.stat||"Utama"} | NKS: ${r.nks||"-"} | TW: ${S.tw}`,
+        `Alamat/SLS: ${r.alamat||"-"}`,
+        `BLp dibagikan: ${r.jmlBlp||0}${r.arte?" ("+r.arte+")":""}`,
+        `Progres K1–K6: ${kDone}/${CHK_K.length}`,
+        `Konsistensi Akhir: ${eDone}/${CHK_END.length}`,
+        `Skor Anti-Anomali → Dicatat: ${document.getElementById("scOk").textContent}, Tdk Ada (beralasan): ${document.getElementById("scNo").textContent}, Perlu Alasan: ${document.getElementById("scErr").textContent}`,
+        r.notes ? `Catatan Lapangan: ${r.notes}` : "",
+        `\n${document.getElementById("genBlok3").value}`
+      ].filter(Boolean).join("\n");
+      copyRaw(txt, "Ringkasan Ruta (WA) berhasil disalin!");
+    }
+
+    /* ================= INIT ================= */
+    window.addEventListener("DOMContentLoaded", () => {
+      loadS();
+      const smap = { 0.92:"fSm", 1:"fMd", 1.16:"fLg" };
+      setScale(S.scale || 1, smap[S.scale] || "fMd");
+      initStatic();
+      initSearchFilters();
+      renderSearch();
+      selTW(S.tw || 1);
+      renderAARutaSelects();
+      renderAA();
+      renderPPL();
+      goTab(S.tab || "t-5w1h");
+    });
+  </script>
+</body>
+</html>
