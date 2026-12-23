@@ -1,3 +1,197 @@
+
+Gemini
+Percakapan baru
+Koleksi
+Gambar
+Dijadwalkan
+Sesuaikan
+
+Selengkapnya
+Notebook baru
+SPKRT 2027
+Untitled notebook
+Revisi PWA Kamus SPKRT
+Optimasi Halaman SPKRT
+Desain Flyer SPKRT
+vuat singgel html web app . modifikasi page ini dengan menguakan kontent yang ada . tapi seuaikan un
+Analisis GA4 Web
+Buletin Kopi LinkedIn
+Tinjauan Berkas & Struktur Sistem Posyandu Terpadu v3.3.0 Berdasarkan inspeksi sistem dan struktur berkas yang
+Migrasi Web Posyandu
+European Coffee Sourcing
+Pembuatan Landing Page SPKRT 2027
+Review Kamus SPKRT
+Iklan AdSense GitHub Pages
+Saku SPKRT 2027
+Web App SPKRT 2027
+Penolakan Pembuatan Aplikasi
+Buletin Kopi Jawa
+Mengonlinekan Aplikasi Web
+Audit dan Proteksi SPKRT
+PWA Konversi VPKRT27-KK
+Cabang • Lokasi Penyimpanan Data
+Cabang • Lokasi Penyimpanan Data
+Lokasi Penyimpanan Data
+Cabang • Pembuatan Wallpaper HP
+Percakapan dengan Gemini
+tanpa merubah tujuan dan konten serta nilai guna web app ini buat file revisi nya berdasarkan masukan . periksa kembali dengan baik dan teliti . tingkatkan bila perlu cari masukan dan refrensi agar hasil dan pengalaman penguna makin baik . tingkat usefull nya makin baik cantik tapi profesional. ini beberapa rekomendasi nya :
+
+Optimasasi Meta Tag & PWA (Progressive Web App):Karena situs ini berupa web app kamus/kalkulator, tambahkan file Web App Manifest dan Service Worker pada HTML. Ini memungkinkan pengguna menyimpan aplikasi ke layar utama ponsel (Add to Home Screen) serta mengakses fitur offline secara lebih stabil.
+Tag Meta Viewport & Aksesibilitas (Alt/Aria Labels):Pastikan tag <meta name="viewport" content="width=device-width, initial-scale=1.0"> terpasang dengan benar di semua file HTML (index.html, portal.html, vpkrt27_b.html, dan buku.html).
+2. Perbaikan dari Sisi Pengalaman Pengguna (UX)
+
+Pendekatan Utamakan Seluler (Mobile-First Design):Data perangkat menunjukkan bahwa 273 dari 302 pengguna aktif (90,4%) mengakses situs melalui perangkat mobile (ponsel) dengan rata-rata durasi sesi 3,5 menit (209 detik).
+Pastikan ukuran tabel kamus, kalkulator, dan tombol aksi mudah ditekan jari pada layar HP kecil tanpa perlu melakukan perbesaran (zoom) atau geser horizontal.
+Optimalkan ukuran font dan jarak antar tombol navigasi utama.
+File revisi HTML beserta pendukung PWA (manifest.json dan sw.js) sudah siap
+
+Ikon HTML
+index-v2
+ HTML 
+Ikon JSON
+manifest
+{
+  "name": "Kamus SPKRT 2027 — BPS Kota Tegal (3376)",
+  "short_name": "SPKRT 3376",
+  "description": "Kamus cepat offline kode komoditas & kualitas Buku 5 SPKRT 2027 + Kalkulator VPKRT27-LK. BPS Kota Tegal (3376). Dibuat di Tegal oleh Kharizal A th 2027 untuk teman-teman petugas SPKRT 2027 Kota Tegal.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#090f1d",
+  "theme_color": "#090f1d",
+  "lang": "id",
+  "dir": "ltr",
+  "categories": [
+    "utilities",
+    "productivity",
+    "reference"
+  ],
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMGIxMzJiIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMWQ0ZWQ4Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMDgiIGZpbGw9InVybCgjZykiLz48cmVjdCB4PSI0NCIgeT0iNDQiIHdpZHRoPSI0MjQiIGhlaWdodD0iNDI0IiByeD0iODQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSIxNCIgc3Ryb2tlLW9wYWNpdHk9IjAuOSIvPjx0ZXh0IHg9IjI1NiIgeT0iMjE4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI5MDAiIGZvbnQtc2l6ZT0iMTE2IiBmaWxsPSIjZmJiZjI0Ij4zMzc2PC90ZXh0Pjx0ZXh0IHg9IjI1NiIgeT0iMzEwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtc2l6ZT0iNjAiIGZpbGw9IiNmOGZhZmMiPlNQS1JUPC90ZXh0Pjx0ZXh0IHg9IjI1NiIgeT0iMzc2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iNDQiIGZpbGw9IiM5M2M1ZmQiPjIwMjc8L3RleHQ+PC9zdmc+",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMGIxMzJiIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMWQ0ZWQ4Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMDgiIGZpbGw9InVybCgjZykiLz48cmVjdCB4PSI0NCIgeT0iNDQiIHdpZHRoPSI0MjQiIGhlaWdodD0iNDI0IiByeD0iODQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSIxNCIgc3Ryb2tlLW9wYWNpdHk9IjAuOSIvPjx0ZXh0IHg9IjI1NiIgeT0iMjE4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI5MDAiIGZvbnQtc2l6ZT0iMTE2IiBmaWxsPSIjZmJiZjI0Ij4zMzc2PC90ZXh0Pjx0ZXh0IHg9IjI1NiIgeT0iMzEwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtc2l6ZT0iNjAiIGZpbGw9IiNmOGZhZmMiPlNQS1JUPC90ZXh0Pjx0ZXh0IHg9IjI1NiIgeT0iMzc2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iNDQiIGZpbGw9IiM5M2M1ZmQiPjIwMjc8L3RleHQ+PC9zdmc+",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Cari Kode Komoditas",
+      "short_name": "Cari",
+      "url": "./index.html#cari",
+      "description": "Pencarian cepat 40.989 rincian Buku 5"
+    },
+    {
+      "name": "Kalkulator VPKRT27-LK",
+      "short_name": "Kalk LK",
+      "url": "./index.html#lk",
+      "description": "Hitung otomatis Kolom 13, 16, dan 24"
+    },
+    {
+      "name": "Keranjang Sesi",
+      "short_name": "Keranjang",
+      "url": "./index.html#keranjang",
+      "description": "Lihat dan ekspor daftar kode tersimpan"
+    }
+  ]
+}
+Ikon JS
+sw
+/* Service Worker — Kamus SPKRT 2027 BPS Kota Tegal (3376) */
+const CACHE_NAME = 'spkrt-3376-v2';
+const PRECACHE_URLS = [
+  './',
+  './index.html',
+  './manifest.json'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS))
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys.map((key) => {
+          if (key !== CACHE_NAME) {
+            return caches.delete(key);
+          }
+        })
+      )
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  const reqUrl = new URL(event.request.url);
+  if (reqUrl.origin !== self.location.origin) return;
+
+  event.respondWith(
+    caches.match(event.request).then((cached) => {
+      if (cached) return cached;
+      return fetch(event.request)
+        .then((response) => {
+          if (!response || response.status !== 200 || response.type !== 'basic') {
+            return response;
+          }
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          return response;
+        })
+        .catch(() => caches.match('./index.html'));
+    })
+  );
+});
+Seluruh tujuan, fungsi, alur kerja, credit guard, serta basis data Buku 5 SPKRT 2027 (DB_B64 40.989 rincian) tetap utuh 100% tanpa perubahan byte sedikit pun. Berikut ringkasan peningkatan yang sudah diterapkan pada index-v2.html:
+
+1. Optimasi Meta Tag & PWA
+Eksternal manifest.json: Mengganti data-URI manifest menjadi tautan <link rel="manifest" href="manifest.json"> lengkap dengan ikon 192x192 / 512x512 (any maskable), orientasi potret, serta Shortcuts langsung ke tab Cari, Kalk LK, dan Keranjang agar lebih stabil untuk fitur Add to Home Screen di Android maupun iOS.
+
+Service Worker (sw.js): Menambahkan registrasi cache-first Service Worker yang otomatis menyimpan index.html dan manifest.json untuk akses offline yang stabil. Pendaftaran dibungkus pengecekan protokol (https: / localhost) agar tidak memunculkan error di konsol jika file dibuka langsung dari penyimpanan lokal (file://).
+
+Meta Viewport & Social Preview: Memastikan <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"> terpasang, sekaligus menambahkan Open Graph (og:title, og:description, og:url) dan twitter:card agar tautan tampil rapi saat dibagikan lewat WhatsApp atau media sosial.
+
+2. Perbaikan UX Mobile-First (90,4% Pengguna Seluler)
+Target Sentuh Nyaman (≥ 44px): Seluruh tombol aksi (.btn, .icon-btn, .seg-toggle button, .opt-card, .nav-btn) dan input diperbesar area tekannya agar mudah dijangkau jari di layar HP kecil tanpa salah pencet.
+
+Tanpa Auto-Zoom di Ponsel: Ukuran font semua kolom input, select, textarea, dan kotak pencarian FAQ dipaksa minimal 16px pada layar ≤ 768px sehingga Safari iOS/Chrome mobile tidak otomatis melakukan zoom-in saat mengetik.
+
+Navigasi Bawah Lebih Rapi: Tinggi bottom navigation bar disesuaikan menjadi 68px dengan efek backdrop-filter: blur(12px), ikon lebih proporsional (22px), dan jarak antar tombol lega.
+
+Bebas Geser Horizontal: Menambahkan overflow-x: clip dan max-width: 100vw pada html, body serta -webkit-overflow-scrolling: touch pada pembungkus tabel.
+
+3. Peningkatan Aksesibilitas (A11y)
+Menambahkan tautan Lompat ke konten utama (skip-link) untuk navigasi keyboard dan screen reader.
+
+Menambahkan aria-label deskriptif pada seluruh tombol navigasi utama serta aria-live="polite" pada ringkasan hasil pencarian agar perubahan jumlah data terbaca otomatis oleh pembaca layar.
+
+Catatan Penerapan di GitHub Pages
+Simpan ketiga file (index-v2.html yang di-rename menjadi index.html, manifest.json, dan sw.js) dalam satu folder yang sama di repositori kamus-spkrt-3376.
+
+Karena file yang Anda unggah pada sesi ini hanya index (1).html, pastikan Anda juga mengunggah portal.html, vpkrt27_b.html, dan buku.html jika ingin menerapkan pengecekan viewport serta revisi mobile-first serupa pada ketiga halaman tersebut.
+
+
+
+
+
+
+
+Gemini adalah AI dan dapat membuat kesalahan.
+
+Menganalisis
 <!DOCTYPE html>
 <html lang="id" data-theme="dark" data-accent="blue" data-font="normal">
 <head>
@@ -18,7 +212,15 @@
 <meta name="description" content="Kamus Cepat Offline Kode Komoditas &amp; Kualitas Buku 5 SPKRT 2027 + Kalkulator VPKRT27-LK — BPS Kota Tegal (3376). Dibuat di Tegal oleh Kharizal A th 2027 untuk teman-teman petugas SPKRT 2027 Kota Tegal.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMGIxMzJiIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMWQ0ZWQ4Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMDgiIGZpbGw9InVybCgjZykiLz48cmVjdCB4PSI0NCIgeT0iNDQiIHdpZHRoPSI0MjQiIGhlaWdodD0iNDI0IiByeD0iODQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSIxNCIgc3Ryb2tlLW9wYWNpdHk9IjAuOSIvPjx0ZXh0IHg9IjI1NiIgeT0iMjE4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI5MDAiIGZvbnQtc2l6ZT0iMTE2IiBmaWxsPSIjZmJiZjI0Ij4zMzc2PC90ZXh0Pjx0ZXh0IHg9IjI1NiIgeT0iMzEwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtc2l6ZT0iNjAiIGZpbGw9IiNmOGZhZmMiPlNQS1JUPC90ZXh0Pjx0ZXh0IHg9IjI1NiIgeT0iMzc2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iNDQiIGZpbGw9IiM5M2M1ZmQiPjIwMjc8L3RleHQ+PC9zdmc+">
 <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMGIxMzJiIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMWQ0ZWQ4Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMDgiIGZpbGw9InVybCgjZykiLz48cmVjdCB4PSI0NCIgeT0iNDQiIHdpZHRoPSI0MjQiIGhlaWdodD0iNDI0IiByeD0iODQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSIxNCIgc3Ryb2tlLW9wYWNpdHk9IjAuOSIvPjx0ZXh0IHg9IjI1NiIgeT0iMjE4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI5MDAiIGZvbnQtc2l6ZT0iMTE2IiBmaWxsPSIjZmJiZjI0Ij4zMzc2PC90ZXh0Pjx0ZXh0IHg9IjI1NiIgeT0iMzEwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtc2l6ZT0iNjAiIGZpbGw9IiNmOGZhZmMiPlNQS1JUPC90ZXh0Pjx0ZXh0IHg9IjI1NiIgeT0iMzc2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iNDQiIGZpbGw9IiM5M2M1ZmQiPjIwMjc8L3RleHQ+PC9zdmc+">
-<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogIkthbXVzIFNQS1JUIDIwMjcg4oCUIEJQUyBLb3RhIFRlZ2FsICgzMzc2KSIsICJzaG9ydF9uYW1lIjogIlNQS1JUIDMzNzYiLCAiZGVzY3JpcHRpb24iOiAiS2FtdXMgY2VwYXQgb2ZmbGluZSBrb2RlIGtvbW9kaXRhcyAmIGt1YWxpdGFzIEJ1a3UgNSBTUEtSVCAyMDI3ICsga2Fsa3VsYXRvciBWUEtSVDI3LUxLLiBCUFMgS290YSBUZWdhbCAoMzM3NikuIERpYnVhdCBkaSBUZWdhbCBvbGVoIEtoYXJpemFsIEEgdGggMjAyNyB1bnR1ayB0ZW1hbi10ZW1hbiBwZXR1Z2FzIFNQS1JUIDIwMjcgS290YSBUZWdhbC4iLCAic3RhcnRfdXJsIjogIi4iLCAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwgImJhY2tncm91bmRfY29sb3IiOiAiIzA5MGYxZCIsICJ0aGVtZV9jb2xvciI6ICIjMDkwZjFkIiwgImxhbmciOiAiaWQiLCAiaWNvbnMiOiBbeyJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCNGJXeHVjejBpYUhSMGNEb3ZMM2QzZHk1M015NXZjbWN2TWpBd01DOXpkbWNpSUhacFpYZENiM2c5SWpBZ01DQTFNVElnTlRFeUlqNDhaR1ZtY3o0OGJHbHVaV0Z5UjNKaFpHbGxiblFnYVdROUltY2lJSGd4UFNJd0lpQjVNVDBpTUNJZ2VESTlJakVpSUhreVBTSXhJajQ4YzNSdmNDQnZabVp6WlhROUlqQWxJaUJ6ZEc5d0xXTnZiRzl5UFNJak1HSXhNekppSWk4K1BITjBiM0FnYjJabWMyVjBQU0l4TURBbElpQnpkRzl3TFdOdmJHOXlQU0lqTVdRMFpXUTRJaTgrUEM5c2FXNWxZWEpIY21Ga2FXVnVkRDQ4TDJSbFpuTStQSEpsWTNRZ2QybGtkR2c5SWpVeE1pSWdhR1ZwWjJoMFBTSTFNVElpSUhKNFBTSXhNRGdpSUdacGJHdzlJblZ5YkNnalp5a2lMejQ4Y21WamRDQjRQU0kwTkNJZ2VUMGlORFFpSUhkcFpIUm9QU0kwTWpRaUlHaGxhV2RvZEQwaU5ESTBJaUJ5ZUQwaU9EUWlJR1pwYkd3OUltNXZibVVpSUhOMGNtOXJaVDBpSTJZMU9XVXdZaUlnYzNSeWIydGxMWGRwWkhSb1BTSXhOQ0lnYzNSeWIydGxMVzl3WVdOcGRIazlJakF1T1NJdlBqeDBaWGgwSUhnOUlqSTFOaUlnZVQwaU1qRTRJaUIwWlhoMExXRnVZMmh2Y2owaWJXbGtaR3hsSWlCbWIyNTBMV1poYldsc2VUMGljM2x6ZEdWdExYVnBMSE5oYm5NdGMyVnlhV1lpSUdadmJuUXRkMlZwWjJoMFBTSTVNREFpSUdadmJuUXRjMmw2WlQwaU1URTJJaUJtYVd4c1BTSWpabUppWmpJMElqNHpNemMyUEM5MFpYaDBQangwWlhoMElIZzlJakkxTmlJZ2VUMGlNekV3SWlCMFpYaDBMV0Z1WTJodmNqMGliV2xrWkd4bElpQm1iMjUwTFdaaGJXbHNlVDBpYzNsemRHVnRMWFZwTEhOaGJuTXRjMlZ5YVdZaUlHWnZiblF0ZDJWcFoyaDBQU0k0TURBaUlHWnZiblF0YzJsNlpUMGlOakFpSUdacGJHdzlJaU5tT0daaFptTWlQbE5RUzFKVVBDOTBaWGgwUGp4MFpYaDBJSGc5SWpJMU5pSWdlVDBpTXpjMklpQjBaWGgwTFdGdVkyaHZjajBpYldsa1pHeGxJaUJtYjI1MExXWmhiV2xzZVQwaWMzbHpkR1Z0TFhWcExITmhibk10YzJWeWFXWWlJR1p2Ym5RdGQyVnBaMmgwUFNJM01EQWlJR1p2Ym5RdGMybDZaVDBpTkRRaUlHWnBiR3c5SWlNNU0yTTFabVFpUGpJd01qYzhMM1JsZUhRK1BDOXpkbWMrIiwgInNpemVzIjogIjE5MngxOTIgNTEyeDUxMiIsICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiLCAicHVycG9zZSI6ICJhbnkgbWFza2FibGUifV19">
+<link rel="manifest" href="manifest.json">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kamus SPKRT 2027 — BPS Kota Tegal (3376)">
+<meta property="og:description" content="Kamus Cepat Offline Kode Komoditas &amp; Kualitas Buku 5 SPKRT 2027 + Kalkulator VPKRT27-LK. Nyaman di HP, siap offline.">
+<meta property="og:url" content="https://kharizalaf.github.io/kamus-spkrt-3376/index.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Kamus SPKRT 2027 — BPS Kota Tegal (3376)">
+<meta name="twitter:description" content="Kamus offline 40.989 rincian Buku 5 + Kalkulator VPKRT27-LK untuk petugas SPKRT 2027 Kota Tegal.">
 
   <title>Kamus SPKRT 2027 — BPS Kota Tegal (3376) • Kharizal A (2027)</title>
 <script>
@@ -1013,9 +1215,131 @@ tr:last-child td { border-bottom: 0; }
 .guide-step-card p { margin: 0; font-size: 12px; line-height: 1.5; color: var(--ink-2); }
 .tip-banner { margin-top: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--warn-bd); background: var(--warn-bg); font-size: 12px; line-height: 1.5; color: var(--warn-fg); }
 
+
+/* === REVISI v2: MOBILE-FIRST UX & ACCESSIBILITY POLISH (90.4% MOBILE USERS) === */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 100;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.skip-link:focus { left: 10px; }
+
+html, body {
+  overflow-x: clip;
+  max-width: 100vw;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Improved Bottom Navigation (Thumb-friendly) */
+@media (max-width: 899px) {
+  :root { --nav-h: 68px; }
+  .nav-bar {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    gap: 2px;
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+  .nav-btn {
+    min-height: 52px;
+    border-radius: 10px;
+    font-size: 11px;
+    gap: 4px;
+    letter-spacing: 0.1px;
+  }
+  .nav-btn svg { width: 22px; height: 22px; }
+}
+
+/* Touch targets >= 44px & zero auto-zoom on mobile inputs */
+@media (max-width: 768px) {
+  .search-input {
+    height: 48px;
+    font-size: 16px !important;
+  }
+  .field input,
+  .field select,
+  .field textarea,
+  .select-input,
+  .text-input,
+  .faq-search-box {
+    font-size: 16px !important;
+    min-height: 44px;
+  }
+  .btn,
+  .icon-btn,
+  .seg-toggle button,
+  .opt-card {
+    min-height: 44px;
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+  .btn.sm {
+    min-height: 40px;
+    padding: 8px 11px;
+    font-size: 12.5px;
+  }
+  .clear-btn {
+    width: 36px;
+    height: 36px;
+    right: 6px;
+  }
+  .chip {
+    min-height: 38px;
+    padding: 7px 12px;
+    font-size: 12.5px;
+  }
+  .card-actions {
+    gap: 8px;
+  }
+  .code-strip {
+    font-size: 14.5px;
+    gap: 4px;
+  }
+  .table-wrap {
+    -webkit-overflow-scrolling: touch;
+  }
+  table {
+    font-size: 12.5px;
+  }
+  th, td {
+    padding: 10px 8px;
+  }
+  .days-grid {
+    gap: 8px;
+  }
+  .days-grid .field input {
+    min-height: 44px;
+    font-size: 16px !important;
+  }
+  .header-inner {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  .brand-title {
+    font-size: 14.5px;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+}
+
+/* Smooth scrolling & reduced motion support */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
 </style>
 </head>
 <body>
+<a href="#mainContent" class="skip-link">Lompat ke konten utama</a>
 
 <header class="app-header">
   <div class="header-inner">
@@ -1041,31 +1365,31 @@ tr:last-child td { border-bottom: 0; }
 </header>
 
 <nav class="nav-bar" aria-label="Navigasi utama">
-  <button type="button" class="nav-btn active" data-tab="cari">
+  <button type="button" class="nav-btn active" data-tab="cari" aria-label="Cari kode komoditas">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
     <span>Cari</span>
   </button>
-  <button type="button" class="nav-btn" data-tab="lk">
+  <button type="button" class="nav-btn" data-tab="lk" aria-label="Kalkulator VPKRT27-LK">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2m4 0h2M8 15h2m4 0h2M8 19h8"/></svg>
     <span>Kalk LK</span>
   </button>
-  <button type="button" class="nav-btn" data-tab="keranjang">
+  <button type="button" class="nav-btn" data-tab="keranjang" aria-label="Keranjang sesi pencacahan">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
     <span>Keranjang</span>
     <span class="nav-badge" id="badgeCart"></span>
   </button>
-  <button type="button" class="nav-btn" data-tab="favorit">
+  <button type="button" class="nav-btn" data-tab="favorit" aria-label="Favorit dan statistik">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
     <span>Favorit</span>
     <span class="nav-badge" id="badgeFav"></span>
   </button>
-  <button type="button" class="nav-btn" data-tab="panduan">
+  <button type="button" class="nav-btn" data-tab="panduan" aria-label="Panduan dan pengaturan">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
     <span>Panduan</span>
   </button>
 </nav>
 
-<main class="main-wrap">
+<main id="mainContent" class="main-wrap" tabindex="-1">
   <div id="loadingBanner" class="status-banner" role="status">
     <div class="spinner" aria-hidden="true"></div>
     <div>
@@ -1110,7 +1434,7 @@ tr:last-child td { border-bottom: 0; }
     </div>
 
     <div class="result-meta">
-      <div id="resultSummary">Menyiapkan data…</div>
+      <div id="resultSummary" aria-live="polite">Menyiapkan data…</div>
       <div id="resultTiming" class="small"></div>
     </div>
 
@@ -3260,5 +3584,19 @@ loadDatabase();
   }
 })();
 </script>
+
+<script>
+(function(){
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', function() {
+      navigator.serviceWorker.register('./sw.js').catch(function(err) {
+        console.warn('SW register skipped:', err && err.message);
+      });
+    });
+  }
+})();
+</script>
 </body>
 </html>
+index-v2.html
+Menampilkan index-v2.html.
