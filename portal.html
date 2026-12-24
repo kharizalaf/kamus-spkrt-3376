@@ -11,9 +11,9 @@
   gtag('js', new Date());
 </script>
   <!-- SEO Utama -->
-  <title>Portal Web App SPKRT 2027 — Kamus, Kalkulator &amp; Panduan Petugas</title>
-  <meta name="description" content="Portal utama Web App SPKRT 2027 (Survei Pola Konsumsi Rumah Tangga) oleh Kharizal Afriandi. Akses cepat Panduan VPKRT27-BL &amp; BLp (Cek Barang &amp; Anti-Anomali), Kamus Komoditas &amp; Kalkulator VPKRT27, Buku Panduan SPKRT 2027, hitung mundur 1 Januari 2027, dan layanan masukan WhatsApp untuk petugas lapangan.">
-  <meta name="keywords" content="SPKRT 2027, Survei Pola Konsumsi Rumah Tangga 2027, Web App SPKRT 2027, Kamus SPKRT 2027, Buku Panduan SPKRT 2027, Panduan VPKRT27-BL, VPKRT27-BLp, Anti-Anomali SPKRT, VPKRT27, VPKRT27-BL, VPKRT27-KK, VPKRT27-LK, VPKRT27-HR, VPKRT27-HRp, VPKRT27-S, kode komoditas SPKRT, konversi satuan SPKRT, petugas SPKRT 2027, PPL PML SPKRT, BPS Kota Tegal 3376, Kharizal Afriandi">
+  <title>Portal Web App SPKRT 2027 — Kamus, Panduan BL/BLp &amp; Keluarga</title>
+  <meta name="description" content="Portal utama Web App SPKRT 2027 (Survei Pola Konsumsi Rumah Tangga) oleh Kharizal Afriandi. Akses cepat Panduan Keluarga Responden, Panduan VPKRT27-BL &amp; BLp (Cek Barang &amp; Anti-Anomali), Kamus Komoditas &amp; Kalkulator VPKRT27, Buku Panduan SPKRT 2027, hitung mundur 1 Januari 2027, dan layanan masukan WhatsApp.">
+  <meta name="keywords" content="SPKRT 2027, Survei Pola Konsumsi Rumah Tangga 2027, Web App SPKRT 2027, Panduan Keluarga SPKRT 2027, responden SPKRT 2027, rumah tangga sampel SPKRT, tips catat pengeluaran SPKRT, Kamus SPKRT 2027, Buku Panduan SPKRT 2027, Panduan VPKRT27-BL, VPKRT27-BLp, Anti-Anomali SPKRT, VPKRT27, VPKRT27-BL, VPKRT27-KK, VPKRT27-LK, VPKRT27-HR, VPKRT27-HRp, VPKRT27-S, kode komoditas SPKRT, konversi satuan SPKRT, petugas SPKRT 2027, PPL PML SPKRT, BPS Kota Tegal 3376, Kharizal Afriandi">
   <meta name="author" content="Kharizal Afriandi">
   <meta name="creator" content="Kharizal Afriandi">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -28,6 +28,20 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
 
+  <!-- Terapkan tema tersimpan lebih awal agar tidak terjadi kilatan warna (FOUC) -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('spkrt2027_theme');
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.setAttribute('data-theme', t);
+          var m = document.getElementById('themeColorMeta');
+          if (m) m.setAttribute('content', t === 'light' ? '#f1f5f9' : '#090f1d');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <!-- Canonical (Sesuaikan jika disimpan dengan nama file selain portal.html) -->
   <link rel="canonical" href="https://kharizalaf.github.io/kamus-spkrt-3376/portal.html">
 
@@ -35,14 +49,14 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="id_ID">
   <meta property="og:site_name" content="Web App SPKRT 2027 by Kharizal Afriandi">
-  <meta property="og:title" content="Portal Web App SPKRT 2027 — Kamus, Kalkulator &amp; Panduan Petugas">
-  <meta property="og:description" content="Alat bantu independen ringan untuk rekan-rekan petugas SPKRT 2027: Panduan VPKRT27-BL &amp; BLp (Cek Barang &amp; Anti-Anomali), Kamus Komoditas, Kalkulator VPKRT27, Buku Panduan, hitung mundur 1 Januari 2027, dan kontak masukan WhatsApp.">
+  <meta property="og:title" content="Portal Web App SPKRT 2027 — Kamus, Panduan BL/BLp &amp; Keluarga">
+  <meta property="og:description" content="Alat bantu independen ringan untuk petugas &amp; keluarga responden SPKRT 2027: Panduan Keluarga Responden, Panduan VPKRT27-BL &amp; BLp, Kamus Komoditas, Kalkulator VPKRT27, Buku Panduan, hitung mundur 1 Januari 2027, dan kontak masukan WhatsApp.">
   <meta property="og:url" content="https://kharizalaf.github.io/kamus-spkrt-3376/portal.html">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Portal Web App SPKRT 2027 by Kharizal Afriandi">
-  <meta name="twitter:description" content="Akses cepat Panduan VPKRT27-BL &amp; BLp, Kamus SPKRT 2027, Buku Panduan SPKRT 2027, dan dukungan petugas lapangan via WhatsApp.">
+  <meta name="twitter:description" content="Akses cepat Panduan Keluarga Responden, Panduan VPKRT27-BL &amp; BLp, Kamus SPKRT 2027, Buku Panduan SPKRT 2027, dan dukungan via WhatsApp.">
 
   <!-- Favicon SVG Inline (Zero Request Eksternal) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M18 44V26l14-9 14 9v18H36V34h-8v10H18z' fill='%23ffffff'/%3E%3C/svg%3E">
@@ -59,7 +73,7 @@
         "alternateName": ["Web App SPKRT 2027 by Kharizal Afriandi", "Kamus SPKRT 3376"],
         "url": "https://kharizalaf.github.io/kamus-spkrt-3376/portal.html",
         "inLanguage": "id-ID",
-        "description": "Portal independen alat bantu digital untuk petugas Survei Pola Konsumsi Rumah Tangga (SPKRT) 2027.",
+        "description": "Portal independen alat bantu digital untuk petugas lapangan dan keluarga responden Survei Pola Konsumsi Rumah Tangga (SPKRT) 2027.",
         "author": { "@id": "https://kharizalaf.github.io/kamus-spkrt-3376/#creator" }
       },
       {
@@ -92,15 +106,15 @@
           "price": "0",
           "priceCurrency": "IDR"
         },
-        "description": "Suite aplikasi web ringan berbasis HTML untuk membantu petugas lapangan SPKRT 2027 memahami pengisian VPKRT27-BL dan VPKRT27-BLp, mencari kode komoditas, melakukan konversi satuan VPKRT27, serta membaca panduan SPKRT.",
+        "description": "Suite aplikasi web ringan berbasis HTML untuk membantu petugas lapangan dan keluarga responden SPKRT 2027 memahami survei, mengisi VPKRT27-BL dan VPKRT27-BLp, mencatat pengeluaran harian dan bulanan, mencari kode komoditas, melakukan konversi satuan VPKRT27, serta membaca panduan SPKRT.",
         "author": { "@id": "https://kharizalaf.github.io/kamus-spkrt-3376/#creator" },
-        "keywords": "SPKRT 2027, Kamus SPKRT, VPKRT27-BL, VPKRT27-BLp, VPKRT27-KK, VPKRT27-LK, VPKRT27-HR, BPS Kota Tegal 3376"
+        "keywords": "SPKRT 2027, Panduan Keluarga SPKRT, Kamus SPKRT, VPKRT27-BL, VPKRT27-BLp, VPKRT27-KK, VPKRT27-LK, VPKRT27-HR, BPS Kota Tegal 3376"
       },
       {
         "@type": "CollectionPage",
         "@id": "https://kharizalaf.github.io/kamus-spkrt-3376/portal.html#webpage",
         "url": "https://kharizalaf.github.io/kamus-spkrt-3376/portal.html",
-        "name": "Portal Web App SPKRT 2027 — Kamus, Kalkulator & Panduan Petugas",
+        "name": "Portal Web App SPKRT 2027 — Kamus, Panduan BL/BLp & Keluarga",
         "inLanguage": "id-ID",
         "isPartOf": { "@id": "https://kharizalaf.github.io/kamus-spkrt-3376/#website" },
         "about": {
@@ -110,28 +124,35 @@
         "mainEntity": {
           "@type": "ItemList",
           "name": "Daftar Aplikasi Web SPKRT 2027",
-          "numberOfItems": 3,
+          "numberOfItems": 4,
           "itemListElement": [
             {
               "@type": "ListItem",
               "position": 1,
+              "name": "Panduan Keluarga Responden SPKRT 2027",
+              "url": "https://kharizalaf.github.io/kamus-spkrt-3376/keluarga.html",
+              "description": "Panduan praktis ramah keluarga untuk rumah tangga sampel (responden) SPKRT 2027: penjelasan ringan survei, tata cara pengisian VPKRT27-BL dan VPKRT27-BLp, serta tips mencatat pengeluaran harian dan bulanan dari HP."
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
               "name": "Panduan & Cek Barang VPKRT27-BL & BLp",
               "url": "https://kharizalaf.github.io/kamus-spkrt-3376/vpkrt27_b.html",
               "description": "Panduan interaktif ramah responden dan petugas untuk VPKRT27-BL dan VPKRT27-BLp: ringkasan 5W+1H, pengecekan barang/jasa, daftar anti-anomali dan pembuat catatan Blok III, contoh cara isi, serta checklist 6 kunjungan petugas."
             },
             {
               "@type": "ListItem",
-              "position": 2,
+              "position": 3,
               "name": "Kamus & Kalkulator SPKRT 2027",
               "url": "https://kharizalaf.github.io/kamus-spkrt-3376/index.html",
               "description": "Aplikasi pencarian kode komoditas konsumsi dan nonkonsumsi serta kalkulator konversi satuan standar untuk kuesioner VPKRT27."
             },
             {
               "@type": "ListItem",
-              "position": 3,
+              "position": 4,
               "name": "Buku Panduan SPKRT 2027",
               "url": "https://kharizalaf.github.io/kamus-spkrt-3376/buku.html",
-              "description": "Panduan ringkas dan mudah dipahami mengenai SPKRT 2027 bagi petugas lapangan, masyarakat umum, dan rumah tangga responden."
+              "description": "Panduan ringkas dan mudah dipahami mengenai SPKRT 2027 bagi petugas lapangan, masyarakat umum, dan rumah tangga sampel."
             }
           ]
         }
@@ -145,7 +166,7 @@
             "name": "Apa itu Portal Web App SPKRT 2027?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Portal Web App SPKRT 2027 adalah halaman utama penghubung alat bantu digital ringan yang dibuat oleh Kharizal Afriandi di Tegal untuk memudahkan rekan-rekan petugas lapangan Survei Pola Konsumsi Rumah Tangga (SPKRT) 2027 mengakses Panduan VPKRT27-BL & BLp, Kamus Komoditas, Kalkulator Konversi Satuan VPKRT27, dan Buku Panduan SPKRT 2027."
+              "text": "Portal Web App SPKRT 2027 adalah halaman utama penghubung alat bantu digital ringan yang dibuat oleh Kharizal Afriandi di Tegal untuk memudahkan petugas lapangan maupun keluarga responden Survei Pola Konsumsi Rumah Tangga (SPKRT) 2027 mengakses Panduan Keluarga Responden, Panduan VPKRT27-BL & BLp, Kamus Komoditas, Kalkulator Konversi Satuan VPKRT27, dan Buku Panduan SPKRT 2027."
             }
           },
           {
@@ -153,7 +174,7 @@
             "name": "Apakah Web App SPKRT 2027 ini merupakan aplikasi resmi BPS?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Tidak. Portal ini adalah alat bantu independen dan tidak resmi yang dikembangkan sebagai inisiatif berbagi untuk rekan-rekan petugas SPKRT 2027. Seluruh pedoman teknis, dokumen, dan kebijakan resmi tetap mengacu pada ketentuan Badan Pusat Statistik (BPS)."
+              "text": "Tidak. Portal ini adalah alat bantu independen dan tidak resmi yang dikembangkan sebagai inisiatif berbagi untuk rekan-rekan petugas serta keluarga responden SPKRT 2027. Seluruh pedoman teknis, dokumen, dan kebijakan resmi tetap mengacu pada ketentuan Badan Pusat Statistik (BPS)."
             }
           },
           {
@@ -166,7 +187,15 @@
           },
           {
             "@type": "Question",
-            "name": "Apa fungsi halaman baru Panduan VPKRT27-BL & BLp (vpkrt27_b.html)?",
+            "name": "Apa fungsi halaman terbaru Panduan Keluarga Responden (keluarga.html)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Halaman Panduan Keluarga Responden (keluarga.html) dirancang khusus untuk anggota keluarga rumah tangga sampel SPKRT 2027 dengan tampilan ringan di HP. Halaman ini memuat penjelasan mudah dipahami mengenai SPKRT 2027, tata cara pengisian formulir VPKRT27-BL dan VPKRT27-BLp, serta tips praktis mencatat pengeluaran harian dan bulanan."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Apa fungsi halaman Panduan VPKRT27-BL & BLp (vpkrt27_b.html)?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Halaman Panduan VPKRT27-BL & BLp (vpkrt27_b.html) dirancang untuk memudahkan rumah tangga sampel maupun petugas memahami pengisian buku catatan bulanan bukan makanan dan bukan konsumsi, dilengkapi ringkasan 5W+1H, pengecekan barang/jasa, pencegahan anomali beserta contoh catatan Blok III, panduan cara pengisian, dan checklist kunjungan petugas."
@@ -185,7 +214,7 @@
             "name": "Bagaimana cara menyampaikan masukan, koreksi data, atau pertanyaan terkait aplikasi?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Rekan petugas dapat langsung menghubungi Kharizal Afriandi melalui tautan percakapan WhatsApp di nomor +62 812-9055-8918 untuk informasi, saran fitur, laporan kendala, maupun diskusi seputar pengembangan Web App SPKRT 2027."
+              "text": "Rekan petugas maupun responden dapat langsung menghubungi Kharizal Afriandi melalui tautan percakapan WhatsApp di nomor +62 812-9055-8918 untuk informasi, saran fitur, laporan kendala, maupun diskusi seputar pengembangan Web App SPKRT 2027."
             }
           }
         ]
@@ -201,7 +230,7 @@
       --bg-glow-2: rgba(56, 189, 248, 0.12);
       --surface: #111a2e;
       --surface-elevated: #16223a;
-      --surface-glass: rgba(9, 15, 29, 0.84);
+      --surface-glass: rgba(9, 15, 29, 0.86);
       --border: rgba(148, 163, 184, 0.16);
       --border-hover: rgba(52, 211, 153, 0.45);
       --text: #f1f5f9;
@@ -213,8 +242,12 @@
       --accent-soft: rgba(16, 185, 129, 0.14);
       --blue: #38bdf8;
       --blue-soft: rgba(56, 189, 248, 0.14);
+      --violet: #a78bfa;
+      --violet-btn: #6d28d9;
+      --violet-btn-on: #f5f3ff;
+      --violet-soft: rgba(139, 92, 246, 0.14);
+      --violet-border: rgba(167, 139, 250, 0.34);
       --new: #f59e0b;
-      --new-hover: #fbbf24;
       --new-text: #fbbf24;
       --new-on: #1e1300;
       --new-soft: rgba(245, 158, 11, 0.14);
@@ -228,7 +261,7 @@
       --shadow: 0 12px 32px rgba(2, 6, 23, 0.45);
       --radius: 18px;
       --radius-sm: 12px;
-      --max-w: 960px;
+      --max-w: 1020px;
       --nav-h: 68px;
     }
 
@@ -238,7 +271,7 @@
       --bg-glow-2: rgba(2, 132, 199, 0.09);
       --surface: #ffffff;
       --surface-elevated: #f8fafc;
-      --surface-glass: rgba(241, 245, 249, 0.88);
+      --surface-glass: rgba(241, 245, 249, 0.90);
       --border: rgba(15, 23, 42, 0.11);
       --border-hover: rgba(4, 120, 87, 0.45);
       --text: #0f172a;
@@ -250,8 +283,12 @@
       --accent-soft: rgba(4, 120, 87, 0.10);
       --blue: #0369a1;
       --blue-soft: rgba(3, 105, 161, 0.10);
+      --violet: #6d28d9;
+      --violet-btn: #6d28d9;
+      --violet-btn-on: #ffffff;
+      --violet-soft: rgba(109, 40, 217, 0.09);
+      --violet-border: rgba(109, 40, 217, 0.28);
       --new: #b45309;
-      --new-hover: #92400e;
       --new-text: #92400e;
       --new-on: #ffffff;
       --new-soft: rgba(217, 119, 6, 0.10);
@@ -306,6 +343,11 @@
       cursor: pointer;
     }
 
+    :focus-visible {
+      outline: 2px solid var(--accent-text);
+      outline-offset: 2px;
+    }
+
     /* Skip Link A11y */
     .skip-link {
       position: absolute;
@@ -319,6 +361,13 @@
       border-radius: 10px;
     }
     .skip-link:focus { top: 12px; }
+
+    /* Helper label responsif untuk CTA ringkas di HP */
+    .txt-desktop { display: none; }
+    @media (min-width: 760px) {
+      .txt-desktop { display: inline; }
+      .txt-mobile { display: none; }
+    }
 
     /* Top App Bar */
     .topbar {
@@ -386,13 +435,13 @@
       display: none;
       align-items: center;
       gap: 4px;
-      margin-right: 6px;
+      margin-right: 4px;
     }
     .desktop-nav a {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--text-muted);
-      padding: 7px 10px;
+      padding: 7px 9px;
       border-radius: 9px;
       white-space: nowrap;
       transition: color 0.15s, background 0.15s;
@@ -414,6 +463,17 @@
       color: var(--new-text);
       background: var(--new-soft);
       filter: brightness(1.06);
+    }
+    .desktop-nav a.nav-bl-link {
+      color: var(--violet);
+      background: var(--violet-soft);
+      border: 1px solid var(--violet-border);
+      font-weight: 700;
+    }
+    .desktop-nav a.nav-bl-link:hover, .desktop-nav a.nav-bl-link:focus-visible {
+      color: var(--violet);
+      background: var(--violet-soft);
+      filter: brightness(1.08);
     }
     @media (min-width: 768px) {
       .desktop-nav { display: flex; }
@@ -447,7 +507,7 @@
       gap: 24px;
     }
 
-    /* Highlight Banner (Baru) */
+    /* Highlight Banner (Terbaru) */
     .new-banner {
       display: inline-flex;
       align-items: center;
@@ -506,7 +566,7 @@
 
     /* Hero */
     .hero {
-      padding: 14px 2px 6px;
+      padding: 12px 2px 4px;
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -546,7 +606,7 @@
       line-height: 1.16;
       font-weight: 850;
       letter-spacing: -0.025em;
-      max-width: 720px;
+      max-width: 740px;
     }
     .gradient-text {
       background: linear-gradient(110deg, #34d399 10%, #38bdf8 90%);
@@ -561,18 +621,48 @@
     }
     .hero-desc {
       margin: 0;
-      max-width: 640px;
+      max-width: 670px;
       color: var(--text-muted);
       font-size: clamp(0.95rem, 2.2vw, 1.06rem);
     }
+
+    /* Hero CTA: ringkas 1 utama + 3 sejajar di HP, 1 baris penuh di tablet/desktop */
     .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
       margin-top: 4px;
       width: 100%;
     }
+    .hero-cta .btn-new {
+      grid-column: 1 / -1;
+    }
+    .hero-cta .btn {
+      min-width: 0;
+      padding: 11px 8px;
+      font-size: 0.84rem;
+      gap: 5px;
+    }
+    .hero-cta .btn-new {
+      padding: 12px 18px;
+      font-size: 0.94rem;
+      gap: 8px;
+    }
+    @media (min-width: 760px) {
+      .hero-cta {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+      .hero-cta .btn {
+        width: auto;
+        padding: 12px 18px;
+        font-size: 0.92rem;
+        gap: 8px;
+      }
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -581,7 +671,7 @@
       padding: 12px 20px;
       border-radius: 13px;
       font-weight: 700;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       line-height: 1.2;
       transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s, opacity 0.15s, background 0.15s;
       min-height: 46px;
@@ -598,6 +688,12 @@
       color: #ffffff;
     }
     .btn-new:hover, .btn-new:focus-visible { opacity: 0.93; transform: translateY(-1px); }
+    .btn-violet {
+      background: var(--violet-btn);
+      color: var(--violet-btn-on);
+      box-shadow: 0 6px 18px rgba(109, 40, 217, 0.28);
+    }
+    .btn-violet:hover, .btn-violet:focus-visible { opacity: 0.92; }
     .btn-primary {
       background: var(--accent);
       color: var(--accent-on);
@@ -630,9 +726,6 @@
     }
     [data-theme="light"] .cta-tag {
       background: rgba(255, 255, 255, 0.22);
-    }
-    @media (max-width: 560px) {
-      .hero-cta .btn { width: 100%; }
     }
 
     /* Countdown Card */
@@ -757,15 +850,19 @@
       color: var(--text-muted);
     }
 
-    /* App Module Cards */
+    /* App Module Cards — 1 col mobile, 2x2 tablet, 1 featured + 3 equal cols desktop (tanpa kartu yatim!) */
     .apps-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 14px;
     }
-    @media (min-width: 700px) {
+    @media (min-width: 640px) {
       .apps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
+    @media (min-width: 900px) {
+      .apps-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
     .app-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -783,8 +880,11 @@
       border-color: var(--border-hover);
       transform: translateY(-2px);
     }
+    .app-card.violet-card:hover {
+      border-color: var(--violet-border);
+    }
 
-    /* Featured New Module Card */
+    /* Featured New Module Card (Keluarga) */
     .app-card.featured {
       background: linear-gradient(135deg, var(--new-soft) 0%, var(--surface) 48%, rgba(16, 185, 129, 0.06) 100%);
       border: 1.5px solid var(--new-border);
@@ -830,11 +930,11 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 0.76rem;
     }
-    @media (min-width: 700px) {
+    @media (min-width: 900px) {
       .app-card.featured {
         grid-column: 1 / -1;
         display: grid;
-        grid-template-columns: minmax(0, 1.55fr) minmax(245px, 1fr);
+        grid-template-columns: minmax(0, 1.45fr) minmax(280px, 1fr);
         gap: 20px 26px;
         align-items: center;
         padding: 24px;
@@ -867,6 +967,11 @@
       background: var(--new-soft);
       color: var(--new-text);
       border: 1px solid var(--new-border);
+    }
+    .app-icon.violet {
+      background: var(--violet-soft);
+      color: var(--violet);
+      border: 1px solid var(--violet-border);
     }
     .app-icon.emerald {
       background: var(--accent-soft);
@@ -905,20 +1010,22 @@
       color: var(--new-text);
       border: 1px solid var(--new-border);
     }
+    .badge-violet { background: var(--violet-soft); color: var(--violet); }
     .badge-emerald { background: var(--accent-soft); color: var(--accent-text); }
     .badge-blue { background: var(--blue-soft); color: var(--blue); }
     .app-card h3 {
       margin: 0 0 6px;
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       font-weight: 800;
       letter-spacing: -0.01em;
+      line-height: 1.3;
     }
     .app-card.featured h3 {
-      font-size: clamp(1.18rem, 2.5vw, 1.32rem);
+      font-size: clamp(1.16rem, 2.4vw, 1.32rem);
     }
     .app-card p {
       margin: 0;
-      font-size: 0.91rem;
+      font-size: 0.89rem;
       color: var(--text-muted);
     }
     .app-card.featured .featured-desc {
@@ -931,9 +1038,9 @@
       gap: 6px;
     }
     .chip {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 600;
-      padding: 4px 9px;
+      padding: 4px 8px;
       border-radius: 8px;
       background: var(--surface-elevated);
       border: 1px solid var(--border);
@@ -953,7 +1060,12 @@
       margin-top: 0;
       padding-top: 0;
     }
-    .card-actions .btn { flex: 1; }
+    .card-actions .btn {
+      flex: 1;
+      min-width: 0;
+      padding: 11px 14px;
+      font-size: 0.9rem;
+    }
     .copy-mini {
       width: 46px;
       height: 46px;
@@ -963,7 +1075,7 @@
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      transition: border-color 0.15s, background 0.15s;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
     }
     .copy-mini:hover, .copy-mini:focus-visible { border-color: var(--border-hover); }
     .app-card.featured .copy-mini {
@@ -972,6 +1084,15 @@
     .app-card.featured .copy-mini:hover,
     .app-card.featured .copy-mini:focus-visible {
       border-color: var(--new);
+    }
+    .copy-mini.wa-mini {
+      color: var(--wa);
+      border-color: rgba(37, 211, 102, 0.35);
+      background: var(--wa-soft);
+    }
+    .copy-mini.wa-mini:hover,
+    .copy-mini.wa-mini:focus-visible {
+      border-color: var(--wa);
     }
 
     .roadmap-note {
@@ -1020,7 +1141,7 @@
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
     }
     .doc-item.doc-highlight {
       border-color: var(--new-border);
@@ -1031,6 +1152,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
     .doc-code {
       display: inline-block;
@@ -1048,16 +1170,23 @@
       color: var(--text-muted) !important;
       line-height: 1.45;
     }
-    .doc-link {
+    .doc-links {
       margin-top: auto;
       padding-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+    }
+    .doc-link {
       display: inline-flex;
       align-items: center;
       gap: 4px;
       font-size: 0.76rem;
       font-weight: 700;
-      color: var(--new-text);
+      color: var(--accent-text);
     }
+    .doc-link.amber { color: var(--new-text); }
+    .doc-link.violet { color: var(--violet); }
     .doc-link:hover { text-decoration: underline; }
 
     /* FAQ Accordion */
@@ -1108,6 +1237,11 @@
     .faq-body a {
       color: var(--accent-text);
       text-decoration: underline;
+    }
+    .faq-body code {
+      color: var(--text-soft);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84em;
     }
 
     /* WhatsApp Support Card */
@@ -1177,15 +1311,19 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 14px;
+      gap: 10px 16px;
     }
     .footer-links a:hover { color: var(--accent-text); }
     .footer-links a.footer-new {
       color: var(--new-text);
       font-weight: 700;
     }
+    .footer-links a.footer-bl {
+      color: var(--violet);
+      font-weight: 700;
+    }
 
-    /* Mobile Bottom App Bar */
+    /* Mobile Bottom App Bar (6 menu ringkas, aman hingga layar 320px) */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -1196,10 +1334,10 @@
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-top: 1px solid var(--border);
-      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 3px;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 2px;
     }
     @media (min-width: 768px) {
       .bottom-nav { display: none; }
@@ -1211,13 +1349,16 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      padding: 7px 2px;
-      border-radius: 11px;
-      font-size: 0.66rem;
+      min-width: 0;
+      padding: 7px 1px;
+      border-radius: 10px;
+      font-size: 0.61rem;
       font-weight: 650;
       color: var(--text-muted);
       transition: background 0.15s, color 0.15s;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .nav-tab.active, .nav-tab:active {
       color: var(--accent-text);
@@ -1227,10 +1368,13 @@
       color: var(--new-text);
       background: var(--new-soft);
     }
+    .nav-tab.bl-tab {
+      color: var(--violet);
+    }
     .nav-dot-corner {
       position: absolute;
       top: 5px;
-      right: 22%;
+      right: 18%;
       width: 7px;
       height: 7px;
       border-radius: 50%;
@@ -1301,10 +1445,11 @@
 
       <div class="topbar-actions">
         <nav class="desktop-nav" aria-label="Navigasi utama">
-          <a href="https://kharizalaf.github.io/kamus-spkrt-3376/vpkrt27_b.html" class="nav-new-link">
+          <a href="https://kharizalaf.github.io/kamus-spkrt-3376/keluarga.html" class="nav-new-link">
             <span class="dot-new" aria-hidden="true"></span>
-            BL/BLp
+            Keluarga
           </a>
+          <a href="https://kharizalaf.github.io/kamus-spkrt-3376/vpkrt27_b.html" class="nav-bl-link">BL/BLp</a>
           <a href="#aplikasi">Aplikasi</a>
           <a href="#ringkasan">VPKRT27</a>
           <a href="#faq">FAQ</a>
@@ -1344,10 +1489,10 @@
   <main id="main-content" class="container">
     <!-- Hero -->
     <section class="hero" aria-labelledby="hero-heading">
-      <!-- Highlight Banner Halaman Baru -->
-      <a href="https://kharizalaf.github.io/kamus-spkrt-3376/vpkrt27_b.html" class="new-banner" aria-label="Buka halaman baru Panduan VPKRT27-BL dan BLp">
+      <!-- Highlight Banner Halaman Terbaru -->
+      <a href="https://kharizalaf.github.io/kamus-spkrt-3376/keluarga.html" class="new-banner" aria-label="Buka halaman terbaru Panduan Keluarga Responden SPKRT 2027">
         <span class="badge-new-pill">Baru</span>
-        <span class="new-banner-text">Panduan &amp; Cek Barang <strong>VPKRT27-BL &amp; BLp</strong> sudah aktif</span>
+        <span class="new-banner-text"><strong>Panduan Keluarga Responden</strong> SPKRT 2027 sudah aktif</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--new-text); flex-shrink: 0;">
           <line x1="5" y1="12" x2="19" y2="12"></line>
           <polyline points="12 5 19 12 12 19"></polyline>
@@ -1356,7 +1501,7 @@
 
       <div class="pill-status">
         <span class="dot-live" aria-hidden="true"></span>
-        <span>Alat Bantu Independen Petugas SPKRT 2027 &bull; 3376</span>
+        <span>Alat Bantu Independen Petugas &amp; Responden SPKRT 2027 &bull; 3376</span>
       </div>
 
       <h1 id="hero-heading">
@@ -1364,31 +1509,43 @@
       </h1>
 
       <p class="hero-desc">
-        Satu pintu ringan, cepat, dan praktis untuk teman-teman petugas <strong>Survei Pola Konsumsi Rumah Tangga (SPKRT) 2027</strong> &mdash; dibuat oleh <strong>Kharizal Afriandi</strong> di Tegal untuk mempermudah akses panduan <strong>VPKRT27-BL &amp; BLp</strong>, kamus kode komoditas, kalkulator konversi satuan, dan buku panduan lapangan.
+        Satu pintu ringan, cepat, dan praktis untuk petugas lapangan maupun keluarga responden <strong>Survei Pola Konsumsi Rumah Tangga (SPKRT) 2027</strong> &mdash; dibuat oleh <strong>Kharizal Afriandi</strong> di Tegal untuk mempermudah akses <strong>panduan keluarga responden</strong>, panduan <strong>VPKRT27-BL &amp; BLp</strong>, kamus kode komoditas, kalkulator konversi satuan, dan buku panduan lapangan.
       </p>
 
       <div class="hero-cta">
-        <a href="https://kharizalaf.github.io/kamus-spkrt-3376/vpkrt27_b.html" class="btn btn-new">
+        <a href="https://kharizalaf.github.io/kamus-spkrt-3376/keluarga.html" class="btn btn-new">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          Panduan Keluarga
+          <span class="cta-tag">Baru</span>
+        </a>
+        <a href="https://kharizalaf.github.io/kamus-spkrt-3376/vpkrt27_b.html" class="btn btn-violet">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9 11l3 3L22 4"></path>
             <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
           </svg>
-          Panduan VPKRT27-BL/BLp
-          <span class="cta-tag">Baru</span>
+          <span class="txt-desktop">Panduan BL/BLp</span>
+          <span class="txt-mobile">BL/BLp</span>
         </a>
         <a href="https://kharizalaf.github.io/kamus-spkrt-3376/index.html" class="btn btn-primary">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          Kamus &amp; Kalkulator
+          <span class="txt-desktop">Kamus &amp; Kalkulator</span>
+          <span class="txt-mobile">Kamus</span>
         </a>
         <a href="https://kharizalaf.github.io/kamus-spkrt-3376/buku.html" class="btn btn-secondary">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
             <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
           </svg>
-          Buku Panduan
+          <span class="txt-desktop">Buku Panduan</span>
+          <span class="txt-mobile">Buku</span>
         </a>
       </div>
     </section>
@@ -1438,44 +1595,46 @@
       </div>
     </section>
 
-    <!-- Daftar Aplikasi Utama (3 Link Aktif) -->
+    <!-- Daftar Aplikasi Utama (4 Link Aktif) -->
     <section id="aplikasi" aria-labelledby="apps-heading">
       <div class="section-head">
         <h2 id="apps-heading">Modul Web App SPKRT 2027</h2>
-        <p>3 modul aktif siap pakai di HP &amp; PC</p>
+        <p>4 modul aktif siap pakai di HP &amp; PC</p>
       </div>
 
       <div class="apps-grid">
-        <!-- Featured Card (BARU): Panduan VPKRT27-BL & BLp -->
+        <!-- Featured Card (TERBARU): Panduan Keluarga Responden -->
         <article class="app-card featured">
           <div class="featured-main">
             <div class="app-card-top">
               <div class="app-icon amber" aria-hidden="true">
                 <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M9 11l3 3L22 4"></path>
-                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
                 </svg>
               </div>
               <div class="badge-group">
                 <span class="badge badge-new">
                   <span aria-hidden="true">&#9733;</span> BARU
                 </span>
-                <span class="badge badge-amber-soft">Unggulan &bull; BL &amp; BLp</span>
+                <span class="badge badge-amber-soft">Untuk Responden</span>
               </div>
             </div>
 
             <div>
-              <h3>Panduan &amp; Cek Barang VPKRT27-BL &amp; BLp</h3>
+              <h3>Panduan Keluarga Responden SPKRT 2027</h3>
               <p class="featured-desc">
-                Panduan praktis ramah responden dan petugas untuk pencatatan bulanan bukan makanan &amp; bukan konsumsi: ringkasan 5W+1H, cek cepat barang/jasa (masuk BL/BLp atau tidak), daftar anti-anomali &amp; generator catatan Blok III, contoh cara isi, hingga checklist 6 kunjungan petugas.
+                Halaman edukasi khusus berbahasa ringan untuk anggota keluarga rumah tangga sampel SPKRT 2027. Berisi penjelasan mudah dipahami tentang survei, tata cara pengisian formulir VPKRT27-BL &amp; VPKRT27-BLp, serta tips praktis mencatat pengeluaran harian dan bulanan langsung dari ponsel.
               </p>
             </div>
 
-            <div class="chip-row" aria-label="Fitur utama Panduan VPKRT27-BL dan BLp">
-              <span class="chip">5W+1H Responden</span>
-              <span class="chip">Cek Barang BL/BLp</span>
-              <span class="chip">Anti-Anomali &amp; Blok III</span>
-              <span class="chip">Jadwal K1&ndash;K6</span>
+            <div class="chip-row" aria-label="Fitur utama Panduan Keluarga Responden SPKRT 2027">
+              <span class="chip">Ramah Keluarga</span>
+              <span class="chip">Penjelasan SPKRT</span>
+              <span class="chip">Cara Isi BL &amp; BLp</span>
+              <span class="chip">Tips Catat Pengeluaran</span>
               <span class="chip">Mobile-First</span>
             </div>
           </div>
@@ -1486,18 +1645,30 @@
                 <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
                 <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
               </svg>
-              <span>Cocok dibagikan langsung ke rumah tangga sampel &amp; grup PPL/PML: <code>/vpkrt27_b.html</code></span>
+              <span>Praktis dibagikan petugas ke rumah tangga sampel lewat WhatsApp: <code>/keluarga.html</code></span>
             </p>
 
             <div class="card-actions">
-              <a href="https://kharizalaf.github.io/kamus-spkrt-3376/vpkrt27_b.html" class="btn btn-new">
-                Buka Panduan BL/BLp
+              <a href="https://kharizalaf.github.io/kamus-spkrt-3376/keluarga.html" class="btn btn-new">
+                Buka Panduan Keluarga
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <line x1="5" y1="12" x2="19" y2="12"></line>
                   <polyline points="12 5 19 12 12 19"></polyline>
                 </svg>
               </a>
-              <button type="button" class="copy-mini" data-copy="https://kharizalaf.github.io/kamus-spkrt-3376/vpkrt27_b.html" aria-label="Salin tautan Panduan VPKRT27-BL dan BLp" title="Salin tautan">
+              <a
+                href="https://wa.me/?text=Halo%20Bapak%2FIbu%2C%20berikut%20tautan%20panduan%20praktis%20SPKRT%202027%20untuk%20keluarga%20responden%3A%20https%3A%2F%2Fkharizalaf.github.io%2Fkamus-spkrt-3376%2Fkeluarga.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="copy-mini wa-mini"
+                aria-label="Bagikan tautan Panduan Keluarga Responden lewat WhatsApp"
+                title="Bagikan ke WhatsApp"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+              </a>
+              <button type="button" class="copy-mini" data-copy="https://kharizalaf.github.io/kamus-spkrt-3376/keluarga.html" aria-label="Salin tautan Panduan Keluarga Responden SPKRT 2027" title="Salin tautan">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
@@ -1507,7 +1678,50 @@
           </div>
         </article>
 
-        <!-- Card 2: Kamus & Kalkulator -->
+        <!-- Card 2: Panduan & Cek Barang VPKRT27-BL & BLp -->
+        <article class="app-card violet-card">
+          <div class="app-card-top">
+            <div class="app-icon violet" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4"></path>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+              </svg>
+            </div>
+            <span class="badge badge-violet">Aktif &bull; BL &amp; BLp</span>
+          </div>
+
+          <div>
+            <h3>Panduan &amp; Cek Barang VPKRT27-BL &amp; BLp</h3>
+            <p>
+              Ringkasan 5W+1H, cek cepat barang/jasa (masuk BL/BLp atau tidak), daftar anti-anomali &amp; generator catatan Blok III, contoh cara isi, hingga checklist 6 kunjungan petugas.
+            </p>
+          </div>
+
+          <div class="chip-row" aria-label="Fitur utama Panduan VPKRT27-BL dan BLp">
+            <span class="chip">5W+1H</span>
+            <span class="chip">Cek Barang BL/BLp</span>
+            <span class="chip">Anti-Anomali</span>
+            <span class="chip">Jadwal K1&ndash;K6</span>
+          </div>
+
+          <div class="card-actions">
+            <a href="https://kharizalaf.github.io/kamus-spkrt-3376/vpkrt27_b.html" class="btn btn-violet">
+              Buka BL/BLp
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <button type="button" class="copy-mini" data-copy="https://kharizalaf.github.io/kamus-spkrt-3376/vpkrt27_b.html" aria-label="Salin tautan Panduan VPKRT27-BL dan BLp" title="Salin tautan">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 3: Kamus & Kalkulator -->
         <article class="app-card">
           <div class="app-card-top">
             <div class="app-icon emerald" aria-hidden="true">
@@ -1530,15 +1744,15 @@
 
           <div class="chip-row" aria-label="Fitur utama Kamus SPKRT 2027">
             <span class="chip">Kode Komoditas</span>
-            <span class="chip">Konversi VPKRT27-KK</span>
+            <span class="chip">Konversi KK</span>
             <span class="chip">Kalkulator LK</span>
             <span class="chip">Ringan di HP</span>
           </div>
 
           <div class="card-actions">
             <a href="https://kharizalaf.github.io/kamus-spkrt-3376/index.html" class="btn btn-primary">
-              Buka Aplikasi
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              Buka Kamus
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
@@ -1552,7 +1766,7 @@
           </div>
         </article>
 
-        <!-- Card 3: Buku Panduan -->
+        <!-- Card 4: Buku Panduan -->
         <article class="app-card">
           <div class="app-card-top">
             <div class="app-icon blue" aria-hidden="true">
@@ -1581,7 +1795,7 @@
           <div class="card-actions">
             <a href="https://kharizalaf.github.io/kamus-spkrt-3376/buku.html" class="btn btn-secondary">
               Baca Panduan
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
@@ -1603,7 +1817,7 @@
           <line x1="12" y1="8" x2="12.01" y2="8"></line>
         </svg>
         <span>
-          <strong>Pengembangan berkelanjutan:</strong> Saat ini tersedia 3 modul utama. Tautan alat bantu tambahan atau pembaruan versi berikutnya akan langsung ditambahkan di halaman ini.
+          <strong>Pengembangan berkelanjutan:</strong> Saat ini tersedia 4 modul utama. Tautan alat bantu tambahan atau pembaruan versi berikutnya akan langsung ditambahkan di halaman ini.
         </span>
       </div>
     </section>
@@ -1616,7 +1830,7 @@
       </div>
 
       <p>
-        <strong>Web App SPKRT 2027</strong> dirancang untuk mendukung rekan-rekan petugas pendataan lapangan (PPL) dan petugas pemeriksa lapangan (PML) dalam menavigasi rangkaian kuesioner <strong>VPKRT27</strong> secara cepat dan akurat sebelum menyalin ke dokumen fisik:
+        <strong>Web App SPKRT 2027</strong> dirancang untuk mendukung rekan-rekan petugas pendataan lapangan (PPL), petugas pemeriksa lapangan (PML), dan keluarga responden dalam menavigasi rangkaian kuesioner <strong>VPKRT27</strong> secara cepat dan akurat sebelum menyalin ke dokumen fisik:
       </p>
 
       <div class="doc-grid">
@@ -1626,13 +1840,22 @@
             <span class="badge-new-pill">Baru</span>
           </div>
           <p class="doc-desc">Buku catatan bulanan pengeluaran konsumsi bukan makanan &amp; bukan konsumsi (rumah tangga &amp; ARTE &ge; 13 tahun) serta pencocokan item.</p>
-          <a href="https://kharizalaf.github.io/kamus-spkrt-3376/vpkrt27_b.html" class="doc-link">
-            Buka Panduan BL/BLp
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </a>
+          <div class="doc-links">
+            <a href="https://kharizalaf.github.io/kamus-spkrt-3376/keluarga.html" class="doc-link amber">
+              Versi Keluarga
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="https://kharizalaf.github.io/kamus-spkrt-3376/vpkrt27_b.html" class="doc-link violet">
+              Cek Barang &amp; BL/BLp
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
         </div>
         <div class="doc-item">
           <span class="doc-code">VPKRT27-DSRTU / DSRTP</span>
@@ -1645,10 +1868,28 @@
         <div class="doc-item">
           <span class="doc-code">VPKRT27-KK</span>
           <p class="doc-desc">Konversi satuan lokal/pasar ke satuan standar VPKRT27-LK beserta perhitungan harga satuan standar.</p>
+          <div class="doc-links">
+            <a href="https://kharizalaf.github.io/kamus-spkrt-3376/index.html" class="doc-link">
+              Buka Kalkulator
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
         </div>
         <div class="doc-item">
           <span class="doc-code">VPKRT27-LK</span>
           <p class="doc-desc">Lembar kerja rekapitulasi jumlah kuantitas satuan standar dan total nilai konsumsi rumah tangga.</p>
+          <div class="doc-links">
+            <a href="https://kharizalaf.github.io/kamus-spkrt-3376/index.html" class="doc-link">
+              Buka Kamus &amp; LK
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
         </div>
         <div class="doc-item">
           <span class="doc-code">VPKRT27-S</span>
@@ -1671,7 +1912,7 @@
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </summary>
           <div class="faq-body">
-            Portal Web App SPKRT 2027 adalah halaman utama penghubung alat bantu digital ringan yang dibuat oleh Kharizal Afriandi di Tegal untuk memudahkan rekan-rekan petugas lapangan Survei Pola Konsumsi Rumah Tangga (SPKRT) 2027 mengakses Panduan VPKRT27-BL &amp; BLp, Kamus Komoditas, Kalkulator Konversi Satuan VPKRT27, dan Buku Panduan SPKRT 2027.
+            Portal Web App SPKRT 2027 adalah halaman utama penghubung alat bantu digital ringan yang dibuat oleh Kharizal Afriandi di Tegal untuk memudahkan petugas lapangan maupun keluarga responden Survei Pola Konsumsi Rumah Tangga (SPKRT) 2027 mengakses Panduan Keluarga Responden, Panduan VPKRT27-BL &amp; BLp, Kamus Komoditas, Kalkulator Konversi Satuan VPKRT27, dan Buku Panduan SPKRT 2027.
           </div>
         </details>
 
@@ -1681,7 +1922,7 @@
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </summary>
           <div class="faq-body">
-            Tidak. Portal ini adalah alat bantu independen dan tidak resmi yang dikembangkan sebagai inisiatif berbagi untuk rekan-rekan petugas SPKRT 2027. Seluruh pedoman teknis, dokumen, dan kebijakan resmi tetap mengacu pada ketentuan Badan Pusat Statistik (BPS).
+            Tidak. Portal ini adalah alat bantu independen dan tidak resmi yang dikembangkan sebagai inisiatif berbagi untuk rekan-rekan petugas serta keluarga responden SPKRT 2027. Seluruh pedoman teknis, dokumen, dan kebijakan resmi tetap mengacu pada ketentuan Badan Pusat Statistik (BPS).
           </div>
         </details>
 
@@ -1697,7 +1938,17 @@
 
         <details class="faq-item">
           <summary>
-            <span>Apa fungsi halaman baru Panduan VPKRT27-BL &amp; BLp (vpkrt27_b.html)?</span>
+            <span>Apa fungsi halaman terbaru Panduan Keluarga Responden (keluarga.html)?</span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="faq-body">
+            Halaman <a href="https://kharizalaf.github.io/kamus-spkrt-3376/keluarga.html">Panduan Keluarga Responden</a> (<code>keluarga.html</code>) dirancang khusus untuk anggota keluarga rumah tangga sampel SPKRT 2027 dengan tampilan ringan di HP. Halaman ini memuat penjelasan mudah dipahami mengenai SPKRT 2027, tata cara pengisian formulir VPKRT27-BL dan VPKRT27-BLp, serta tips praktis mencatat pengeluaran harian dan bulanan.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Apa fungsi halaman Panduan VPKRT27-BL &amp; BLp (vpkrt27_b.html)?</span>
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </summary>
           <div class="faq-body">
@@ -1721,7 +1972,7 @@
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </summary>
           <div class="faq-body">
-            Rekan petugas dapat langsung menghubungi Kharizal Afriandi melalui tautan percakapan WhatsApp di nomor <strong>+62 812-9055-8918</strong> untuk informasi, saran fitur, laporan kendala, maupun diskusi seputar pengembangan Web App SPKRT 2027.
+            Rekan petugas maupun responden dapat langsung menghubungi Kharizal Afriandi melalui tautan percakapan WhatsApp di nomor <strong>+62 812-9055-8918</strong> untuk informasi, saran fitur, laporan kendala, maupun diskusi seputar pengembangan Web App SPKRT 2027.
           </div>
         </details>
       </div>
@@ -1755,14 +2006,15 @@
 
     <!-- Disclaimer -->
     <aside class="disclaimer" aria-label="Pemberitahuan status tidak resmi">
-      <strong>Catatan Penting:</strong> Web App SPKRT 2027 ini adalah alat bantu <em>independen dan tidak resmi</em> yang dibuat untuk mendukung kenyamanan kerja rekan-rekan petugas lapangan (termasuk wilayah BPS Kota Tegal / 3376). Seluruh hasil perhitungan dan rujukan sebaiknya tetap diverifikasi terhadap kuesioner serta pedoman resmi BPS.
+      <strong>Catatan Penting:</strong> Web App SPKRT 2027 ini adalah alat bantu <em>independen dan tidak resmi</em> yang dibuat untuk mendukung kenyamanan kerja rekan-rekan petugas lapangan maupun pemahaman keluarga responden (termasuk wilayah BPS Kota Tegal / 3376). Seluruh hasil perhitungan dan rujukan sebaiknya tetap diverifikasi terhadap kuesioner serta pedoman resmi BPS.
     </aside>
 
     <!-- Footer -->
     <footer>
       <div class="footer-links">
         <a href="#top">Beranda</a>
-        <a href="https://kharizalaf.github.io/kamus-spkrt-3376/vpkrt27_b.html" class="footer-new">Panduan BL/BLp</a>
+        <a href="https://kharizalaf.github.io/kamus-spkrt-3376/keluarga.html" class="footer-new">Panduan Keluarga</a>
+        <a href="https://kharizalaf.github.io/kamus-spkrt-3376/vpkrt27_b.html" class="footer-bl">Panduan BL/BLp</a>
         <a href="https://kharizalaf.github.io/kamus-spkrt-3376/index.html">Kamus SPKRT</a>
         <a href="https://kharizalaf.github.io/kamus-spkrt-3376/buku.html">Buku Panduan</a>
         <a href="#faq">FAQ</a>
@@ -1776,37 +2028,46 @@
 
   <!-- Mobile Bottom Navigation -->
   <nav class="bottom-nav" aria-label="Navigasi bawah aplikasi">
-    <a href="#top" class="nav-tab active">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <a href="#top" class="nav-tab active" aria-current="page">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M3 10.5L12 3l9 7.5"></path>
         <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
       </svg>
       <span>Beranda</span>
     </a>
-    <a href="https://kharizalaf.github.io/kamus-spkrt-3376/vpkrt27_b.html" class="nav-tab new-tab" aria-label="Panduan baru VPKRT27-BL dan BLp">
+    <a href="https://kharizalaf.github.io/kamus-spkrt-3376/keluarga.html" class="nav-tab new-tab" aria-label="Halaman baru Panduan Keluarga Responden SPKRT 2027">
       <span class="nav-dot-corner" aria-hidden="true"></span>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+        <circle cx="9" cy="7" r="4"></circle>
+        <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+      </svg>
+      <span>Keluarga</span>
+    </a>
+    <a href="https://kharizalaf.github.io/kamus-spkrt-3376/vpkrt27_b.html" class="nav-tab bl-tab" aria-label="Panduan VPKRT27-BL dan BLp">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M9 11l3 3L22 4"></path>
         <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
       </svg>
       <span>BL/BLp</span>
     </a>
     <a href="https://kharizalaf.github.io/kamus-spkrt-3376/index.html" class="nav-tab">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="11" cy="11" r="8"></circle>
         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
       </svg>
       <span>Kamus</span>
     </a>
     <a href="https://kharizalaf.github.io/kamus-spkrt-3376/buku.html" class="nav-tab">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
         <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
       </svg>
-      <span>Panduan</span>
+      <span>Buku</span>
     </a>
     <a href="https://wa.me/6281290558918?text=Halo%20Mas%20Kharizal%2C%20saya%20petugas%20SPKRT%202027%20ingin%20bertanya%20terkait%20Web%20App%20SPKRT%202027." target="_blank" rel="noopener noreferrer" class="nav-tab wa-tab">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
       </svg>
       <span>WA</span>
@@ -1844,13 +2105,6 @@
         }
         try { localStorage.setItem('spkrt2027_theme', t); } catch (e) {}
       }
-
-      try {
-        var saved = localStorage.getItem('spkrt2027_theme');
-        if (saved === 'light' || saved === 'dark') {
-          applyTheme(saved);
-        }
-      } catch (e) {}
 
       if (themeBtn) {
         themeBtn.addEventListener('click', function () {
@@ -1901,7 +2155,7 @@
           var shareUrl = window.location.href;
           var shareData = {
             title: 'Portal Web App SPKRT 2027',
-            text: 'Portal Web App SPKRT 2027 (Panduan VPKRT27-BL/BLp, Kamus, Kalkulator & Buku Panduan) oleh Kharizal Afriandi:',
+            text: 'Portal Web App SPKRT 2027 (Panduan Keluarga Responden, VPKRT27-BL/BLp, Kamus, Kalkulator & Buku Panduan) oleh Kharizal Afriandi:',
             url: shareUrl
           };
           if (navigator.share) {
